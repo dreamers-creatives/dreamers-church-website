@@ -1,0 +1,57 @@
+---
+/**
+ * Not-found page. Built to dist/404.html; Vercel serves that file (with a 404
+ * status) for any URL that has no page, and `astro dev` / `astro preview` use
+ * it too. noindex, no hreflang alternates, no contact block.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+---
+<BaseLayout
+  title="Page Not Found | Dreamer's Church Austin"
+  description="Sorry, we couldn't find that page."
+  canonical="https://dreamerschurch.com/404"
+  noindex
+  alternates={[]}
+  showContact={false}
+>
+  <section class="section bg-cream notfound" aria-labelledby="notfound-title">
+    <div class="container">
+      <SectionHeading
+        as="h1"
+        id="notfound-title"
+        lines={['PAGE NOT', { text: 'FOUND', color: 'orange' }]}
+      />
+      <p class="t-label c-body notfound__text">
+        Sorry, we couldn't find that page. It may have moved, or the link may be
+        out of date.
+      </p>
+      <div class="notfound__buttons">
+        <Button href="/">GO TO THE HOME PAGE</Button>
+        <Button href="/visit" variant="black">PLAN YOUR VISIT</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding: 220px 0 130px;
+  }
+  .notfound__text {
+    max-width: 500px;
+    margin-top: 40px;
+  }
+  .notfound__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  @media (max-width: 767.98px) {
+    .notfound {
+      padding: 150px 0 74px;
+    }
+  }
+</style>
