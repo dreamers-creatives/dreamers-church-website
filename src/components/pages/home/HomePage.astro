@@ -1,0 +1,967 @@
+---
+/**
+ * / and /es home page (same layout; wording from src/i18n/pages/home.ts).
+ * See src/pages/index.astro for the capture notes.
+ *
+ * FAQ: the visible answers and the FAQPage JSON-LD are built from the same
+ * copy, so they cannot drift apart. English: Church block from src/data/seo.ts
+ * + FAQPage. Spanish: Church block from src/data/seo-es.ts + Spanish FAQPage.
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import VideoToggle from '../../VideoToggle.astro';
+import SectionHeading from '../../SectionHeading.astro';
+import Button from '../../Button.astro';
+import Img from '../../Img.astro';
+import Ticker from '../../Ticker.astro';
+import { getSeo } from '../../../data/seo';
+import { getSeoEs } from '../../../data/seo-es';
+import { contact, serviceTimes, apps, external, heroVideo } from '../../../data/site';
+import { upcomingEvents, formatEventDate } from '../../../data/events';
+import { homeCopy, homeEventsEs } from '../../../i18n/pages/home';
+import { localizePath, type Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = homeCopy[lang];
+
+/**
+ * "PLAN YOUR VISIT" button under "A FAITH COMMUNITY FOR AUSTIN". On the live
+ * site it opens this VisitorReach Typeform (not /visit). Kept as captured;
+ * set to '/visit' to send people to the Visit page instead.
+ */
+const aboutPlanVisitHref =
+  'https://8k5qf8m313q.typeform.com/to/pSyMFpFw?account_number=VR01&group_id=57f6b78c-07b6-4480-b09f-539071713637&typeform-source=dreamerschurch.com';
+
+/** "Latest Message" player: the YouTube playlist the live page embeds (newest first). */
+const latestMessagePlaylist =
+  'https://www.youtube.com/embed/?listType=playlist&list=PLFzwoqqIX3fk5ytCmA_X15qGhTkpUqtDe&index=0';
+
+/** Bible College video (exact embed URL from the live page). */
+const collegeVideo =
+  'https://www.youtube.com/embed/JtyyrwmgUZs?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0';
+
+/** WHO WE ARE icons, in the order of c.who.values. */
+const valueIcons = [
+  'TDWFCIHnbSVtOmUvqcThLkS5kE.svg',
+  'kJd5lAdPq1vV1swICMxIlgyP2sY.svg',
+  'OVuIznYQjcJ7jHmc736Q2cFXCZQ.svg',
+  '4dhrRhB0XU0MMhVJhUVzJWfcuY.svg',
+  'UgjbfRIXRotiOerDK05TQmfq8.svg',
+];
+const values = c.who.values.map((v, i) => ({ ...v, icon: valueIcons[i] }));
+
+const faqs: { q: string; a: string; lang?: string }[] = [...c.faq.items];
+
+/** "9:30 & 11:30 AM" -> "9:30 y 11:30 AM" in Spanish. */
+const and = (s: string) => s.replace(' & ', ` ${c.times.and} `);
+/** "9:30 AM & 11:30 AM" in the hero; the live Spanish page writes "9:30 AM Y 11:30 AM". */
+const heroTimes = and(serviceTimes.sundayTimesLong).toUpperCase();
+
+/** Event cards: English from events.ts; Spanish text from home.ts when present. */
+const events = upcomingEvents.map((e) => {
+  const t = lang === 'es' ? homeEventsEs[e.id] : undefined;
+  return {
+    ...e,
+    title: t?.title ?? e.title,
+    imageAlt: t?.imageAlt ?? e.imageAlt,
+    text: t?.summary ?? e.summary ?? e.description,
+    button: e.button && { href: e.button.href, label: t?.button ?? e.button.label },
+  };
+});
+
+/* ---------- JSON-LD: Church block + FAQPage from the visible FAQ ---------- */
+const baseJsonLd = (lang === 'es' ? getSeoEs('/')?.jsonLd : getSeo('/')?.jsonLd) ?? [];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const jsonLd = [...baseJsonLd.filter((b) => b['@type'] !== 'FAQPage'), faqJsonLd];
+
+/* Hero heading: split into letters for the staggered fade-in. */
+let letterIndex = 0;
+const heroLetters = c.hero.lines.map((line) => ({
+  ...line,
+  words: line.text.split(' ').map((w) => w.split('').map((ch) => ({ ch, i: letterIndex++ }))),
+}));
+---
+<BaseLayout page="/" lang={lang} jsonLd={jsonLd}>
+  <link slot="head" rel="preload" as="image" href={heroVideo.poster} fetchpriority="high" />
+
+  <!-- ============ HERO ============ -->
+  <section class="hero bg-black" aria-labelledby="hero-title">
+    <video
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={heroVideo.poster}
+      aria-hidden="true"
+      tabindex="-1"
+      data-hero-video
+    >
+      <source src={heroVideo.src} type="video/mp4" />
+    </video>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <VideoToggle anchor=".visit-card" target="[data-hero-video]" lang={lang} />
+
+    <div class="container hero__inner">
+      <div class="hero__top">
+        <div class="hero__title-wrap">
+          <h1 class="t-h1 hero__title" id="hero-title" aria-label={c.hero.titleLabel}>
+            {heroLetters.map((line) => (
+              <span class:list={['hero__line', `c-${line.color}`]} aria-hidden="true">
+                {line.words.map((word, wi) => (
+                  <>
+                    {wi > 0 && ' '}
+                    <span class="hero__word">
+                      {word.map((l) => (
+                        <span class="hero__letter" style={`--i:${l.i}`}>{l.ch}</span>
+                      ))}
+                    </span>
+                  </>
+                ))}
+              </span>
+            ))}
+          </h1>
+          <p class="hero__tagline" data-appear style="--appear-delay: .6s">
+            {c.hero.tagline} <span class="c-orange">{c.hero.taglineOrange}</span>
+          </p>
+        </div>
+        <p class="t-body c-white hero__intro" data-appear="fade" style="--appear-delay: .4s">
+          {c.hero.intro}
+        </p>
+      </div>
+
+      <div class="hero__bottom" data-appear style="--appear-delay: .8s">
+        <div class="hero__facts">
+          <p class="t-label c-white hero__fact">
+            <span class="hero__fact-label">{c.hero.sundays}</span>
+            <span>{heroTimes}</span>
+          </p>
+          <a class="t-label c-white hero__fact hero__fact--link" href={contact.mapsLink} target="_blank" rel="noopener">
+            <span class="hero__fact-label">{contact.address.street.toUpperCase()}</span>
+            <span>{contact.address.city.toUpperCase()}, {contact.address.stateLong} {contact.address.zip}</span>
+          </a>
+        </div>
+        <a class="visit-card" href={localizePath('/visit', lang)}>
+          <span class="visit-card__icon" aria-hidden="true">
+            <Img name="rv6b4DrFR4DzoeeLf08IuO8CRo.svg" alt="" width="128" height="128" />
+          </span>
+          <span class="visit-card__text">
+            <span>{c.hero.planVisit}</span>
+            <span class="visit-card__arrow" aria-hidden="true">
+              <Img name="bF5K2r8kt9UKj4nRg9IgotPJJ3Q.svg" alt="" width="22" height="14" />
+              <Img name="RhfDa97Q61UHP1AZAYSCII9iM.svg" alt="" width="22" height="14" />
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A FAITH COMMUNITY FOR AUSTIN ============ -->
+  <section class="section bg-black grid-bg about" id="about">
+    <div class="container">
+      <div class="about__top">
+        <SectionHeading
+          class="about__heading"
+          color="white"
+          lines={[...c.about.lines]}
+        />
+        <p class="t-label c-white about__text" data-appear>
+          {c.about.text}
+        </p>
+      </div>
+      <div class="about__photos">
+        <div class="about__photo about__photo--a" data-appear>
+          <Img
+            name="vZtaZcFCH4hhoU7Y2brnYLtq4o.webp"
+            alt={c.about.photoA}
+            sizes="(min-width: 768px) 403px, calc(100vw - 40px)"
+          />
+        </div>
+        <div class="about__photo about__photo--b" data-appear style="--appear-delay: .15s">
+          <Img
+            name="EnUN8LHh9bM2YGO6sxXlrO7OA34.webp"
+            alt={c.about.photoB}
+            sizes="(min-width: 768px) 403px, calc(100vw - 40px)"
+          />
+        </div>
+      </div>
+      <div class="about__cta">
+        <Button href={aboutPlanVisitHref} lang={lang}>{c.about.planVisit}</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LATEST MESSAGE ============ -->
+  <section class="section latest" aria-labelledby="latest-title">
+    <div class="latest__bg" aria-hidden="true">
+      <Img name="H4FMAbdkf6WUTYZpsxEGDU2LhhE.webp" alt="" sizes="100vw" />
+    </div>
+    <div class="container latest__inner">
+      <h2 class="t-h2 c-orange" id="latest-title">{c.latest.heading}</h2>
+      <p class="t-body c-white latest__text">
+        <strong>{c.latest.title}</strong><br />
+        {c.latest.body}
+      </p>
+      <div class="video-frame latest__video" data-appear>
+        <iframe
+          src={latestMessagePlaylist}
+          title={c.latest.iframeTitle}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO WE ARE ============ -->
+  <section class="section bg-white who" aria-labelledby="who-title">
+    <div class="container">
+      <h2 class="t-h2 c-navy" id="who-title">{c.who.heading}</h2>
+      <ul class="who__values" role="list">
+        {values.map((v, i) => (
+          <li class="who__value" data-appear style={`--appear-delay:${i * 0.08}s`}>
+            <Img name={v.icon} alt="" class="who__icon" />
+            <h3 class="who__title">{v.title}</h3>
+            <p class="t-body t-body-grey">{v.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="who__banner" data-appear>
+        <Img
+          name="tXtwZrrLBJiSf1d6KI9KcJvdss.webp"
+          alt={c.who.bannerAlt}
+          sizes="(min-width: 1440px) 1320px, (min-width: 768px) calc(100vw - 60px), calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section bg-page faq" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <SectionHeading
+        id="faq-title"
+        class="faq__heading"
+        lines={[...c.faq.lines]}
+      />
+      <div class="faq__list">
+        {faqs.map((f, i) => (
+          <details class="faq__item" name="home-faq" open={i === 0} lang={f.lang !== lang ? f.lang : undefined}>
+            <summary class="faq__q">
+              <span>{f.q}</span>
+              <svg class="faq__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path fill="currentColor" d="M17.293 5.293a1 1 0 1 1 1.414 1.414L13.413 12l5.293 5.293.07.076a1 1 0 0 1-1.408 1.406l-.076-.068-5.293-5.293-5.291 5.292a1 1 0 1 1-1.414-1.414L10.584 12l-5.29-5.292-.069-.076a1 1 0 0 1 1.407-1.407l.076.069L12 10.586l5.294-5.293Z" />
+              </svg>
+            </summary>
+            <p class="t-body t-body-grey faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <section class="bg-orange band" aria-label={c.ticker.label}>
+    <Ticker duration={30} gap="40px">
+      {c.ticker.words.map((w) => (
+        <>
+          <span class="t-ticker c-white">{w}</span>
+          <Img name="nyBCAwJyX0eVjCbK2E8J24iDo.svg" alt="" class="band__star" width="80" height="80" />
+        </>
+      ))}
+    </Ticker>
+  </section>
+
+  <!-- ============ UPCOMING EVENTS ============ -->
+  <section class="section bg-white events" aria-labelledby="events-title">
+    <div class="container events__grid">
+      <div class="events__aside">
+        <SectionHeading id="events-title" class="events__heading" color="orange" lines={[...c.events.lines]} />
+      </div>
+      <ul class="events__list" role="list">
+        {events.map((e) => (
+          <li class="event">
+            <div class="event__meta">
+              <h3 class="t-card-title event__title">{e.title}</h3>
+              <p class="t-body t-body-grey event__date">
+                <time datetime={e.date}>{formatEventDate(e.date, 'long', c.events.dateLocale)}</time>
+              </p>
+              {e.button && (
+                <Button href={e.button.href} variant="black" class="event__btn" lang={lang}>{e.button.label}</Button>
+              )}
+            </div>
+            <div class="event__media">
+              {e.image && (
+                <Img
+                  name={e.image}
+                  alt={e.imageAlt ?? e.title}
+                  class="event__img"
+                  sizes="(min-width: 1200px) 337px, (min-width: 768px) 40vw, calc(100vw - 40px)"
+                />
+              )}
+              <p class="t-body t-body-grey event__summary">{e.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE TIMES ============ -->
+  <section class="section bg-orange times" aria-labelledby="times-title">
+    <div class="container times__grid">
+      <div class="times__info">
+        <h2 class="t-h2 c-peach" id="times-title">{c.times.heading}</h2>
+        <p class="t-body times__p">
+          {c.times.sunday}<br /><strong>{and(serviceTimes.sundayTimes)}</strong>
+        </p>
+        <p class="t-body times__p">
+          <span lang={lang === 'es' ? undefined : 'es'}>{c.times.translation}</span><br /><strong>{serviceTimes.spanishTranslation}</strong>
+        </p>
+        <p class="t-body times__p">
+          <strong>{c.times.youth}</strong><br />{c.times.youthWhen} <strong>{serviceTimes.youthMinistryStart}</strong>
+        </p>
+        <p class="t-body times__p times__p--gap">
+          <strong>{c.times.groups}</strong><br />{c.times.groupsWhen} <strong>{serviceTimes.adultSmallGroupsRange}</strong><br />{c.times.groupsHomes}
+        </p>
+        <div class="times__address">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.5 2.5 2.5 10.5l8 3 3 8 8-19Z" />
+          </svg>
+          <p class="t-info">{contact.address.street},<br />{contact.address.city}, {contact.address.state} {contact.address.zip}</p>
+        </div>
+      </div>
+      <div class="times__map">
+        <iframe
+          src={contact.mapsEmbed}
+          title={c.times.mapTitle}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GET THE APP ============ -->
+  <section class="section bg-page app" aria-labelledby="app-title">
+    <div class="container app__grid">
+      <div class="app__phone" aria-hidden="true">
+        <Img
+          name="YlrfJAql0Fweg9FIUhwA0Fah34Q.png"
+          alt=""
+          sizes="(min-width: 768px) 600px, 320px"
+        />
+      </div>
+      <div class="app__text">
+        <h2 class="t-h2 c-orange" id="app-title">{c.app.heading}</h2>
+        <h3 class="app__sub">{c.app.sub}</h3>
+        <p class="t-body t-body-grey">
+          {c.app.body}
+        </p>
+        <div class="app__buttons">
+          <Button href={apps.appStore} variant="black" lang={lang}>{c.app.appStore}</Button>
+          <Button href={apps.googlePlay} variant="black" lang={lang}>{c.app.googlePlay}</Button>
+          <Button href={apps.amazon} variant="black" lang={lang}>{c.app.amazon}</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DREAMER'S BIBLE COLLEGE ============ -->
+  <section class="section college" aria-labelledby="college-title">
+    <div class="container college__grid">
+      <div class="college__text">
+        <h2 class="t-h2 college__title" id="college-title">{c.college.heading}</h2>
+        <p class="t-body t-body-grey">
+          {c.college.before} <strong>{c.college.strong}</strong> {c.college.after}
+        </p>
+        <p class="t-body t-body-grey college__more">{c.college.more}</p>
+        <Button href={external.bibleCollege} lang={lang}>{c.college.button}</Button>
+      </div>
+      <div class="video-frame college__video" data-appear>
+        <iframe
+          src={collegeVideo}
+          title={c.college.iframeTitle}
+          loading="lazy"
+          allow="presentation; fullscreen; accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------------- Hero ---------------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    display: flex;
+    isolation: isolate;
+  }
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0) 55%, #000 100%),
+      rgba(0, 0, 0, 0.55);
+  }
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 210px 0 60px;
+  }
+  .hero__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .hero__title {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__line {
+    display: block;
+  }
+  .hero__word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .hero__letter {
+    display: inline-block;
+  }
+  html.js .hero__letter {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(12px);
+    animation: hero-letter 0.7s var(--ease-out) forwards;
+    animation-delay: calc(0.15s + var(--i) * 0.03s);
+  }
+  @keyframes hero-letter {
+    to { opacity: 1; filter: blur(0); transform: none; }
+  }
+  .hero__tagline {
+    margin-top: 30px;
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    color: var(--c-white);
+  }
+  .hero__intro {
+    max-width: 300px;
+    margin-top: 10px;
+    opacity: 0.85;
+  }
+  .hero__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+  }
+  .hero__facts {
+    display: grid;
+    grid-template-columns: 405px auto;
+    align-items: end;
+  }
+  .hero__fact {
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+  }
+  .hero__fact-label {
+    opacity: 0.6;
+  }
+  .hero__fact--link:hover span:last-child {
+    text-decoration: underline;
+  }
+  .visit-card {
+    display: flex;
+    width: 327px;
+    height: 85px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex: none;
+  }
+  .visit-card__icon {
+    flex: none;
+    width: 85px;
+    background: var(--c-navy);
+    display: grid;
+    place-items: center;
+  }
+  .visit-card__icon :global(img) {
+    width: 44px;
+    height: 44px;
+  }
+  .visit-card__text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--c-white);
+    color: var(--c-body);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .visit-card__arrow {
+    position: relative;
+    width: 22px;
+    height: 14px;
+    overflow: hidden;
+  }
+  .visit-card__arrow :global(img) {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .visit-card__arrow :global(img:last-child) {
+    transform: translateX(-120%);
+  }
+  .visit-card:hover .visit-card__arrow :global(img:first-child) {
+    transform: translateX(120%);
+  }
+  .visit-card:hover .visit-card__arrow :global(img:last-child) {
+    transform: none;
+  }
+
+  /* ---------------- About ---------------- */
+  .about {
+    padding: 170px 0 130px;
+  }
+  .about__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .about :global(.about__heading .section-heading__line:nth-child(2)) {
+    padding-left: 128px;
+  }
+  .about__text {
+    max-width: 530px;
+    margin: 250px 0 0 auto;
+  }
+  .about__photos {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 130px;
+  }
+  .about__photo {
+    width: 403px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .about__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .about__photo--a { aspect-ratio: 403 / 445; }
+  .about__photo--b { aspect-ratio: 403 / 437; margin-top: 230px; }
+  .about__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  /* ---------------- Latest message ---------------- */
+  .latest {
+    position: relative;
+    isolation: isolate;
+    background: #000;
+    padding: 130px 0 120px;
+    overflow: hidden;
+  }
+  .latest__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .latest__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .latest__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .latest__text {
+    max-width: 495px;
+    margin-top: 30px;
+  }
+  .latest__text strong {
+    font-weight: 700;
+  }
+  .latest__video {
+    margin-top: 70px;
+    max-width: 880px;
+  }
+  .video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #111;
+  }
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ---------------- Who we are ---------------- */
+  .who {
+    padding: 130px 0 130px;
+  }
+  .who__values {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 70px 0 60px;
+  }
+  .who__value {
+    border-left: 1px solid var(--c-hairline);
+    padding: 0 30px 20px 20px;
+  }
+  .who__value :global(.who__icon) {
+    height: 36px;
+    width: auto;
+  }
+  .who__title {
+    margin: 46px 0 14px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -1px;
+  }
+  .who__banner :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------------- FAQ ---------------- */
+  .faq {
+    padding: 80px 0 130px;
+  }
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    gap: 0;
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--c-divider);
+    border-bottom-color: #d6d6d6;
+  }
+  .faq__q {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 40px 0;
+    cursor: pointer;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+  }
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item:first-child .faq__q {
+    padding-top: 20px;
+  }
+  .faq__icon {
+    flex: none;
+    color: var(--c-body);
+    transform: rotate(45deg);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .faq__item[open] .faq__icon {
+    transform: none;
+  }
+  .faq__a {
+    margin-top: -16px;
+    padding: 0 40px 40px 0;
+    font-size: 15px;
+  }
+
+  /* ---------------- Ticker band ---------------- */
+  .band {
+    padding: 22px 0;
+    overflow: hidden;
+  }
+  .band :global(.band__star) {
+    width: 80px;
+    height: 80px;
+    flex: none;
+  }
+
+  /* ---------------- Events ---------------- */
+  .events {
+    padding: 130px 0 130px;
+  }
+  .events__grid {
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    align-items: start;
+  }
+  .events__aside {
+    position: sticky;
+    top: 150px;
+  }
+  .event {
+    display: grid;
+    grid-template-columns: 1fr 337px;
+    gap: 40px;
+    padding: 30px 0 40px;
+    border-bottom: 1px solid var(--c-hairline);
+  }
+  .event:first-child {
+    padding-top: 0;
+  }
+  .event__title {
+    font-size: 30px;
+    line-height: 1;
+  }
+  .event__date {
+    margin: 50px 0 25px;
+    font-size: 15px;
+  }
+  .event__media :global(.event__img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .event__summary {
+    margin-top: 40px;
+    font-size: 15px;
+  }
+
+  /* ---------------- Service times ---------------- */
+  .times {
+    padding: 125px 0 130px;
+  }
+  .times__grid {
+    display: grid;
+    grid-template-columns: 1fr 527px;
+    gap: 40px;
+    align-items: start;
+  }
+  .times__p {
+    color: var(--c-peach);
+    margin-top: 12px;
+  }
+  .times__p strong {
+    font-weight: 700;
+  }
+  .times__p:first-of-type {
+    margin-top: 0;
+  }
+  .times__p--gap {
+    margin-top: 40px;
+  }
+  .times__address {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 45px;
+    padding: 12px 20px;
+    background: var(--c-navy);
+    color: var(--c-white);
+  }
+  .times__map {
+    height: 514px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e5e3df;
+  }
+  .times__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ---------------- App ---------------- */
+  .app {
+    overflow: hidden;
+  }
+  .app__grid {
+    display: grid;
+    grid-template-columns: 1fr 546px;
+    gap: 40px;
+    min-height: 300px;
+    align-items: center;
+  }
+  .app__phone {
+    position: relative;
+    align-self: stretch;
+  }
+  .app__phone :global(img) {
+    position: absolute;
+    left: 0;
+    top: -80px;
+    width: 600px;
+    max-width: none;
+    height: auto;
+  }
+  .app__text {
+    padding: 20px 0;
+  }
+  .app__sub {
+    margin: 20px 0 10px;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+  }
+  .app__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  /* ---------------- College ---------------- */
+  .college {
+    background: #e6e6e6;
+    padding: 130px 0 130px;
+  }
+  .college__grid {
+    display: grid;
+    grid-template-columns: 1fr 760px;
+    gap: 30px;
+    align-items: start;
+  }
+  .college__title {
+    color: var(--c-black);
+  }
+  .college__text .t-body:first-of-type {
+    margin-top: 30px;
+  }
+  .college__text strong {
+    font-weight: 700;
+    color: var(--c-black);
+  }
+  .college__more {
+    margin: 40px 0 20px;
+  }
+  .college__video {
+    aspect-ratio: 760 / 350;
+  }
+
+  /* ---------------- Tablet ---------------- */
+  @media (max-width: 1199.98px) {
+    .hero__facts { grid-template-columns: 1fr; gap: 20px; }
+    .about__photo { width: 45%; }
+    .faq__grid, .events__grid { grid-template-columns: 1fr; gap: 50px; }
+    .events__aside { position: static; }
+    .times__grid { grid-template-columns: 1fr; }
+    .times__map { height: 420px; }
+    .app__grid { grid-template-columns: 1fr 1fr; }
+    .college__grid { grid-template-columns: 1fr; gap: 40px; }
+    .college__video { aspect-ratio: 16 / 9; }
+    .who__values { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
+  }
+
+  /* ---------------- Phone ---------------- */
+  @media (max-width: 767.98px) {
+    .hero__inner { padding: 120px 0 40px; gap: 40px; }
+    .hero__top { flex-direction: column; gap: 20px; }
+    .hero__title { font-size: 42px; }
+    .hero__tagline { margin-top: 16px; font-size: 20px; }
+    .hero__bottom { flex-direction: column; align-items: stretch; }
+    .visit-card { width: 100%; }
+
+    .about { padding: 80px 0; }
+    .about__top { flex-direction: column; align-items: flex-start; gap: 30px; }
+    .about__text { margin: 0; }
+    .about :global(.about__heading .section-heading__line:nth-child(2)) { padding-left: 0; }
+    .about__photos { flex-direction: column; gap: 20px; margin-top: 30px; }
+    .about__photo { width: 100%; }
+    .about__photo--a { aspect-ratio: 350 / 455; }
+    .about__photo--b { aspect-ratio: 350 / 370; margin-top: 0; }
+
+    .latest { padding: 80px 0; }
+    .latest__video { margin-top: 40px; }
+
+    .who { padding: 80px 0; }
+    .who__values { grid-template-columns: 1fr; row-gap: 0; margin: 40px 0; }
+    .who__value { border-left: 0; border-bottom: 1px solid var(--c-hairline); padding: 0 0 24px; margin-bottom: 30px; }
+    .who__title { margin-top: 30px; }
+
+    .faq { padding: 80px 0; }
+    .faq__q { font-size: 22px; padding: 24px 0; }
+    .faq__a { padding-right: 0; }
+
+    .band { padding: 16px 0; }
+    .band :global(.band__star) { width: 60px; height: 60px; }
+
+    .events { padding: 80px 0; }
+    .event { grid-template-columns: 1fr; gap: 24px; }
+    .event__media { order: -1; }
+    .event__summary { margin-top: 20px; }
+    .event__title { font-size: 22px; }
+    .event__date { margin: 20px 0; }
+
+    .times { padding: 80px 0; }
+    .times__map { height: 350px; }
+    .times__address { display: flex; }
+
+    .app__grid { grid-template-columns: 1fr; gap: 0; }
+    .app__text { order: -1; padding-top: 80px; }
+    .app__phone { height: 240px; }
+    .app__phone :global(img) { width: 320px; top: 10px; left: 10px; }
+
+    .college { padding: 80px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js .hero__letter { animation: none; opacity: 1; filter: none; transform: none; }
+  }
+</style>

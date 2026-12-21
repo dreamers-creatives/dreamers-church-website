@@ -1,0 +1,152 @@
+---
+/**
+ * /preview-day and /es/preview-day (same layout; wording from
+ * src/i18n/pages/preview-day.ts). See src/pages/preview-day.astro for the
+ * capture notes (date mismatch on live, which link opens what).
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Button from '../../Button.astro';
+import Img from '../../Img.astro';
+import { previewDayCopy } from '../../../i18n/pages/preview-day';
+import type { Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = previewDayCopy[lang];
+
+const applyHref =
+  'https://dreamers.populiweb.com/router/admissions/onlineapplications/index?application_form=7';
+const inquiryHref =
+  'https://dreamers.populiweb.com/router/admissions/onlineinquiries/respond/1/be1aa670551ef7f7b08f9173b03d5261';
+---
+<BaseLayout page="/preview-day" lang={lang}>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-page pd-hero">
+    <div class="container pd-hero__grid">
+      <div class="pd-hero__text">
+        <h1 class="t-h1 pd-hero__title">
+          <span class="c-orange" data-appear>{c.titleOrange}</span>{' '}
+          <span class="c-navy" data-appear style="--appear-delay: .1s">{c.titleNavy}</span>
+        </h1>
+        <p class="pd-hero__date" data-appear style="--appear-delay: .2s">{c.dateLine}</p>
+        <div data-appear style="--appear-delay: .3s">
+          <Button href={applyHref} lang={lang}>{c.inquire}</Button>
+        </div>
+      </div>
+      <div class="pd-hero__media" data-appear="fade">
+        <Img
+          name="rqcyDVBRSpJbUkPJ6rLOYcIKkac.webp"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 575px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTER ============ -->
+  <section class="section bg-white pd-register">
+    <div class="container pd-register__card">
+      <h2 class="t-h2 c-orange pd-register__title" data-appear>
+        <a class="pd-register__link" href={inquiryHref} target="_blank" rel="noopener">
+          <span class="c-navy">{c.registerNavy}</span> {c.registerRest}
+        </a>
+      </h2>
+      <div class="t-label pd-register__body" data-appear>
+        {c.body.map((p) => (
+          <p>
+            {p}
+          </p>
+        ))}
+      </div>
+      <div class="pd-register__cta">
+        <Button href={applyHref} lang={lang}>{c.inquire}</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pd-hero {
+    padding: 215px 0 130px;
+  }
+  .pd-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 575px;
+    align-items: center;
+    gap: 40px;
+  }
+  .pd-hero__title span {
+    display: block;
+  }
+  .pd-hero__date {
+    margin: 30px 0 10px;
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    color: var(--c-navy);
+  }
+  .pd-hero__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .pd-register {
+    padding: 130px 0 120px;
+  }
+  .pd-register__card {
+    position: relative;
+  }
+  .pd-register__title {
+    max-width: 720px;
+  }
+  .pd-register__link {
+    color: inherit;
+  }
+  /* Stretched link: the whole block opens the inquiry form, like the live site. */
+  .pd-register__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .pd-register__link:focus-visible {
+    outline: none;
+  }
+  .pd-register__link:focus-visible::after {
+    outline: 2px solid var(--c-orange);
+    outline-offset: 8px;
+  }
+  .pd-register__body {
+    margin-top: 60px;
+    color: var(--c-black);
+  }
+  .pd-register__body p + p {
+    margin-top: 28px;
+  }
+  .pd-register__cta {
+    position: relative;
+    z-index: 2;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 1199.98px) {
+    .pd-hero__grid { grid-template-columns: 1fr 45%; }
+  }
+
+  @media (max-width: 767.98px) {
+    .pd-hero { padding: 120px 0 60px; }
+    .pd-hero__grid { grid-template-columns: 1fr; gap: 40px; }
+    .pd-hero__date { margin: 16px 0 10px; font-size: 18px; }
+    .pd-register { padding: 60px 0 60px; }
+    .pd-register__body { margin-top: 30px; }
+    .pd-register__cta { margin-top: 40px; }
+  }
+</style>
