@@ -1,29 +1,548 @@
 ---
 /**
- * /college — PLACEHOLDER. Page builders: replace the TODO section with the real
- * sections. SEO, header theme and the contact block / CTA band / footer come
- * from BaseLayout via page="/college" (src/data/seo.ts, src/data/pages.ts).
- *
- * Reference: capture/content/college.json (+ .interactions.json, .mobile.json),
+ * /college — Dreamer's Bible College. Rebuilt from the live Framer page
+ * captured 21 Dec 2026: capture/content/college.json (+ .mobile.json),
  * capture/pages/college.html, capture/screenshots/college-desktop.png / -mobile.png.
  * Compare: node scripts/compare.mjs /college
+ *
+ * Sections: hero, START THE ADVENTURE (+ Preview Day photo link), "Ready to
+ * take your faith…" video, OVERVIEW (REQUEST INFO PACKET form + apply links),
+ * 4 PRIMARY MINISTRY FOCUSES (+ collage, PDF buttons), testimonies video.
+ * CTA band + footer from BaseLayout (no shared contact block on this page).
+ *
+ * PLACEHOLDER: the REQUEST INFO PACKET form is not connected to anything yet
+ * (live posts to Framer's form service). See src/data/pages/college.ts and
+ * src/components/pages/college/InfoPacketForm.astro.
+ *
+ * Live-site quirks kept: the "START THE ADVENTURE" heading row is indented
+ * (1140px wide, centred) while the text below starts at the normal edge; the
+ * Preview Day photo is hidden on phones (as live).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Img from '../components/Img.astro';
+import InfoPacketForm from '../components/pages/college/InfoPacketForm.astro';
+import { external } from '../data/site';
+import { publicFromUrl } from '../lib/images';
+import { populiPreviewDayHref, collegeVideos, collegeFileUrls } from '../data/pages/college';
+
+const applyHref = external.bibleCollege;
+
+const focuses = [
+  {
+    icon: 'UCaSUJXXjIizKAPKG0ZmgQ4Vazg.svg',
+    title: 'Creative',
+    text: 'Go beyond the screen and the stage to master the art of visual storytelling. This focus provides hands-on experience in production, design, and media, empowering you to use your technical and artistic talents to communicate the Gospel in innovative ways.',
+  },
+  {
+    icon: 'O34zsmWnmunlXUMFjJ0cEOAhrc.svg',
+    title: 'Youth',
+    text: "Step into the world of middle and high school ministry to help shape the next generation. You’ll gain practical experience in mentorship, event programming, and small-group leadership, learning how to effectively engage and disciple students in today's culture.",
+  },
+  {
+    icon: 'ZxVAxKJ8Hq872cfyGVVcAXCiC0.svg',
+    title: 'Worship',
+    text: 'Develop your musical craft and leadership heart in a live ministry environment. This focus bridges the gap between musical skill and spiritual leadership, giving you the platform to lead congregations and understand the mechanics of a thriving worship department.',
+  },
+  {
+    icon: 'YhO2oGL1U0P8k5SYlS9ymylJeA.svg',
+    title: 'Kids',
+    text: 'Discover the joy and strategy of building a foundation of faith for children. You’ll get direct experience in classroom management, creative teaching, and family ministry, equipping you to create safe, high-energy environments where the youngest members of the church can meet Jesus.',
+  },
+];
+
+const resourceButtons = [
+  { label: 'TAKE THE NEXT STEPS', href: applyHref },
+  { label: 'ABOUT OUR CITY', href: publicFromUrl(collegeFileUrls.aboutOurCity) },
+  { label: 'FAQS', href: publicFromUrl(collegeFileUrls.faqs) },
+  { label: 'HANDBOOK', href: publicFromUrl(collegeFileUrls.handbook) },
+  { label: 'FALL SCHEDULE', href: publicFromUrl(collegeFileUrls.fallSchedule) },
+];
+
+const iframeAllow =
+  'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
 ---
 <BaseLayout page="/college">
-  <section class="section bg-black todo-hero">
+  <!-- ============ HERO ============ -->
+  <section class="section bg-black dbc-hero">
+    <div class="container dbc-hero__grid">
+      <div>
+        <h1 class="t-h1 dbc-hero__title">
+          <span class="c-orange" data-appear>DREAMER'S</span>
+          <span class="c-white" data-appear style="--appear-delay: .1s">BIBLE</span>
+          <span class="c-white" data-appear style="--appear-delay: .2s">COLLEGE</span>
+        </h1>
+        <p class="dbc-hero__tagline" data-appear style="--appear-delay: .3s">
+          BUILDING LEADERS, <span class="c-orange">CHANGING LIVES</span>
+        </p>
+        <div data-appear style="--appear-delay: .4s">
+          <Button href={applyHref}>There's Still Time to Apply!</Button>
+        </div>
+      </div>
+      <div class="dbc-hero__media" data-appear="fade">
+        <Img
+          name="2KPrsIr1Pa1FWimKK6DiCK8Ig.webp"
+          alt="Bible college students learning, celebrating graduation, and greeting friends."
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 570px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ START THE ADVENTURE ============ -->
+  <section class="section bg-white dbc-adventure" aria-labelledby="dbc-adventure-title">
     <div class="container">
-      <p class="t-label c-orange">TODO: build this page</p>
-      <h1 class="t-h1 c-white">DREAMER'S BIBLE COLLEGE</h1>
+      <div class="dbc-adventure__row">
+        <h2 class="t-h2 c-navy dbc-adventure__title" id="dbc-adventure-title" data-appear>
+          <span class="c-orange">Start the Adventure</span> of a Lifetime this Next Semester
+        </h2>
+        <a class="dbc-preview" href={populiPreviewDayHref} target="_blank" rel="noopener" data-appear>
+          <Img
+            name="CHjq3Cm3m8hASv2bsRLTtbB0dJw.jpg"
+            alt="Dreamer's Bible College students in class learning the Bible in Austin, Texas"
+            sizes="464px"
+          />
+          <span class="dbc-preview__pill">Sign Up for Our Preview Day</span>
+        </a>
+      </div>
+      <div class="t-label dbc-adventure__text" data-appear>
+        <p>START THE ADVENTURE! What if the next season of your life was more than just college credits? What if it was a life-changing adventure with God?</p>
+        <p>Dreamer’s Bible College is designed to help you grow deeper in your faith, learn the Bible, discover your calling, and become the leader God created you to be. Whether you feel called to ministry, leadership, or simply want to build your life on a stronger foundation, this is a place where your faith can come alive.</p>
+        <p>You will study Scripture, serve in the local church, build lifelong friendships, and experience two unforgettable trips within the United States, all while earning your Bible college degree.<br />This is more than a program. It is a launchpad for your purpose. Come grow with us, serve with us, and take a bold step into the future God has for you.</p>
+      </div>
+      <div class="dbc-stack">
+        <Button href={applyHref}>Apply For Scholarship To Bible College</Button>
+        <Button href={applyHref}>Apply For Dreamer's Bible College</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ READY TO TAKE YOUR FAITH… ============ -->
+  <section class="section bg-page dbc-next" aria-labelledby="dbc-next-title">
+    <div class="container dbc-next__grid">
+      <div class="dbc-video dbc-next__video" data-appear>
+        <iframe
+          src={collegeVideos.takeAGapYear}
+          title="Take a Gap Year at Dreamer's Bible College (YouTube)"
+          loading="lazy"
+          allow={iframeAllow}
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="dbc-next__text" data-appear>
+        <h3 class="dbc-next__title c-orange" id="dbc-next-title">Ready to take your faith to the next level?</h3>
+        <p class="t-body t-body-grey dbc-next__body">
+          Dreamer’s Bible College in Austin, Texas is more than a school—it’s a launchpad for your calling.<br />
+          <strong>This is your moment to go ALL IN.</strong> Whether you feel called to ministry, leadership, or simply want to deepen your walk with God, Dreamer’s Bible College will equip you to live with purpose and spiritual strength.<br />
+          We’re here to help you dive into God’s Word, discover your identity in Christ, and step boldly into the future He’s designed for you.<br />
+          <strong>Let’s grow. Let’s lead. Let’s build the Kingdom—together.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OVERVIEW + INFO PACKET FORM ============ -->
+  <section class="section bg-cream dbc-overview" aria-labelledby="dbc-overview-title">
+    <div class="container">
+      <h2 class="t-h2 c-navy dbc-overview__title" id="dbc-overview-title" data-appear>Dreamer's Bible College Overview</h2>
+      <p class="t-label c-body dbc-overview__intro" data-appear>
+        Dreamer's Bible College is a unique 1, 2 and 4&nbsp; year program committed to raising up and empowering people to develop their God given destiny and expand their scriptural knowledge while getting hands-on experience serving in the church.
+      </p>
+      <div class="dbc-overview__row">
+        <div class="dbc-overview__form" data-appear>
+          <InfoPacketForm />
+        </div>
+        <div class="dbc-overview__side">
+          <div class="dbc-overview__photo" data-appear="fade">
+            <Img
+              name="wcjlsWSzekrmlLCYUWyVw9rdmE.webp"
+              alt="Two women talking with a man and a woman using her phone outdoors."
+              sizes="(min-width: 1200px) 605px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+            />
+          </div>
+          <p class="dbc-side-text" data-appear>
+            Don’t let anything hold you back from saying “YES” to this opportunity. <strong>If you’re serious about learning, growing, and becoming who God created you to be, we want to partner with you to make it happen.</strong>
+          </p>
+          <div class="dbc-side-cta">
+            <Button href={applyHref}>Apply For Dreamer's Bible College</Button>
+          </div>
+          <hr class="dbc-side-rule" />
+          <p class="dbc-side-text" data-appear>
+            <strong>If finances are a challenge, we have partial scholarships available to apply for.</strong> &nbsp; Apply today and let’s get ready to chase those God-sized dreams together!
+          </p>
+          <div class="dbc-side-cta">
+            <Button href={applyHref}>Apply For Scholarship To Bible College</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 PRIMARY MINISTRY FOCUSES ============ -->
+  <section class="section bg-white dbc-focus" aria-labelledby="dbc-focus-title">
+    <div class="container">
+      <h2 class="t-h2 c-navy dbc-focus__title" id="dbc-focus-title" data-appear>4 Primary Ministry Focuses</h2>
+      <ul class="dbc-focus__list" role="list">
+        {focuses.map((f, i) => (
+          <li class="dbc-focus__item" data-appear style={`--appear-delay: ${i * 0.1}s`}>
+            <Img name={f.icon} alt="" width="50" height="50" class="dbc-focus__icon" />
+            <h3 class="dbc-focus__name">{f.title}</h3>
+            <p class="t-body t-body-grey dbc-focus__text">{f.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="dbc-focus__collage" data-appear>
+        <Img
+          name="O5HHFqcefY00uJb5lXifh60rWM.webp"
+          alt="Bible college students studying Scripture, attending class, and gathering with friends."
+          sizes="(min-width: 1200px) 1320px, calc(100vw - 40px)"
+        />
+      </div>
+      <p class="t-label dbc-focus__cta-text" data-appear>
+        <strong>We would love to meet you and answer any questions you have about Dreamer's Bible College. Take the next step and fill out our inquiry form and one of our team members will reach out to you personally.</strong>
+      </p>
+      <ul class="dbc-focus__buttons" role="list">
+        {resourceButtons.map((b) => (
+          <li><Button href={b.href} external={b.href.startsWith('/files/') ? true : undefined}>{b.label}</Button></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIES ============ -->
+  <section class="section bg-page dbc-testimony">
+    <div class="container dbc-testimony__grid">
+      <p class="dbc-testimony__text" data-appear>
+        <strong>Don’t just take our word for it, see how our past students were transformed by the program!</strong>
+      </p>
+      <div class="dbc-video dbc-testimony__video" data-appear>
+        <iframe
+          src={collegeVideos.testimonies}
+          title="Dreamer's Bible College student stories (YouTube)"
+          loading="lazy"
+          allow={iframeAllow}
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .todo-hero {
-    padding: 200px 0 120px;
+  /* ---------- Hero ---------- */
+  .dbc-hero {
+    padding: 215px 0 130px;
   }
-  .todo-hero h1 {
-    overflow-wrap: anywhere;
+  .dbc-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 570px;
+    align-items: center;
+    gap: 40px;
+  }
+  .dbc-hero__title span {
+    display: block;
+  }
+  .dbc-hero__tagline {
+    margin: 20px 0 8px;
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    color: var(--c-white);
+  }
+  .dbc-hero__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Start the adventure ---------- */
+  .dbc-adventure {
+    padding: 130px 0;
+  }
+  .dbc-adventure__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .dbc-adventure__title {
+    max-width: 676px;
+  }
+  .dbc-preview {
+    position: relative;
+    flex: none;
+    display: block;
+    width: 464px;
+    height: 230px;
+    border-radius: 25px;
+    overflow: hidden;
+  }
+  .dbc-preview :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dbc-preview__pill {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--c-navy);
+    color: var(--c-orange);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color 0.25s ease;
+  }
+  .dbc-preview:hover .dbc-preview__pill {
+    background: #1a2e3a;
+  }
+  .dbc-adventure__text {
+    max-width: 1140px;
+    margin-top: 25px;
+    color: var(--c-black);
+  }
+  .dbc-adventure__text p + p {
+    margin-top: 28px;
+  }
+  .dbc-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  /* ---------- Shared video frame ---------- */
+  .dbc-video {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #111;
+  }
+  .dbc-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ---------- Ready to take your faith… ---------- */
+  .dbc-next {
+    padding: 130px 0;
+  }
+  .dbc-next__grid {
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .dbc-next__video {
+    aspect-ratio: 2 / 1;
+  }
+  .dbc-next__title {
+    max-width: 610px;
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -1.4px;
+  }
+  .dbc-next__body {
+    margin-top: 50px;
+  }
+  .dbc-next__body strong {
+    font-weight: 700;
+  }
+
+  /* ---------- Overview ---------- */
+  .dbc-overview {
+    padding: 100px 0 126px;
+  }
+  .dbc-overview__title {
+    max-width: 716px;
+  }
+  .dbc-overview__intro {
+    max-width: 500px;
+    margin-top: 60px;
+  }
+  .dbc-overview__row {
+    display: grid;
+    grid-template-columns: 685px 605px;
+    justify-content: space-between;
+    align-items: start;
+    margin-top: 77px;
+  }
+  .dbc-overview__side {
+    margin-top: -17px;
+  }
+  .dbc-overview__photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .dbc-side-text {
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -1px;
+    color: var(--c-body);
+  }
+  .dbc-side-text strong {
+    font-family: var(--font-ui);
+    font-weight: 700;
+  }
+  .dbc-side-cta {
+    margin-top: 15px;
+  }
+  .dbc-side-rule {
+    height: 2px;
+    margin: 40px 0 0;
+    border: 0;
+    background: var(--c-navy);
+  }
+
+  /* ---------- Focuses ---------- */
+  .dbc-focus {
+    padding: 130px 0;
+  }
+  .dbc-focus__title {
+    max-width: 716px;
+  }
+  .dbc-focus__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 70px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dbc-focus__item {
+    border-left: 1px solid var(--c-hairline);
+    padding: 0 20px 20px 20px;
+  }
+  .dbc-focus__item :global(.dbc-focus__icon) {
+    width: 50px;
+    height: 50px;
+  }
+  .dbc-focus__name {
+    margin-top: 44px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -1px;
+    color: var(--c-black);
+  }
+  .dbc-focus__text {
+    max-width: 228px;
+    margin-top: 14px;
+  }
+  .dbc-focus__collage {
+    margin-top: 50px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .dbc-focus__collage :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .dbc-focus__cta-text {
+    margin-top: 30px;
+    color: var(--c-body);
+  }
+  .dbc-focus__cta-text strong {
+    font-weight: 700;
+  }
+  .dbc-focus__buttons {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 31px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---------- Testimony ---------- */
+  .dbc-testimony {
+    padding: 130px 0;
+  }
+  .dbc-testimony__grid {
+    display: grid;
+    grid-template-columns: 483px 560px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dbc-testimony__text {
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--c-body);
+  }
+  .dbc-testimony__text strong {
+    font-weight: 700;
+  }
+  .dbc-testimony__video {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .dbc-hero__grid { grid-template-columns: 1fr 45%; }
+    .dbc-adventure__row { flex-direction: column; align-items: flex-start; }
+    .dbc-next__grid { grid-template-columns: 1fr; }
+    .dbc-overview__row { grid-template-columns: 1fr; gap: 50px; }
+    .dbc-overview__side { margin-top: 0; }
+    .dbc-focus__list { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+    .dbc-focus__item { padding-right: 30px; }
+    .dbc-testimony__grid { grid-template-columns: 1fr; gap: 33px; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .dbc-hero { padding: 120px 0 20px; }
+    .dbc-hero__grid { grid-template-columns: 1fr; gap: 30px; }
+    .dbc-hero__tagline { margin: 20px 0 8px; }
+    .dbc-hero__tagline .c-orange { display: block; }
+
+    .dbc-adventure { padding: 60px 0; }
+    .dbc-preview { display: none; } /* live hides the Preview Day photo on phones */
+    .dbc-adventure__text { margin-top: 30px; }
+    .dbc-adventure__text p + p { margin-top: 26px; }
+
+    .dbc-next { padding: 60px 0; }
+    .dbc-next__grid { gap: 33px; }
+    .dbc-next__video { aspect-ratio: 350 / 210; border-radius: 10px; }
+    .dbc-next__title { font-size: 30px; line-height: 1.4; }
+    .dbc-next__body { margin-top: 18px; }
+
+    .dbc-overview { padding: 60px 0; }
+    .dbc-overview__intro { margin-top: 24px; }
+    .dbc-overview__row { margin-top: 24px; gap: 30px; }
+    .dbc-side-text { margin-top: 32px; }
+    .dbc-side-rule { margin-top: 32px; }
+
+    .dbc-focus { padding: 60px 0; }
+    .dbc-focus__list { grid-template-columns: 1fr; row-gap: 30px; margin-top: 34px; }
+    .dbc-focus__item { padding: 0 20px 20px 20px; }
+    .dbc-focus__collage { margin-top: 30px; }
+    .dbc-focus__cta-text { margin-top: 26px; }
+    .dbc-focus__buttons { flex-direction: column; align-items: flex-start; margin-top: 31px; }
+
+    .dbc-testimony { padding: 60px 0; }
+    .dbc-testimony__video { border-radius: 10px; }
   }
 </style>

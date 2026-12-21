@@ -1,31 +1,241 @@
 ---
 /**
- * /blog — PLACEHOLDER. Page builders: replace the TODO section with the real
- * sections. SEO, header theme and the contact block / CTA band / footer come
- * from BaseLayout via page="/blog" (src/data/seo.ts, src/data/pages.ts).
- *
- * Reference: capture/content/blog.json (+ .interactions.json, .mobile.json),
- * capture/pages/blog.html, capture/screenshots/blog-desktop.png / -mobile.png.
+ * /blog — blog index. Rebuilt from the live Framer page captured 21 Dec 2026:
+ * capture/content/blog.json (+ .mobile.json), capture/pages/blog.html,
+ * capture/screenshots/blog-desktop.png / -mobile.png, capture/blog-posts.csv.
  * Compare: node scripts/compare.mjs /blog
-  Blog posts will come from the `blog` content collection (src/content.config.ts);
-  cover images are in src/assets/images/blog/. Post pages are NOT built yet.
+ *
+ * Cards come from src/data/pages/blog.ts (all 48 posts, live order). Later
+ * they will come from the `blog` content collection (same card shape).
+ *
+ * Like live:
+ *  - Desktop/tablet: 3-column masonry, cards dealt round-robin into the
+ *    columns (card 1 → column 1, card 2 → column 2, …), columns 360px wide
+ *    (the grid is 1140px and left-aligned, so the right side stays empty).
+ *  - Phone: one column in list order.
+ *  - Shows 18 cards (phone: 6) and loads more as you scroll near the end. All
+ *    48 are in the HTML; without JavaScript they are all visible.
+ *  - Every card's pill says "Church Life" (live ignores the real category).
+ *  - No excerpt on the cards.
+ *
+ * NOTE: the post pages (/blog/<slug>) are NOT built yet, so every card link
+ * 404s until the content collection pass.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import { hasImg } from '../lib/images';
+import { blogPosts, blogHref, indexPillLabel, pageSize } from '../data/pages/blog';
+
+const columns = [0, 1, 2].map((c) =>
+  blogPosts.map((post, i) => ({ post, i })).filter(({ i }) => i % 3 === c),
+);
+const cardSizes = '(min-width: 1200px) 320px, (min-width: 768px) 28vw, calc(100vw - 80px)';
 ---
 <BaseLayout page="/blog">
-  <section class="section bg-page todo-hero">
+  <!-- ============ HERO ============ -->
+  <section class="section bg-cream blog-hero">
+    <div class="container blog-hero__grid">
+      <h1 class="t-h1 blog-hero__title">
+        <span class="c-navy" data-appear>DREAMER'S</span>
+        <span class="c-orange" data-appear style="--appear-delay: .1s">CHURCH</span>
+        <span class="c-orange" data-appear style="--appear-delay: .2s">BLOG</span>
+      </h1>
+      <div class="blog-hero__media" data-appear="fade">
+        <Img
+          name="HiSDffmKEbTDpqlXvxwWeQXdCk.webp"
+          alt="A cup of coffee, notebooks, a pen and a tablet on a wooden table"
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 570px, (min-width: 768px) 45vw, 264px"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POSTS ============ -->
+  <section class="section bg-page blog-list" aria-label="Blog posts">
     <div class="container">
-      <p class="t-label c-orange">TODO: build this page</p>
-      <h1 class="t-h1 c-navy">DREAMER'S CHURCH BLOG</h1>
+      <div
+        class="blog-grid"
+        data-blog-grid
+        data-page-desktop={pageSize.desktop}
+        data-page-phone={pageSize.phone}
+      >
+        {columns.map((col) => (
+          <div class="blog-grid__col">
+            {col.map(({ post, i }) => (
+              <article class="blog-card" data-index={i} style={`order:${i}`}>
+                <a class="blog-card__link" href={blogHref(post)}>
+                  <div class="blog-card__media">
+                    {hasImg(post.cover) ? (
+                      <Img name={post.cover} alt="" sizes={cardSizes} />
+                    ) : (
+                      <span class="blog-card__noimg" aria-hidden="true"></span>
+                    )}
+                    <span class="blog-card__pill">{indexPillLabel}</span>
+                  </div>
+                  <p class="blog-card__date"><time datetime={post.date}>{post.dateLabel}</time></p>
+                  <h2 class="blog-card__title">{post.title}</h2>
+                </a>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="blog-sentinel" data-blog-sentinel aria-hidden="true"></div>
     </div>
   </section>
 </BaseLayout>
 
-<style>
-  .todo-hero {
-    padding: 200px 0 120px;
+<script>
+  // "Load more on scroll" like the live Framer index: show one page of cards,
+  // reveal the next page when the end of the list comes into view.
+  const grid = document.querySelector<HTMLElement>('[data-blog-grid]');
+  const sentinel = document.querySelector<HTMLElement>('[data-blog-sentinel]');
+  if (grid && sentinel && 'IntersectionObserver' in window) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.blog-card'));
+    const phone = window.matchMedia('(max-width: 767.98px)');
+    const step = () => Number(phone.matches ? grid.dataset.pagePhone : grid.dataset.pageDesktop) || 18;
+    let shown = step();
+    const apply = () => {
+      for (const card of cards) {
+        card.hidden = Number(card.dataset.index) >= shown;
+      }
+      if (shown >= cards.length) io.disconnect();
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && shown < cards.length) {
+          shown += step();
+          apply();
+        }
+      },
+      { rootMargin: '0px 0px 400px 0px' },
+    );
+    apply();
+    io.observe(sentinel);
   }
-  .todo-hero h1 {
-    overflow-wrap: anywhere;
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .blog-hero {
+    padding: 215px 0 130px;
+  }
+  .blog-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 660px;
+    align-items: center;
+    gap: 40px;
+  }
+  .blog-hero__title span {
+    display: block;
+  }
+  .blog-hero__media {
+    display: flex;
+    justify-content: center;
+    height: 681px;
+  }
+  .blog-hero__media :global(img) {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* ---------- List ---------- */
+  .blog-list {
+    padding: 130px 0;
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 360px);
+    gap: 30px;
+    align-items: start;
+  }
+  .blog-grid__col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .blog-card[hidden] {
+    display: none;
+  }
+  .blog-card__link {
+    display: block;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--c-white);
+    color: var(--c-black);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+  }
+  .blog-card__link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  }
+  .blog-card__media {
+    position: relative;
+    aspect-ratio: 320 / 262;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e6e6e6;
+  }
+  .blog-card__media :global(img),
+  .blog-card__noimg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .blog-card__pill {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    background: var(--c-orange);
+    color: var(--c-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .blog-card__date {
+    margin-top: 20px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+  .blog-card__title {
+    margin-top: 19px;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+    color: var(--c-black);
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .blog-hero__grid { grid-template-columns: 1fr 45%; }
+    .blog-hero__media { height: auto; }
+    .blog-hero__media :global(img) { width: 100%; height: auto; }
+    .blog-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .blog-grid__col { gap: 20px; }
+    .blog-card__title { font-size: 24px; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .blog-hero { padding: 120px 0 60px; }
+    .blog-hero__grid { grid-template-columns: 1fr; gap: 35px; }
+    .blog-hero__media { height: 315px; }
+    .blog-hero__media :global(img) { width: auto; height: 100%; }
+
+    .blog-list { padding: 60px 0; }
+    /* One column in list order: columns dissolve, cards sort by `order`. */
+    .blog-grid { display: flex; flex-direction: column; gap: 20px; }
+    .blog-grid__col { display: contents; }
+    .blog-card__title { font-size: 22px; line-height: 1; }
   }
 </style>

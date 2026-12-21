@@ -1,0 +1,303 @@
+---
+/**
+ * "Send us a message" / REQUEST INFO PACKET card on /college.
+ *
+ * PLACEHOLDER: looks like the live Framer form but has NO action and sends
+ * nothing anywhere (see src/data/pages/college.ts). On submit, after the
+ * browser's own required-field checks, it shows an inline notice: "not
+ * connected yet", with an Email us button (pre-filled with what was typed),
+ * a Call us button, and the Populi info-packet link the live button opens.
+ * If `infoPacketForm.url` is set, submitting opens that URL instead.
+ */
+import Sparkle from '../../Sparkle.astro';
+import { contact } from '../../../data/site';
+import { infoPacketForm, populiInfoPacketHref } from '../../../data/pages/college';
+---
+<div class="ipf" data-ipf data-url={infoPacketForm.url || undefined} data-email={contact.email}>
+  <h3 class="ipf__title">Send us a message</h3>
+  <p class="t-body t-body-grey ipf__intro">We’d love to hear from you! Send us a message and one of our pastors will get back.</p>
+
+  <!-- PLACEHOLDER form: no action, no endpoint. See src/data/pages/college.ts. -->
+  <form class="ipf__form" data-ipf-form>
+    <div class="ipf__grid">
+      <div class="ipf__field">
+        <label for="ipf-first">First Name</label>
+        <div class="ipf__box">
+          <svg class="ipf__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" /></svg>
+          <input id="ipf-first" name="first_name" type="text" placeholder="John" autocomplete="given-name" required />
+        </div>
+      </div>
+      <div class="ipf__field">
+        <label for="ipf-last">Last Name</label>
+        <div class="ipf__box">
+          <svg class="ipf__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" /></svg>
+          <input id="ipf-last" name="last_name" type="text" placeholder="Smith" autocomplete="family-name" required />
+        </div>
+      </div>
+      <div class="ipf__field">
+        <label for="ipf-email">Email Address</label>
+        <div class="ipf__box">
+          <svg class="ipf__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" /><path d="M5 8l7 5 7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <input id="ipf-email" name="email" type="email" placeholder="john@email.com" autocomplete="email" required />
+        </div>
+      </div>
+      <div class="ipf__field">
+        <label for="ipf-phone">Phone number</label>
+        <div class="ipf__box">
+          <svg class="ipf__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3" /><rect x="9" y="1" width="6" height="3" rx="1" fill="#fff" /></svg>
+          <input id="ipf-phone" name="phone" type="tel" placeholder="1 512-956-3214" autocomplete="tel" required />
+        </div>
+      </div>
+      <div class="ipf__field ipf__field--full">
+        <label for="ipf-message">Message</label>
+        <div class="ipf__box ipf__box--area">
+          <svg class="ipf__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v3h-1.5l-.5-1.5h-3.5V19l2 .5V21H8.5v-1.5l2-.5V5.5H7L6.5 7H5z" /></svg>
+          <textarea id="ipf-message" name="message" placeholder="Enter message" required></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="ipf__actions">
+      <label class="ipf__check">
+        <input type="checkbox" name="terms" required />
+        <span>I accept the Terms &amp; Conditions.</span>
+      </label>
+      <button type="submit" class="btn btn--orange ipf__submit">
+        <span class="btn__label">REQUEST INFO PACKET</span>
+        <Sparkle />
+      </button>
+    </div>
+
+    <div class="ipf__notice" role="status" aria-live="polite" data-ipf-notice tabindex="-1" hidden>
+      <p class="ipf__notice-title">This form isn’t connected yet, so your message was not sent.</p>
+      <p>Please email or call us and we’ll get your info packet to you:</p>
+      <div class="ipf__notice-actions">
+        <a class="btn btn--black" href={contact.emailHref} data-ipf-mailto>Email us</a>
+        <a class="btn btn--black" href={contact.phoneHref}>Call {contact.phone}</a>
+      </div>
+      <p class="ipf__notice-alt">
+        Or <a href={populiInfoPacketHref} target="_blank" rel="noopener">request an info packet online</a>.
+      </p>
+    </div>
+  </form>
+
+  <p class="t-label ipf__quote">
+    Seeking first the Kingdom of God will always lead to a life of fulfillment pursuing God-sized dreams and eternal significance.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ipf]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-ipf-form]');
+    const notice = root.querySelector<HTMLElement>('[data-ipf-notice]');
+    const mailto = root.querySelector<HTMLAnchorElement>('[data-ipf-mailto]');
+    if (!form || !notice) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = root.dataset.url;
+      if (url) {
+        window.open(url, '_blank', 'noopener');
+        return;
+      }
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const body = [
+        'Hi! I would like to request an info packet for Dreamer’s Bible College.',
+        '',
+        `Name: ${get('first_name')} ${get('last_name')}`.trim(),
+        `Email: ${get('email')}`,
+        `Phone: ${get('phone')}`,
+        '',
+        get('message'),
+      ].join('\n');
+      if (mailto && root.dataset.email) {
+        mailto.href = `mailto:${root.dataset.email}?subject=${encodeURIComponent('Bible College info packet request')}&body=${encodeURIComponent(body)}`;
+      }
+      notice.hidden = false;
+      notice.focus?.();
+    });
+  });
+</script>
+
+<style>
+  .ipf {
+    background: var(--c-white);
+    border-radius: 0 100px 0 0;
+    padding: 40px 40px 40px;
+  }
+  .ipf__title {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+    color: var(--c-black);
+    text-align: center;
+  }
+  .ipf__intro {
+    margin: 48px auto 0;
+    text-align: center;
+  }
+  .ipf__form {
+    margin-top: 58px;
+  }
+  .ipf__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 23px 20px;
+  }
+  .ipf__field--full {
+    grid-column: 1 / -1;
+  }
+  .ipf__field label {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-black);
+  }
+  .ipf__box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 66px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    background: var(--c-white);
+  }
+  .ipf__box:focus-within {
+    border-color: var(--c-orange);
+  }
+  .ipf__box--area {
+    height: 100px;
+    align-items: flex-start;
+  }
+  .ipf__icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    fill: #8a8a8a;
+    pointer-events: none;
+  }
+  .ipf__box--area .ipf__icon {
+    top: 30px;
+  }
+  .ipf__box input,
+  .ipf__box textarea {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 0 20px 0 59px;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--c-body);
+    border-radius: 10px;
+  }
+  .ipf__box textarea {
+    padding: 20px 20px 20px 65px;
+    resize: vertical;
+    min-height: 98px;
+  }
+  .ipf__box input::placeholder,
+  .ipf__box textarea::placeholder {
+    color: #999;
+  }
+  .ipf__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .ipf__check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--c-body);
+    cursor: pointer;
+  }
+  .ipf__check input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--c-orange);
+  }
+  .ipf__submit {
+    --btn-bg: #e95a32;
+    min-height: 49px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+  .ipf__notice {
+    margin-top: 24px;
+    padding: 20px;
+    border: 2px dashed var(--c-orange);
+    border-radius: 10px;
+    background: var(--c-cream);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+  .ipf__notice-title {
+    font-weight: 700;
+    color: var(--c-black);
+  }
+  .ipf__notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .ipf__notice-alt a {
+    color: var(--c-orange);
+    text-decoration: underline;
+  }
+  .ipf__quote {
+    max-width: 500px;
+    margin: 86px auto 0;
+    color: var(--c-body);
+  }
+
+  @media (max-width: 767.98px) {
+    .ipf {
+      padding: 40px 20px;
+    }
+    .ipf__title {
+      font-size: 22px;
+      text-align: left;
+    }
+    .ipf__intro {
+      margin-top: 11px;
+      text-align: left;
+    }
+    .ipf__form {
+      margin-top: 42px;
+    }
+    .ipf__grid {
+      grid-template-columns: 1fr;
+      gap: 19px;
+    }
+    .ipf__actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 17px;
+      margin-top: 20px;
+    }
+    .ipf__quote {
+      margin-top: 66px;
+      font-size: 16px;
+    }
+  }
+</style>
