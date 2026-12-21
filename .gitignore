@@ -10,3 +10,5 @@ dist/
 
 # Agent worktrees and local Claude settings
 .claude/
+.vercel
+.env*
