@@ -9,8 +9,7 @@
  *   <path>       page path, e.g. /  /beliefs  /es/give
  *   --base       running dev/preview server (default http://localhost:4321)
  *   --out        output folder (default $COMPARE_OUT or
- *                /private/tmp/claude-501/s/962500880968/scratchpad/compare/<page>/,
- *                falling back to <os tmp>/dreamers-compare/<page>/)
+ *                <os tmp>/dreamers-compare/<page>/)
  *   --only       just one viewport
  *   --capture    capture screenshot name to compare against (default derived
  *                from <path>: "/" -> index, "/beliefs" -> beliefs, "/es/give" -> es/give)
@@ -56,14 +55,11 @@ if (!pagePath || opt.help) {
 const base = (opt.base || 'http://localhost:4321').replace(/\/$/, '');
 const captureName = opt.capture || (pagePath === '/' ? 'index' : pagePath.replace(/^\//, '').replace(/\/$/, ''));
 const pageSlug = captureName.replace(/\//g, '_');
-const defaultScratch = '/private/tmp/claude-501/s/962500880968/scratchpad';
 const outDir = path.resolve(
   opt.out ||
     (process.env.COMPARE_OUT
       ? path.join(process.env.COMPARE_OUT, pageSlug)
-      : fs.existsSync(defaultScratch)
-        ? path.join(defaultScratch, 'compare', pageSlug)
-        : path.join(os.tmpdir(), 'dreamers-compare', pageSlug)),
+      : path.join(os.tmpdir(), 'dreamers-compare', pageSlug)),
 );
 fs.mkdirSync(outDir, { recursive: true });
 

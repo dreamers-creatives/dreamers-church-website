@@ -23,8 +23,8 @@ node scripts/compare.mjs / --only=mobile --base=http://localhost:4321
 ```
 
 Output: side-by-side JPEGs (live capture left, local right) in
-`/private/tmp/claude-501/s/962500880968/scratchpad/compare/<page>/`
-(or `--out=<dir>`). Desktop is 1440 wide, mobile 390 wide (iPhone user agent).
+`<os tmp>/dreamers-compare/<page>/` (e.g. `$TMPDIR/dreamers-compare/beliefs/`
+on a Mac), or `$COMPARE_OUT/<page>/`, or `--out=<dir>`. Desktop is 1440 wide, mobile 390 wide (iPhone user agent).
 
 ## Where things live
 
