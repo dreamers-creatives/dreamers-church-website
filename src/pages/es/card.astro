@@ -1,0 +1,14 @@
+---
+/**
+ * /es/card: as on the live site, a page with only the header, the CTA band
+ * and the footer (captured 21 Dec 2026: capture/content/es/card.json,
+ * screenshots/es/card-*.png). The English /card is a redirect to a Square
+ * payment link (vercel.json); /es/card is NOT redirected on live, so it is
+ * not redirected here either. Making it redirect to the same Square link
+ * would touch giving, which needs the pastor's yes.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout page="/card" lang="es" headerTheme="dark">
+  <h1 class="visually-hidden">Dreamer's Church</h1>
+</BaseLayout>

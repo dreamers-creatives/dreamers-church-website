@@ -1,0 +1,111 @@
+---
+/**
+ * /privacy-policy and /es/privacy-policy (same layout; wording from
+ * src/i18n/pages/privacy-policy.ts). See src/pages/privacy-policy.astro for
+ * the capture notes.
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { privacyPolicyCopy } from '../../../i18n/pages/privacy-policy';
+import type { Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = privacyPolicyCopy[lang];
+---
+<BaseLayout page="/privacy-policy" lang={lang}>
+  <section class="section bg-white policy">
+    <div class="policy__col">
+      <h1 class="policy__h">{c.title}</h1>
+      <p>{c.updated}</p>
+      <p>{c.intro}</p>
+
+      <h2 class="policy__h">{c.giveH}</h2>
+      {c.give.map((p) => <p>{p}</p>)}
+
+      <h2 class="policy__h">{c.cookiesH}</h2>
+      <p>{c.cookiesIntro}</p>
+      <ul class="policy__list policy__list--gap">
+        {c.cookiesList.map((li) => <li>{li}</li>)}
+      </ul>
+      <p>{c.cookiesAfter}</p>
+
+      <h2 class="policy__h">{c.useH}</h2>
+      <p>{c.use}</p>
+
+      <h2 class="policy__h">{c.childrenH}</h2>
+      <p>{c.children}</p>
+
+      <h2 class="policy__h">{c.choicesH}</h2>
+      <ul class="policy__list policy__list--gap">
+        {c.choices.map((li) => <li>{li}</li>)}
+      </ul>
+
+      <h2 class="policy__h">{c.securityH}</h2>
+      <p>{c.security}</p>
+
+      <h2 class="policy__h">{c.contactH}</h2>
+      <p>{c.contact}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy {
+    padding: 205px 0 140px;
+  }
+  .policy__col {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 800px;
+    margin-inline: auto;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+  .policy__h {
+    margin: 38px 0 14px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    color: var(--c-black);
+  }
+  h1.policy__h {
+    margin-top: 0;
+    margin-bottom: 32px;
+  }
+  .policy__col p + p,
+  .policy__list + p {
+    margin-top: 18px;
+  }
+  .policy__list {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  /* Live has an empty paragraph before each list, which shows as a blank line. */
+  .policy__list--gap {
+    margin-top: 44px;
+  }
+  .policy__h + .policy__list--gap {
+    margin-top: 26px;
+  }
+  .policy__list li::marker {
+    font-size: 0.8em;
+  }
+
+  @media (max-width: 767.98px) {
+    .policy {
+      padding: 140px 0 80px;
+    }
+    .policy__h {
+      font-size: 40px;
+      line-height: 1.05;
+      margin-top: 40px;
+    }
+  }
+</style>

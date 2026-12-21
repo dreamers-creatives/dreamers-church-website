@@ -3,17 +3,15 @@
  * calls t(lang) for its copy and localizePath(href, lang) for internal links.
  */
 import { en, type Dictionary } from './en';
+import { es } from './es';
 
 export const languages = ['en', 'es'] as const;
 export type Lang = (typeof languages)[number];
 export const defaultLang: Lang = 'en';
 
-// Register es here once src/i18n/es.ts exists:
-//   import { es } from './es';
-//   const dictionaries: Record<Lang, Dictionary> = { en, es };
-const dictionaries: Record<Lang, Dictionary> = { en, es: en };
+const dictionaries: Record<Lang, Dictionary> = { en, es };
 
-/** Copy for a language (Spanish falls back to English until es.ts exists). */
+/** Shared-component copy for a language. */
 export function t(lang: Lang = defaultLang): Dictionary {
   return dictionaries[lang] ?? dictionaries.en;
 }

@@ -14,7 +14,8 @@
  * Any prop passed explicitly overrides the looked-up value.
  *
  * Props:
- *   page          key into src/data/seo.ts + src/data/pages.ts ('/', '/beliefs', ...)
+ *   page          key into src/data/seo.ts + src/data/pages.ts ('/', '/beliefs', ...);
+ *                 with lang 'es', also into src/data/seo-es.ts (same English key)
  *   title, description, canonical
  *   ogTitle, ogDescription, ogImage (site-relative or absolute), ogType
  *   twitterCard   default 'summary_large_image'
@@ -38,9 +39,10 @@ import Footer from '../components/Footer.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import Analytics from '../components/Analytics.astro';
 import { getSeo } from '../data/seo';
+import { getSeoEs } from '../data/seo-es';
 import { getPageConfig } from '../data/pages';
 import { site } from '../data/site';
-import { alternatePaths, normalizePath, t, type Lang } from '../i18n';
+import { alternatePaths, localizePath, normalizePath, t, type Lang } from '../i18n';
 
 interface Props {
   page?: string;
@@ -65,12 +67,29 @@ interface Props {
 
 const props = Astro.props;
 const lang: Lang = props.lang ?? 'en';
-const seo = props.page ? getSeo(props.page) : undefined;
+const seoEn = props.page ? getSeo(props.page) : undefined;
+const seoEs = props.page && lang === 'es' ? getSeoEs(props.page) : undefined;
 const cfg = props.page ? getPageConfig(props.page) : undefined;
-if (props.page && !seo) console.warn(`[BaseLayout] no SEO entry for page "${props.page}"`);
+if (props.page && !seoEn && !seoEs) console.warn(`[BaseLayout] no SEO entry for page "${props.page}"`);
+if (props.page && lang === 'es' && !seoEs) console.warn(`[BaseLayout] no Spanish SEO entry for page "${props.page}"`);
 
 const path = normalizePath(Astro.url.pathname);
 const abs = (u: string) => (/^https?:\/\//.test(u) ? u : new URL(u, site.url).href);
+
+// Spanish pages: wording and JSON-LD from src/data/seo-es.ts, share image /
+// robots / card type from the English entry, canonical = the /es URL.
+const seo =
+  lang === 'es' && props.page
+    ? {
+        ...seoEn,
+        title: seoEs?.title ?? seoEn?.title,
+        description: seoEs?.description ?? seoEn?.description,
+        ogTitle: seoEs?.ogTitle,
+        ogDescription: seoEs?.ogDescription,
+        canonical: abs(localizePath(props.page, 'es')),
+        jsonLd: seoEs?.jsonLd ?? [],
+      }
+    : seoEn;
 
 const title = props.title ?? seo?.title ?? site.name;
 const description = props.description ?? seo?.description ?? '';

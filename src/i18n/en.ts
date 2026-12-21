@@ -2,10 +2,8 @@
  * English copy for SHARED components (header, menus, CTA band, contact block,
  * blog post template, footer). Page-specific copy lives in the page files.
  *
- * Spanish: create src/i18n/es.ts exporting `const es: Dictionary = {...}` with
- * the same keys, then register it in src/i18n/index.ts. The live site's
- * Spanish labels are IGLESIA, EVENTOS, ESPAÑOL, COLEGIO, RECURSOS, VISITA
- * (see capture/content/es/*.interactions.json).
+ * Spanish: src/i18n/es.ts (same keys). Page-specific copy for both languages
+ * lives in src/i18n/pages/<page>.ts.
  */
 export const en = {
   a11y: {
@@ -107,6 +105,6 @@ export const en = {
   },
 } as const;
 
-type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };
+export type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };
 /** Shape every language dictionary must have. */
 export type Dictionary = Widen<typeof en>;
