@@ -1,29 +1,365 @@
 ---
 /**
- * /prayer-and-fasting — PLACEHOLDER. Page builders: replace the TODO section with the real
- * sections. SEO, header theme and the contact block / CTA band / footer come
- * from BaseLayout via page="/prayer-and-fasting" (src/data/seo.ts, src/data/pages.ts).
- *
- * Reference: capture/content/prayer-and-fasting.json (+ .interactions.json, .mobile.json),
- * capture/pages/prayer-and-fasting.html, capture/screenshots/prayer-and-fasting-desktop.png / -mobile.png.
+ * /prayer-and-fasting — rebuilt from the live Framer page captured
+ * 21 Dec 2026: capture/pages/prayer-and-fasting.html,
+ * capture/content/prayer-and-fasting*.json, capture/screenshots/prayer-and-fasting-*.png.
  * Compare: node scripts/compare.mjs /prayer-and-fasting
+ *
+ * Sections: cream hero (title + praying-hands arch) -> black block (sign-up
+ * for the 21 days + "Dreamer's Church prayer for you") -> white "Prayer
+ * Resources" (intro, photo + text, four fast types). Contact block, CTA band
+ * and footer come from BaseLayout.
+ *
+ * SIGN-UP LINK: the Typeform URL is copied exactly from the live page. Its
+ * query string ends in "typeform-source=dreamerschurch.snappages.site"; that
+ * is only a tracking label for Typeform (nothing is loaded from SnapPages),
+ * but it does show up in a `grep snappages dist` check.
+ *
+ * The dates in the copy ("Monday, January 5th", "January 1st-February 9th")
+ * and the "year year" typo are exactly as on the live site.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Img from '../components/Img.astro';
+
+const signUpHref =
+  'https://8k5qf8m313q.typeform.com/to/zn5BWuFU?account_number=VR01&group_id=6956c02e66ff230715438ac7&typeform-source=dreamerschurch.snappages.site';
+
+const fasts = [
+  { icon: 'dICIrKxtanpAgT1zUXC3YK0o4k.svg', title: 'Complete Fast', body: 'In this fast, you drink only liquids, typically water with light juices as an option.' },
+  { icon: 'hJ7tIfY8v9zDP2riahqmwCM64.svg', title: 'Selective Fast', body: 'This type of fast involves removing certain elements from your diet. One example of a selective fast is the Daniel Fast, during which you remove meat, sweets, and bread from your diet and consume water and juice for fluids and fruits and vegetables for food.' },
+  { icon: 'smQMH2ebiUd9AQXsOCvf1wuU.svg', title: 'Partial Fast', body: 'This fast involves abstaining from eating any food in the morning and afternoon. This can either correlate to specific times of the day, such as 6:00 am to 6:00 pm, or from sunup to sundown.' },
+  { icon: 'xzTcDM2exTbBNEUfSJoJ2zvniA.svg', title: 'Soul Fast', body: 'This fast is a great option if you do not have much experience fasting food, have health issues that prevent you from fasting food, or if you wish to refocus certain areas of your life that are out of balance. For example, you might choose to stop using social media, playing video games, or watching television for the duration of the fast and then increase your time in prayer and reading the word.' },
+];
 ---
 <BaseLayout page="/prayer-and-fasting">
-  <section class="section bg-page todo-hero">
-    <div class="container">
-      <p class="t-label c-orange">TODO: build this page</p>
-      <h1 class="t-h1 c-navy">PRAYER & FASTING</h1>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-cream pf-hero">
+    <div class="container pf-hero__grid">
+      <h1 class="t-h1 pf-hero__title">
+        <span class="c-orange" data-appear>PRAYER &amp;</span>
+        <span class="c-navy" data-appear style="--appear-delay: .1s">FASTING</span>
+      </h1>
+      <div class="pf-hero__media" data-appear="fade" style="--appear-delay: .2s">
+        <Img
+          name="ZCwtp3i6F3mcaWgy9TSGblnFM.webp"
+          alt="Hands folded in prayer"
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 480px, (min-width: 768px) 355px, 434px"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIGN UP + PRAYER FOR YOU ============ -->
+  <section class="section bg-black grid-bg pf-about">
+    <div class="container pf-about__inner">
+      <div class="pf-row">
+        <div class="pf-row__title">
+          <h2 class="t-h2 c-white" data-appear>Sign up for 21 Days of <span class="c-orange">OVERFLOWING</span> Prayer and Fasting.</h2>
+          <div class="pf-row__btn" data-appear style="--appear-delay: .1s">
+            <Button href={signUpHref} external={false}>Sign Up For Daily videos</Button>
+          </div>
+        </div>
+        <p class="t-label pf-row__text" data-appear>
+          Every day, we’ll send you a text with a daily declaration and a link to a short, 3-minute YouTube video you can watch. Together, we’re going on a journey to learn what it looks like to live in God’s overflow. Each week will have a specific focus to help us as a faith community take one daily step forward into Kingdom Overflow.<br />Sign up today, and we’ll send you the first video on Monday, January 5th.
+        </p>
+      </div>
+
+      <div class="pf-row pf-row--top">
+        <div class="pf-row__title">
+          <h2 class="t-h2 c-orange" data-appear>DREAMER'S CHURCH<span class="c-white"> PRAYER FOR YOU</span></h2>
+        </div>
+        <p class="t-label pf-row__text" data-appear>
+          <em>“I pray that out of his glorious riches he may strengthen you with power through his Spirit in your inner being, so that Christ may dwell in your hearts through faith. And I pray that you, being rooted and established in love, may have power, together with all the Lord’s holy people, to grasp how wide and long and high and deep is the love of Christ, and to know this love that surpasses knowledge—that you may be filled to the measure of all the fullness of God.”</em> (Ephesians 3:16-19 NIV)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRAYER RESOURCES ============ -->
+  <section class="section bg-white pf-res">
+    <div class="container pf-res__inner">
+      <div class="pf-res__top">
+        <h2 class="t-h2 c-navy" data-appear>Prayer Resources</h2>
+        <p class="t-label pf-res__intro" data-appear>
+          If you sense God has more for your life, joining us for 21 Days of Fasting &amp; Prayer is a great place to start believing Him for all that He has for you. As you are intentional about seeking Him first, He will move on your behalf like never before. You will start to see the power of prayer impact your relationships, work, family, church, and every area of your life.
+        </p>
+      </div>
+
+      <div class="pf-res__split">
+        <div class="pf-res__media" data-appear>
+          <h3 class="pf-res__h">21 Days of Prayer and Fasting is For You!</h3>
+          <div class="pf-res__img">
+            <Img
+              name="xigfwIBHXuOk7uLYdKhtWBBzX7M.jpg"
+              alt="Hands clasped in prayer on a wooden pew"
+              sizes="(min-width: 1200px) 645px, calc(100vw - 40px)"
+            />
+          </div>
+        </div>
+        <div class="pf-res__copy" data-appear style="--appear-delay: .1s">
+          <p class="pf-mono">At Dreamer's Church, we encourage prayer fasting to kick off each year year. This is part of a season of focused prayer as a church family. As a church we will be praying and fasting together January 1st-February 9th. Whether you're doing the Liquid fast, Daniel Fast, or a different type of fast, we would love for you to be part of prayer and fasting in some way.</p>
+          <h3 class="pf-res__types">TYPES OF FAST</h3>
+          <p class="pf-mono">Your personal fast should present a level of challenge, but it is very important to know your body, and your options, and most importantly, to seek God in prayer and follow what the Holy Spirit leads you to do.</p>
+        </div>
+      </div>
+
+      <ul class="pf-fasts" role="list">
+        {fasts.map((f, i) => (
+          <li class="pf-card" data-appear style={`--appear-delay: ${i * 0.08}s`}>
+            <Img name={f.icon} alt="" class="pf-card__icon" width={50} height={50} />
+            <div class="pf-card__text">
+              <h4 class="pf-card__title">{f.title}</h4>
+              <p class="pf-card__body">{f.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .todo-hero {
-    padding: 200px 0 120px;
+  /* ---------- Hero ---------- */
+  .pf-hero {
+    padding: 215px 0 130px;
   }
-  .todo-hero h1 {
-    overflow-wrap: anywhere;
+  .pf-hero__grid {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .pf-hero__title {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 744px;
+    /* live: an empty 37px text line + 10px gap sits under the title */
+    padding-bottom: 47px;
+  }
+  .pf-hero__title span {
+    display: block;
+  }
+  .pf-hero__media {
+    flex: none;
+    width: 480px;
+    margin-left: auto;
+  }
+  .pf-hero__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Black block ---------- */
+  .pf-about {
+    padding: 130px 0;
+    overflow: hidden;
+  }
+  .pf-about::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 200px;
+    background: linear-gradient(180deg, #000 0%, #00000080 50%, #0000 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .pf-about__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 140px;
+  }
+  .pf-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .pf-row__title {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-bottom: 200px;
+  }
+  /* the second block's text starts level with its heading on the live page */
+  .pf-row--top .pf-row__title {
+    padding-bottom: 0;
+    align-self: flex-start;
+  }
+  .pf-row--top {
+    align-items: flex-start;
+  }
+  .pf-row__btn {
+    display: flex;
+    align-items: center;
+    height: 65px;
+  }
+  .pf-row__text {
+    flex: none;
+    width: 532px;
+    max-width: 100%;
+    color: var(--c-white);
+  }
+  .pf-row__text em {
+    font-style: italic;
+  }
+
+  /* ---------- Prayer resources ---------- */
+  .pf-res {
+    padding: 130px 0;
+  }
+  .pf-res__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+  .pf-res__top {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+  .pf-res__intro {
+    color: var(--c-black);
+  }
+  .pf-res__split {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .pf-res__media,
+  .pf-res__copy {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pf-res__media {
+    gap: 30px;
+  }
+  .pf-res__copy {
+    gap: 10px;
+  }
+  .pf-res__h {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+    color: var(--c-black);
+  }
+  .pf-res__img {
+    height: 260px;
+    border-radius: 25px;
+    overflow: hidden;
+  }
+  .pf-res__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pf-mono {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -1px;
+    color: var(--c-black);
+  }
+  .pf-res__types {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: -0.04em;
+    color: var(--c-black);
+  }
+  .pf-fasts {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+  }
+  .pf-card {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 44px;
+    padding: 10px 20px;
+    border-left: 1px solid var(--c-hairline);
+  }
+  .pf-card :global(.pf-card__icon) {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .pf-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 228px;
+  }
+  .pf-card__title {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -1px;
+    color: var(--c-black);
+  }
+  .pf-card__body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .pf-hero { padding: 160px 0 100px; }
+    .pf-hero__media { width: 355px; }
+    .pf-about { padding: 80px 0; }
+    .pf-about__inner { gap: 30px; }
+    .pf-row { align-items: flex-start; gap: 40px; }
+    .pf-row__title { flex: none; width: 334px; padding-bottom: 0; }
+    .pf-row__text { flex: 1 1 0; width: auto; }
+    .pf-res { padding: 80px 0; }
+    .pf-res__inner { gap: 48px; }
+    .pf-res__split { flex-direction: column; }
+    .pf-res__media, .pf-res__copy { flex: none; width: 100%; }
+    .pf-fasts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .pf-res__img { border-radius: 10px; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .pf-hero { padding: 120px 0 60px; }
+    .pf-hero__grid { flex-direction: column; align-items: stretch; gap: 35px; }
+    .pf-hero__title { max-width: 350px; }
+    .pf-hero__media { width: 100%; max-width: 434px; height: 315px; margin: 0; }
+    .pf-hero__media :global(img) { height: 100%; object-fit: contain; }
+
+    .pf-about { padding: 60px 0; }
+    /* live breaks "OVERFLOWIN-G" mid-word on phones rather than overflow */
+    .pf-about h2 { overflow-wrap: anywhere; }
+    .pf-row, .pf-row--top { flex-direction: column; gap: 30px; }
+    .pf-row__title { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+    .pf-row__btn { height: auto; }
+    .pf-row__text { flex: none; width: 100%; }
+
+    .pf-res { padding: 60px 0; }
+    .pf-res__inner { gap: 24px; }
+    .pf-res__top { gap: 30px; }
+    .pf-res__split { gap: 10px; }
+    .pf-res__media { gap: 10px; }
+    .pf-res__h { font-size: 22px; }
+    .pf-fasts { grid-template-columns: 1fr; gap: 10px; }
+    .pf-card {
+      padding: 20px 20px 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--c-hairline);
+    }
+    .pf-card__text { max-width: none; }
   }
 </style>
