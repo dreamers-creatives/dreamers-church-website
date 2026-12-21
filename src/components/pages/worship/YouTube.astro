@@ -10,17 +10,22 @@
  *          (https://www.youtube.com/embed/<id>?...&autoplay=0). On click it is
  *          loaded with autoplay=1 so one click starts the video.
  *   label  accessible name, e.g. "Play video: Enthroned"
+ *   lang   'en' (default) | 'es': wording of the no-JavaScript link
  *   class
  *
  * Without JavaScript the button is replaced by a plain link to the video on
  * YouTube (<noscript>).
  */
+import type { Lang } from '../../../i18n';
+
 interface Props {
   src: string;
   label: string;
+  lang?: Lang;
   class?: string;
 }
-const { src, label, class: className } = Astro.props;
+const { src, label, lang = 'en', class: className } = Astro.props;
+const onYouTube = lang === 'es' ? 'en YouTube' : 'on YouTube';
 const id = new URL(src).pathname.split('/').pop()!;
 const thumb = `https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`;
 const watch = `https://www.youtube.com/watch?v=${id}`;
@@ -33,7 +38,7 @@ const watch = `https://www.youtube.com/watch?v=${id}`;
       <path d="M 45,24 27,14 27,34" fill="#fff" />
     </svg>
   </button>
-  <noscript><a class="yt__fallback" href={watch}>{label} on YouTube</a></noscript>
+  <noscript><a class="yt__fallback" href={watch}>{label} {onYouTube}</a></noscript>
 </div>
 
 <script>
