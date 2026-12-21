@@ -1,0 +1,77 @@
+/*
+ * Design tokens measured from the live dreamerschurch.com (Framer) site.
+ * Source: capture/design-notes.md and capture/_scripts/design-probe.json.
+ *
+ * Breakpoints (the live Framer site's own media queries, read from the saved HTML):
+ *   desktop  >= 1200px
+ *   tablet   768px - 1199.98px
+ *   phone    <= 767.98px
+ * CSS custom properties cannot be used inside @media, so write the numbers:
+ *   @media (max-width: 1199.98px) { ...tablet and phone... }
+ *   @media (max-width: 767.98px)  { ...phone only... }
+ */
+:root {
+  /* ---- Colours ---- */
+  --c-orange: #ea4f21;        /* primary: accent words, VISIT / CTA buttons, ticker band */
+  --c-orange-hover: #fc6432;  /* Framer's hover tint of the orange */
+  --c-navy: #223b4a;          /* dark heading words on light pages */
+  --c-peach: #ffdfd5;         /* heading text on black, CTA band */
+  --c-coral: #ff9c7e;         /* secondary accent */
+  --c-cream: #fff5ee;         /* contact section background */
+  --c-bg: #f6f6f6;            /* page background, footer link text */
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-ink: #131518;           /* near-black panels */
+  --c-ink-2: #191919;         /* contact-form card */
+  --c-body: #3b3b3b;          /* body copy on light backgrounds */
+  --c-slate: #5f6a76;         /* muted text */
+  --c-hairline: #cacaca;      /* hairlines and borders */
+  --c-grid: rgba(217, 217, 217, 0.05);   /* faint grid over black sections */
+  --c-overlay-light: rgba(246, 246, 246, 0.3);
+  --c-divider: rgba(217, 217, 217, 0.5);
+
+  /* ---- Fonts ----
+   * --font-display is the ONE place the heading font is chosen.
+   * See src/styles/fonts.css for the licence note and how to swap to
+   * DM Serif Display. */
+  --font-display: 'Strong Regular', 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  /* Strong Regular only has capital letters: lowercase text ("dream",
+   * "Have Questions or Need Help?") is DRAWN as capitals by the font itself.
+   * Any other font needs real uppercasing to look the same, so if you swap
+   * --font-display, set this to `uppercase`. */
+  --display-case: none;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-title: 'Hanken Grotesk', 'Poppins', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  /* ---- Layout ---- */
+  --max-width: 1320px;        /* content width (60px gutters at 1440) */
+  --gutter: 60px;             /* side padding: 60 desktop, 30 tablet, 20 phone */
+  --header-pad: 30px;         /* fixed header padding */
+
+  /* ---- Shape ---- */
+  --radius-pill: 30px;        /* buttons */
+  --radius-round: 100px;      /* nav pill, language pill */
+  --radius-card: 10px;
+  --radius-logo: 12px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --appear-duration: 0.8s;
+  --appear-distance: 40px;
+}
+
+@media (max-width: 1199.98px) {
+  :root {
+    --gutter: 30px;
+    --header-pad: 20px 30px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --gutter: 20px;
+    --header-pad: 20px;
+  }
+}
