@@ -284,7 +284,7 @@ button {
  * right | scale). Optional delay: style="--appear-delay: 0.2s".
  * src/scripts/appear.ts adds .is-visible when the element enters the
  * viewport. Without JS, or with prefers-reduced-motion, everything is
- * simply visible.
+ * simply visible; if the script fails, a CSS fallback shows it after 2.5s.
  * ====================================================================== */
 html.js [data-appear] {
   opacity: 0;
@@ -301,6 +301,18 @@ html.js [data-appear='scale'] { transform: scale(0.92); }
 html.js [data-appear].is-visible {
   opacity: 1;
   transform: none;
+}
+/* Safety net: if src/scripts/appear.ts never runs (blocked, failed to load,
+ * old browser), it never adds .appear-ready to <html>, and after 2.5s this
+ * animation shows everything anyway. Content can never stay invisible. */
+html.js:not(.appear-ready) [data-appear] {
+  animation: appear-failsafe 0.4s var(--ease-out) 2.5s forwards;
+}
+@keyframes appear-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ======================================================================
@@ -346,6 +358,7 @@ html.js [data-appear].is-visible {
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
   }
   .ticker__track {
     animation: none;

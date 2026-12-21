@@ -7,6 +7,8 @@
 const SELECTOR = '[data-appear]';
 
 function run() {
+  // Tell the CSS fallback in global.css that the script is running.
+  document.documentElement.classList.add('appear-ready');
   const els = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {
