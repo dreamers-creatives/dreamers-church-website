@@ -1,16 +1,31 @@
 ---
+/**
+ * / — PLACEHOLDER. Page builders: replace the TODO section with the real
+ * sections. SEO, header theme and the contact block / CTA band / footer come
+ * from BaseLayout via page="/" (src/data/seo.ts, src/data/pages.ts).
+ *
+ * Reference: capture/content/index.json (+ .interactions.json, .mobile.json),
+ * capture/pages/index.html, capture/screenshots/index-desktop.png / -mobile.png.
+ * Compare: node scripts/compare.mjs /
+  Hero video: heroVideo in src/data/site.ts (/video/hero.mp4 + poster). Events: src/data/events.ts.
+  The seasonal Advent pop-up on the live home page is intentionally NOT rebuilt.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
+<BaseLayout page="/">
+  <section class="section bg-black todo-hero">
+    <div class="container">
+      <p class="t-label c-orange">TODO: build this page</p>
+      <h1 class="t-h1 c-white">BROKENNESS TRANSFORMED INTO PURPOSE</h1>
+    </div>
+  </section>
+</BaseLayout>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<style>
+  .todo-hero {
+    padding: 200px 0 120px;
+  }
+  .todo-hero h1 {
+    overflow-wrap: anywhere;
+  }
+</style>

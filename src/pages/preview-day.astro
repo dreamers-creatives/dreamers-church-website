@@ -1,0 +1,29 @@
+---
+/**
+ * /preview-day — PLACEHOLDER. Page builders: replace the TODO section with the real
+ * sections. SEO, header theme and the contact block / CTA band / footer come
+ * from BaseLayout via page="/preview-day" (src/data/seo.ts, src/data/pages.ts).
+ *
+ * Reference: capture/content/preview-day.json (+ .interactions.json, .mobile.json),
+ * capture/pages/preview-day.html, capture/screenshots/preview-day-desktop.png / -mobile.png.
+ * Compare: node scripts/compare.mjs /preview-day
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout page="/preview-day">
+  <section class="section bg-page todo-hero">
+    <div class="container">
+      <p class="t-label c-orange">TODO: build this page</p>
+      <h1 class="t-h1 c-navy">PREVIEW COLLEGE</h1>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .todo-hero {
+    padding: 200px 0 120px;
+  }
+  .todo-hero h1 {
+    overflow-wrap: anywhere;
+  }
+</style>

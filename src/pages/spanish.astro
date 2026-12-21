@@ -1,0 +1,29 @@
+---
+/**
+ * /spanish — PLACEHOLDER. Page builders: replace the TODO section with the real
+ * sections. SEO, header theme and the contact block / CTA band / footer come
+ * from BaseLayout via page="/spanish" (src/data/seo.ts, src/data/pages.ts).
+ *
+ * Reference: capture/content/spanish.json (+ .interactions.json, .mobile.json),
+ * capture/pages/spanish.html, capture/screenshots/spanish-desktop.png / -mobile.png.
+ * Compare: node scripts/compare.mjs /spanish
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout page="/spanish">
+  <section class="section bg-black todo-hero">
+    <div class="container">
+      <p class="t-label c-orange">TODO: build this page</p>
+      <h1 class="t-h1 c-white">BIENVENIDO A DREAMER'S CHURCH</h1>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .todo-hero {
+    padding: 200px 0 120px;
+  }
+  .todo-hero h1 {
+    overflow-wrap: anywhere;
+  }
+</style>

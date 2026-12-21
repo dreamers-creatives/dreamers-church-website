@@ -1,0 +1,31 @@
+---
+/**
+ * /visit — PLACEHOLDER. Page builders: replace the TODO section with the real
+ * sections. SEO, header theme and the contact block / CTA band / footer come
+ * from BaseLayout via page="/visit" (src/data/seo.ts, src/data/pages.ts).
+ *
+ * Reference: capture/content/visit.json (+ .interactions.json, .mobile.json),
+ * capture/pages/visit.html, capture/screenshots/visit-desktop.png / -mobile.png.
+ * Compare: node scripts/compare.mjs /visit
+  This page shows the contact block MID-PAGE (after the photo collage,
+  before "VISIT US THIS SUNDAY"): render <ContactBlock /> there (import from ../components/ContactBlock.astro).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout page="/visit">
+  <section class="section bg-black todo-hero">
+    <div class="container">
+      <p class="t-label c-orange">TODO: build this page</p>
+      <h1 class="t-h1 c-white">VISIT DREAMER'S CHURCH AUSTIN</h1>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .todo-hero {
+    padding: 200px 0 120px;
+  }
+  .todo-hero h1 {
+    overflow-wrap: anywhere;
+  }
+</style>

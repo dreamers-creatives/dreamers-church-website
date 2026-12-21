@@ -1,0 +1,31 @@
+---
+/**
+ * /blog — PLACEHOLDER. Page builders: replace the TODO section with the real
+ * sections. SEO, header theme and the contact block / CTA band / footer come
+ * from BaseLayout via page="/blog" (src/data/seo.ts, src/data/pages.ts).
+ *
+ * Reference: capture/content/blog.json (+ .interactions.json, .mobile.json),
+ * capture/pages/blog.html, capture/screenshots/blog-desktop.png / -mobile.png.
+ * Compare: node scripts/compare.mjs /blog
+  Blog posts will come from the `blog` content collection (src/content.config.ts);
+  cover images are in src/assets/images/blog/. Post pages are NOT built yet.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout page="/blog">
+  <section class="section bg-page todo-hero">
+    <div class="container">
+      <p class="t-label c-orange">TODO: build this page</p>
+      <h1 class="t-h1 c-navy">DREAMER'S CHURCH BLOG</h1>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .todo-hero {
+    padding: 200px 0 120px;
+  }
+  .todo-hero h1 {
+    overflow-wrap: anywhere;
+  }
+</style>
