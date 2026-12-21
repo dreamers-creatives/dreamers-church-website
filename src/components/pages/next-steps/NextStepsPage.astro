@@ -1,0 +1,197 @@
+---
+/**
+ * /next-steps and /es/next-steps (same layout; wording from
+ * src/i18n/pages/next-steps.ts). See src/pages/next-steps.astro for the
+ * capture notes and the live quirks kept on purpose.
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Img from '../../Img.astro';
+import Button from '../../Button.astro';
+import { nextStepsCopy } from '../../../i18n/pages/next-steps';
+import type { Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = nextStepsCopy[lang];
+
+const signUpHref = 'https://dreamerschurch.churchcenter.com/people/forms/13107';
+
+/** image and Sign Up button per class ("Find Community" has no button, as live) */
+const stepMedia = [
+  { image: 'Jed65SB5VW30QbLzDsXiU2T8sk.png', button: true },
+  { image: 'UnHGXZUYRUeYyPon4wx1w1LZwU.png', button: false },
+  { image: 'bfIwHEPEBoAeb0V77X3rIoV7U.png', button: true },
+  { image: 'qHJsqmqfdEsjgObuY3xIk61eas.png', button: true },
+];
+const steps = c.steps.map((s, i) => ({ ...s, ...stepMedia[i] }));
+---
+<BaseLayout page="/next-steps" lang={lang}>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-black nhero" aria-labelledby="nhero-title">
+    <div class="container nhero__grid">
+      <h1 class="t-h1 nhero__title" id="nhero-title">
+        <span class="c-white">{c.heroA}</span>{' '}
+        <span class="c-orange">{c.heroB}</span>
+      </h1>
+      <div class="nhero__media" data-appear="scale">
+        <Img
+          name="R12XgeFvsYalMUoSfdzATECuEZM.webp"
+          alt={c.heroAlt}
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 590px, (min-width: 768px) 60vw, calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE FOUR STEPS ============ -->
+  <section class="section bg-white nsteps" aria-label={c.listLabel}>
+    <ul class="nsteps__list" role="list">
+      {steps.map((s, i) => (
+        <li class="nstep" data-appear>
+          <div class="nstep__media">
+            <Img
+              name={s.image}
+              alt={s.alt}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              sizes="(min-width: 1200px) 550px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+            />
+          </div>
+          <div class="nstep__body">
+            <h2 class="nstep__title">{s.title}</h2>
+            <div class="nstep__text">
+              {s.paragraphs.map((p) => <p set:html={p} />)}
+            </div>
+            {s.button && (
+              <Button href={signUpHref} variant="black" class="nstep__btn" lang={lang}>{c.signUp}</Button>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------------- Hero ---------------- */
+  .nhero {
+    padding: 215px 0 130px;
+    overflow: hidden;
+  }
+  .nhero__grid {
+    display: grid;
+    grid-template-columns: 1fr 590px;
+    gap: 40px;
+    align-items: center;
+  }
+  .nhero__title {
+    margin-bottom: 30px;
+  }
+  .nhero__title span {
+    display: block;
+  }
+  .nhero__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------------- Steps ---------------- */
+  .nsteps {
+    padding: 130px 0 130px;
+  }
+  /* The live rows run wider than the usual column: 30px from each edge. */
+  .nsteps__list {
+    width: calc(100% - 60px);
+    max-width: 1380px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 86px;
+  }
+  .nstep {
+    display: grid;
+    grid-template-columns: 550px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .nstep__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 550 / 344;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .nstep__title {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--c-black);
+  }
+  .nstep__text {
+    margin-top: 24px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--c-black);
+  }
+  .nstep__text :global(strong) {
+    font-weight: 700;
+  }
+  .nstep__body :global(.nstep__btn) {
+    margin-top: 26px;
+  }
+
+  /* ---------------- Tablet ---------------- */
+  @media (max-width: 1199.98px) {
+    .nhero__grid {
+      grid-template-columns: 1fr;
+    }
+    .nhero__media {
+      max-width: 590px;
+    }
+    .nstep {
+      grid-template-columns: 45% 1fr;
+    }
+  }
+
+  /* ---------------- Phone ---------------- */
+  @media (max-width: 767.98px) {
+    .nhero {
+      padding: 120px 0 60px;
+    }
+    .nhero__title {
+      font-size: 60px;
+      margin-bottom: 0;
+    }
+    .nhero__grid {
+      gap: 40px;
+    }
+    .nsteps {
+      padding: 60px 0 80px;
+    }
+    .nsteps__list {
+      width: calc(100% - 40px);
+      gap: 80px;
+    }
+    .nstep {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .nstep__title {
+      font-size: 30px;
+    }
+    .nstep__text {
+      margin-top: 30px;
+      font-size: 18px;
+    }
+  }
+</style>

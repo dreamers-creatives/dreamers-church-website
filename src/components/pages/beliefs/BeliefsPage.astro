@@ -1,0 +1,202 @@
+---
+/**
+ * /beliefs and /es/beliefs (same layout; wording from
+ * src/i18n/pages/beliefs.ts). See src/pages/beliefs.astro for the capture
+ * and layout notes.
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Img from '../../Img.astro';
+import { beliefsCopy } from '../../../i18n/pages/beliefs';
+import type { Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = beliefsCopy[lang];
+const cols = c.columns.length;
+---
+<BaseLayout page="/beliefs" lang={lang}>
+  <!-- ============ HERO ============ -->
+  <section class="section bf-hero">
+    <div class="container bf-hero__grid">
+      <div class="bf-hero__text">
+        <h1 class="t-h1 bf-hero__title">
+          <span class="c-orange" data-appear>{c.heroWhat}</span>{' '}
+          <span class="c-white" data-appear style="--appear-delay: .1s">{c.heroBelieve}</span>
+        </h1>
+        <p class="bf-hero__quote" data-appear style="--appear-delay: .2s">
+          {c.quoteA}<span class="c-orange">{c.quoteB}</span>{c.quoteC}
+        </p>
+      </div>
+      <div class="bf-hero__media" data-appear="fade" style="--appear-delay: .2s">
+        <Img
+          name="7MG2tL0rSQRRN6oGfAVvgztddm0.webp"
+          alt={c.heroAlt}
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 640px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CORE BELIEFS ============ -->
+  <section class="section bg-white bf-core">
+    <div class="container bf-core__inner">
+      <h2 class="t-h2 bf-core__title" data-appear>
+        <span class="c-navy">{c.coreA}</span><span class="c-orange">{c.coreB}</span>
+      </h2>
+
+      <div class="bf-grid">
+        {c.columns.map((column, ci) => (
+          <div class="bf-col">
+            {column.map((b, r) => (
+              <article class="bf-card" style={`--order:${r * cols + ci}`} data-appear>
+                <Img name={b.icon} alt={b.alt} class="bf-card__icon" width={50} height={50} />
+                <div class="bf-card__text">
+                  <h3 class="bf-card__title">{b.title}</h3>
+                  <p class="bf-card__body">{b.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div class="bf-banner" data-appear>
+        <Img
+          name="tXtwZrrLBJiSf1d6KI9KcJvdss.webp"
+          alt={c.bannerAlt}
+          sizes="(min-width: 1440px) 1320px, (min-width: 768px) calc(100vw - 60px), calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .bf-hero {
+    background: var(--c-navy);
+    padding: 215px 0 130px;
+  }
+  .bf-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+  .bf-hero__title span {
+    display: block;
+  }
+  .bf-hero__quote {
+    max-width: 400px;
+    margin-top: 10px;
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    color: var(--c-white);
+  }
+  .bf-hero__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Core beliefs ---------- */
+  .bf-core {
+    padding: 130px 0;
+  }
+  .bf-core__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+  .bf-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px 30px;
+    width: 1140px;
+    max-width: 100%;
+  }
+  .bf-col {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+  .bf-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 44px;
+    padding: 10px 20px;
+    border-left: 1px solid var(--c-hairline);
+  }
+  .bf-card :global(.bf-card__icon) {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .bf-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 228px;
+  }
+  .bf-card__title {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -1px;
+    color: var(--c-black);
+    white-space: pre-wrap;
+  }
+  .bf-card__body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .bf-banner :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .bf-hero { padding: 160px 0 100px; }
+    .bf-hero__grid { grid-template-columns: 1fr 355px; }
+    .bf-core { padding: 80px 0; }
+    .bf-core__inner { gap: 48px; }
+    .bf-grid { width: 100%; grid-template-columns: repeat(2, 1fr); }
+    .bf-col { display: contents; }
+    .bf-card { order: var(--order); }
+    .bf-card__text { max-width: none; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .bf-hero { padding: 120px 0 60px; }
+    .bf-hero__grid { grid-template-columns: 1fr; gap: 35px; }
+    .bf-hero__title { max-width: 350px; }
+    .bf-hero__quote { max-width: none; }
+    /* live: 434x315 box, image contained (about 337px wide on a 390 screen) */
+    .bf-hero__media :global(img) { height: 315px; object-fit: contain; }
+    .bf-core { padding: 60px 0; }
+    .bf-core__inner { gap: 24px; }
+    .bf-core__title span { display: block; }
+    .bf-grid { grid-template-columns: 1fr; gap: 10px; }
+    .bf-card {
+      padding: 20px 20px 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--c-hairline);
+    }
+  }
+</style>

@@ -1,0 +1,319 @@
+---
+/**
+ * /small-groups and /es/small-groups (same layout; wording from
+ * src/i18n/pages/small-groups.ts). See src/pages/small-groups.astro for the
+ * capture notes and the live-site quirks kept on purpose.
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Button from '../../Button.astro';
+import Img from '../../Img.astro';
+import { smallGroupsCopy } from '../../../i18n/pages/small-groups';
+import type { Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = smallGroupsCopy[lang];
+
+const groupsHref = 'https://dreamerschurch.churchcenter.com/groups/small-group-categories';
+const encounterHref = 'https://dreamerschurch.churchcenter.com/registrations/signups/3414494';
+
+/** card images; the first two link to the Encounter Day sign-up (as live) */
+const cardImages = [
+  { img: 'TJVlVFahMvbVsbwrnh1UCMI38s.png', link: true },
+  { img: 'aa0oO5cr2M6Pcn0aezYm4ASIyU.png', link: true },
+  { img: 'wn1vVe3fZ8b4tMVaCnzjC5FS894.png', link: false },
+  { img: 'HDREDpaH5VdopH1ZaUVewXDjSGA.png', link: false },
+];
+const focuses = c.focuses.map((f, i) => ({ ...f, ...cardImages[i] }));
+const cardSizes = '(min-width: 1200px) 308px, (min-width: 768px) 45vw, calc(100vw - 40px)';
+---
+<BaseLayout page="/small-groups" lang={lang}>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-navy sg-hero">
+    <div class="container sg-hero__grid">
+      <h1 class="t-h1 sg-hero__title">
+        <span class="c-orange" data-appear>{c.heroA}</span>{' '}
+        <span class="c-white" data-appear style="--appear-delay: .1s">{c.heroB}</span>
+      </h1>
+      <div class="sg-hero__media" data-appear="fade">
+        <Img
+          name="0ac4WcsJmMPR7jYqDmIRWFRHfyg.webp"
+          alt={c.heroAlt}
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 733px, (min-width: 768px) 50vw, calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WE ARE COMMUNITY ============ -->
+  <section class="section bg-black grid-bg sg-community" aria-labelledby="sg-community-title">
+    <div class="container sg-community__grid">
+      <h2 class="t-h2 sg-community__title" id="sg-community-title" data-appear>
+        <span class="c-white">{c.communityA}</span>{' '}
+        <span class="c-orange">{c.communityB}</span>
+      </h2>
+      <div class="sg-community__text">
+        <p class="t-label c-white" data-appear>
+          {c.community}
+        </p>
+        <h3 class="sg-community__h3 c-orange" data-appear>{c.ready}</h3>
+        <div data-appear>
+          <Button href={groupsHref} lang={lang}>{c.seeAll}</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sg-flow">
+    <!-- ============ ENCOUNTER DAY ============ -->
+    <section class="section bg-page sg-encounter" aria-labelledby="sg-encounter-title">
+      <div class="container sg-encounter__grid">
+        <a class="sg-encounter__media" href={encounterHref} target="_blank" rel="noopener" data-appear>
+          <Img
+            name="dvANBJWlL7VWaq7SMZQAh0000Q.webp"
+            alt={c.encounterAlt}
+            sizes="(min-width: 1200px) 600px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+          />
+        </a>
+        <div class="sg-encounter__text">
+          <h2 class="t-h2 c-orange" id="sg-encounter-title" data-appear>{c.encounterTitle}</h2>
+          <p class="t-body t-body-grey" data-appear>
+            {c.encounter}
+          </p>
+          <div class="sg-encounter__cta" data-appear>
+            <Button href={encounterHref} variant="black" external={false} lang={lang}>{c.learnMore}</Button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DISCIPLESHIP PATHWAY ============ -->
+    <section class="section bg-white sg-pathway" aria-labelledby="sg-pathway-title">
+      <div class="container">
+        <h2 class="t-h2 c-orange sg-pathway__title" id="sg-pathway-title" data-appear>
+          {c.pathwayA}<span class="c-navy">{c.pathwayB}</span>
+        </h2>
+        <p class="t-label sg-pathway__intro" data-appear>
+          <strong>{c.introStrong}</strong>{c.introA}<br />&nbsp;<br />
+          <strong>{c.focusesTitle}</strong><br />
+          {c.introB}
+        </p>
+        <ul class="sg-pathway__cards" role="list">
+          {focuses.map((f, i) => (
+            <li class="sg-card" data-appear style={`--appear-delay: ${i * 0.1}s`}>
+              {f.link ? (
+                <a class="sg-card__media" href={encounterHref} target="_blank" rel="noopener">
+                  <Img name={f.img} alt={f.alt} sizes={cardSizes} />
+                </a>
+              ) : (
+                <div class="sg-card__media">
+                  <Img name={f.img} alt={f.alt} sizes={cardSizes} />
+                </div>
+              )}
+              <div class="sg-card__text">
+                <h3 class="sg-card__title">{f.title}</h3>
+                <p><strong>{c.focusLabel}</strong>: <em>{f.focus}</em></p>
+                <p>{f.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE FOCUS ============ -->
+    <section class="section bg-orange sg-experience" aria-labelledby="sg-experience-title">
+      <div class="container">
+        <h2 class="t-h2 c-white" id="sg-experience-title" data-appear>{c.experienceTitle}</h2>
+        <div class="t-body sg-experience__text" data-appear>
+          <p>
+            <strong>{c.experienceStrong}</strong>{c.experienceA}
+          </p>
+          <p>
+            {c.experienceB}
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .sg-hero {
+    padding: 215px 0 130px;
+  }
+  .sg-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 733px;
+    align-items: center;
+    gap: 40px;
+  }
+  .sg-hero__title span {
+    display: block;
+  }
+  .sg-hero__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- We are community ---------- */
+  .sg-community {
+    padding: 130px 0;
+    --grid-row: 41px;
+    --grid-cols: 18;
+  }
+  .sg-community__grid {
+    display: grid;
+    grid-template-columns: 538px 532px;
+    justify-content: space-between;
+    align-items: start;
+  }
+  .sg-community__title span {
+    display: block;
+  }
+  .sg-community__h3 {
+    margin: 28px 0 30px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -1.4px;
+  }
+
+  /* ---------- Flow wrapper (mobile reorders sections) ---------- */
+  .sg-flow {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Encounter day ---------- */
+  .sg-encounter {
+    padding: 130px 0;
+  }
+  .sg-encounter__grid {
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .sg-encounter__media {
+    display: block;
+    border-radius: 25px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+  .sg-encounter__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sg-encounter__text .t-body {
+    margin-top: 10px;
+  }
+  .sg-encounter__cta {
+    margin-top: 10px;
+  }
+
+  /* ---------- Discipleship pathway ---------- */
+  .sg-pathway {
+    padding: 130px 0;
+  }
+  .sg-pathway__title {
+    max-width: 716px;
+  }
+  .sg-pathway__intro {
+    margin-top: 60px;
+    color: var(--c-black);
+  }
+  .sg-pathway__intro strong {
+    font-weight: 700;
+  }
+  .sg-pathway__cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin: 60px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sg-card__media {
+    display: block;
+    aspect-ratio: 500 / 647;
+    overflow: hidden;
+  }
+  .sg-card__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sg-card__text {
+    margin-top: 10px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--c-black);
+  }
+  .sg-card__title {
+    font: inherit;
+    font-weight: 700;
+    color: var(--c-orange);
+  }
+  .sg-card__text p {
+    margin-top: 25.2px;
+  }
+
+  /* ---------- Experience focus ---------- */
+  .sg-experience {
+    padding: 130px 0;
+  }
+  .sg-experience__text {
+    margin-top: 11px;
+    color: var(--c-white);
+  }
+  .sg-experience__text p + p {
+    margin-top: 25.6px;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .sg-hero__grid { grid-template-columns: 1fr 50%; }
+    .sg-community__grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .sg-encounter__grid { grid-template-columns: 45% 1fr; }
+    .sg-pathway__cards { grid-template-columns: repeat(2, 1fr); gap: 50px 30px; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .sg-hero { padding: 120px 0 60px; }
+    .sg-hero__grid { grid-template-columns: 1fr; gap: 35px; }
+
+    .sg-community { padding: 60px 0; }
+    .sg-community__grid { grid-template-columns: 1fr; gap: 30px; }
+    .sg-community__h3 { margin: 26px 0 30px; font-size: 30px; line-height: 1.4; }
+
+    .sg-encounter { padding: 60px 0; }
+    .sg-encounter__grid { grid-template-columns: 1fr; gap: 32px; }
+    .sg-encounter__media { border-radius: 10px; }
+    .sg-encounter__text .t-body { margin-top: 20px; }
+    .sg-encounter__cta { margin-top: 20px; text-align: center; }
+
+    /* Live phone layout: Experience Focus before Discipleship Pathway. */
+    .sg-encounter { order: 1; }
+    .sg-experience { order: 2; }
+    .sg-pathway { order: 3; }
+
+    .sg-pathway { padding: 60px 0; }
+    .sg-pathway__intro { margin-top: 24px; }
+    .sg-pathway__cards { grid-template-columns: 1fr; gap: 60px; margin-top: 24px; }
+
+    .sg-experience { padding: 60px 0; }
+    .sg-experience__text { margin-top: 21px; }
+  }
+</style>
