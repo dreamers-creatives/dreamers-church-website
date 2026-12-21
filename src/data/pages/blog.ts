@@ -14,8 +14,8 @@
  * `cover` is the index thumbnail: the post's og:image, except LEGACY, whose
  * live index thumbnail is a different picture (DqnEkiTdr5IA9ciwmffLBQJEfE.png).
  * It is the original Framer filename; the image lives in
- * src/assets/images/blog/. A few covers were not copied into the site yet; the
- * page shows a grey box for those (see hasImg() in src/pages/blog.astro).
+ * src/assets/images/blog/. Every cover is there; a missing one would show as a
+ * grey box (see hasImg() in src/pages/blog.astro).
  *
  * LATER: when the posts move into the `blog` content collection, replace
  * `blogPosts` with getCollection('blog') mapped to the same `BlogCard` shape
