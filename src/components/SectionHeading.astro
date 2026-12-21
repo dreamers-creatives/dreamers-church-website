@@ -36,9 +36,11 @@ const named: Record<string, string> = {
 const toColor = (c?: string) => (c ? (named[c] ?? c) : (named[color] ?? color));
 ---
 <Tag class:list={[Tag === 'h1' ? 't-h1' : 't-h2', 'section-heading', className]} id={id} style={`text-align:${align}`}>
-  {lines.map((line) => {
+  {lines.map((line, i) => {
     const l = typeof line === 'string' ? { text: line } : line;
-    return <span class="section-heading__line" style={`color:${toColor(l.color)}`}>{l.text}</span>;
+    // The space keeps lines apart for screen readers and copied text
+    // ("VISIT US THIS SUNDAY"); between block spans it takes no room.
+    return <>{i > 0 && ' '}<span class="section-heading__line" style={`color:${toColor(l.color)}`}>{l.text}</span></>;
   })}
 </Tag>
 
