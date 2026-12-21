@@ -39,7 +39,7 @@ import ContactBlock from '../components/ContactBlock.astro';
 import { getSeo } from '../data/seo';
 import { getPageConfig } from '../data/pages';
 import { site } from '../data/site';
-import { alternatePaths, t, type Lang } from '../i18n';
+import { alternatePaths, normalizePath, t, type Lang } from '../i18n';
 
 interface Props {
   page?: string;
@@ -68,7 +68,7 @@ const seo = props.page ? getSeo(props.page) : undefined;
 const cfg = props.page ? getPageConfig(props.page) : undefined;
 if (props.page && !seo) console.warn(`[BaseLayout] no SEO entry for page "${props.page}"`);
 
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+const path = normalizePath(Astro.url.pathname);
 const abs = (u: string) => (/^https?:\/\//.test(u) ? u : new URL(u, site.url).href);
 
 const title = props.title ?? seo?.title ?? site.name;

@@ -20,7 +20,7 @@ import Button from './Button.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import MobileMenu from './MobileMenu.astro';
 import { mainNav, visitLink, isGroup } from '../data/nav';
-import { localizePath, t, type Lang } from '../i18n';
+import { localizePath, t, type Lang, normalizePath } from '../i18n';
 
 interface Props {
   lang?: Lang;
@@ -29,7 +29,7 @@ interface Props {
 }
 const { lang = 'en', theme = 'light', path = Astro.url.pathname } = Astro.props;
 const copy = t(lang);
-const here = path.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const here = normalizePath(path);
 const isCurrent = (href: string) => localizePath(href, lang) === here;
 ---
 <header class="site-header" data-theme={theme} data-site-header>
