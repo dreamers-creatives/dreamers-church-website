@@ -1,0 +1,523 @@
+---
+/**
+ * /give and /es/give (same layout; wording from src/i18n/pages/give.ts).
+ * See src/pages/give.astro for the capture notes.
+ *
+ * GIVING LINKS: every URL below is copied exactly from the live page and is
+ * the same in both languages. Do not change where any of them point without
+ * Poncho's approval. As on the live site they open in the same tab.
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Button from '../../Button.astro';
+import Img from '../../Img.astro';
+import { giveCopy } from '../../../i18n/pages/give';
+import type { Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = giveCopy[lang];
+
+const giveHref = 'https://dreamerschurch.churchcenter.com/unproxy/giving';
+const appStoreHref = 'https://apps.apple.com/us/app/dreamers-church/id1436992057';
+const googlePlayHref =
+  'https://play.google.com/store/apps/details?id=com.customchurchapps.appxre2vqui&referrer=utm_source%3Dsubsplash%26utm_content%3DeyJoYW5kbGVyIjoiYXBwIiwiYXBwa2V5IjoiR00yUURNIn0=';
+const amazonHref = 'https://www.amazon.com/dp/B083RGFP3D';
+const stockHref = 'https://donatestock.com/dreamers-church-austin-inc';
+const stockVideo = 'https://player.vimeo.com/video/563453491?autopause=0&app_id=122963';
+
+/** Legacy Offering focus icons (wording in the copy file, same order). */
+const icons = [
+  'nPjV83bmImtHLghplZVjd0QiEGg.svg',
+  '6t8cbfVzFm8smkFR4Ou06327RQ.svg',
+  'ZxVAxKJ8Hq872cfyGVVcAXCiC0.svg',
+  '7Jy0ar3X5yaZdRwPsC00eFDnWJw.svg',
+  'XaZsELLzkc0vn360hoTKtwdbI.svg',
+  'qN81ONyd3iF2KIdi55stegrERnA.svg',
+];
+const focuses = c.legacy.focuses.map((f, i) => ({ icon: icons[i], title: f.title, body: f.body }));
+---
+<BaseLayout page="/give" lang={lang}>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-cream gv-hero">
+    <div class="container gv-hero__grid">
+      <div class="gv-hero__text">
+        <h1 class="t-h1 gv-hero__title">
+          <span class="c-navy" data-appear>{c.hero.line1}</span>{' '}
+          <span class="c-orange" data-appear style="--appear-delay: .08s">{c.hero.line2}</span>{' '}
+          <span class="c-navy" data-appear style="--appear-delay: .16s">{c.hero.line3}</span>{' '}
+          <span class="c-orange" data-appear style="--appear-delay: .24s">{c.hero.line4}</span>
+        </h1>
+        <div class="gv-hero__cta" data-appear style="--appear-delay: .3s">
+          <Button href={giveHref} external={false} class="gv-btn-full" lang={lang}>{c.giveOnline}</Button>
+        </div>
+      </div>
+      <div class="gv-hero__media" data-appear="fade" style="--appear-delay: .2s">
+        <Img
+          name="ykMsDuiKeqdzTJPfqJZPIJPGK0o.webp"
+          alt={c.hero.imgAlt}
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 587px, (min-width: 768px) 355px, calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY WE GIVE ============ -->
+  <section class="section bg-black grid-bg gv-why">
+    <div class="container gv-why__inner">
+      <div class="gv-why__top">
+        <div class="gv-why__title">
+          <h2 class="t-h2 c-white" data-appear>{c.why.title1} <span class="c-orange">{c.why.title2}</span></h2>
+        </div>
+        <p class="t-label gv-why__text" data-appear>
+          {c.why.textBefore}<strong>{c.why.textStrong}</strong>{c.why.textAfter}
+        </p>
+      </div>
+      <div class="gv-why__gallery">
+        <div class="gv-why__col gv-why__col--a" data-appear>
+          <div class="gv-why__img gv-why__img--a">
+            <Img
+              name="2AE5XZTGvTKNsY1cCTXj4jQ8g.webp"
+              alt={c.why.imgAAlt}
+              sizes="(min-width: 1200px) 403px, (min-width: 768px) 30vw, calc(100vw - 40px)"
+            />
+          </div>
+        </div>
+        <div class="gv-why__col gv-why__col--b" aria-hidden="true"></div>
+        <div class="gv-why__col gv-why__col--c" data-appear style="--appear-delay: .15s">
+          <div class="gv-why__img gv-why__img--c">
+            <Img
+              name="MCsgwK51Ho7I4SIRfCkRuAXyo.webp"
+              alt={c.why.imgCAlt}
+              sizes="(min-width: 1200px) 403px, (min-width: 768px) 30vw, calc(100vw - 40px)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ONLINE GIVING ============ -->
+  <section class="section gv-online">
+    <div class="container gv-online__inner">
+      <div class="gv-online__phone">
+        <Img
+          name="86kNu7BoyDkjr9Lfk940QEt8z8.png"
+          alt={c.online.phoneAlt}
+          sizes="(min-width: 768px) 600px, 351px"
+        />
+      </div>
+      <div class="gv-online__info">
+        <h2 class="t-h2 c-orange" data-appear>{c.online.title}</h2>
+        <p class="t-body t-body-grey" data-appear>
+          {c.online.body}
+        </p>
+        <div class="gv-online__give" data-appear>
+          <Button href={giveHref} external={false} class="gv-btn-full" lang={lang}>{c.giveOnline}</Button>
+        </div>
+        <div class="gv-online__apps" data-appear>
+          <Button href={appStoreHref} external={false} variant="black" lang={lang}>{c.online.appStore}</Button>
+          <Button href={googlePlayHref} external={false} variant="black" lang={lang}>{c.online.googlePlay}</Button>
+          <Button href={amazonHref} external={false} variant="black" lang={lang}>{c.online.amazon}</Button>
+        </div>
+        <div class="gv-online__give gv-online__give--phone">
+          <Button href={giveHref} external={false} class="gv-btn-full" lang={lang}>{c.giveOnline}</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEGACY OFFERING ============ -->
+  <section class="section bg-white gv-legacy">
+    <div class="container gv-legacy__inner">
+      <div class="gv-legacy__top">
+        <h2 class="t-h2 c-navy" data-appear>{c.legacy.title}</h2>
+        <p class="t-label gv-legacy__intro" data-appear>
+          {c.legacy.introBefore}<strong class="c-orange">{c.legacy.introStrong}</strong>
+        </p>
+      </div>
+      <ul class="gv-focus" role="list">
+        {focuses.map((f, i) => (
+          <li class="gv-focus__card" data-appear style={`--appear-delay: ${i * 0.06}s`}>
+            <Img name={f.icon} alt="" class="gv-focus__icon" width={50} height={50} />
+            <div class="gv-focus__text">
+              <h3 class="gv-focus__title">{f.title}</h3>
+              <p class="gv-focus__body">{f.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ STOCK DONATIONS ============ -->
+  <section class="section gv-stock">
+    <div class="container gv-stock__inner">
+      <div class="gv-stock__info" data-appear>
+        <h2 class="t-h2 c-orange">{c.stock.title}</h2>
+        <p class="t-body t-body-grey gv-stock__text">
+          {c.stock.textBefore}<strong>{c.stock.textStrong}&nbsp;</strong>{c.stock.textAfter}<br /><br />{c.stock.text2}
+        </p>
+      </div>
+      <div class="gv-stock__media" data-appear style="--appear-delay: .1s">
+        <div class="gv-stock__video">
+          <iframe
+            src={stockVideo}
+            title={c.stock.videoTitle}
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <div class="gv-stock__cta">
+          <Button href={stockHref} external={false} class="gv-btn-full" lang={lang}>{c.stock.button}</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Full-width pill with the label + sparkle centred (live "Desktop 02" button). */
+  section :global(.gv-btn-full) {
+    width: 100%;
+  }
+
+  /* ---------- Hero ---------- */
+  .gv-hero {
+    padding: 215px 0 130px;
+  }
+  .gv-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 587px;
+    align-items: center;
+    gap: 40px;
+  }
+  .gv-hero__title {
+    max-width: 744px;
+  }
+  .gv-hero__title span {
+    display: block;
+  }
+  .gv-hero__cta {
+    width: 50%;
+    margin-top: 40px;
+  }
+  .gv-hero__media :global(img) {
+    width: 100%;
+    height: 444px;
+    object-fit: contain;
+  }
+
+  /* ---------- Why we give ---------- */
+  .gv-why {
+    padding: 130px 0;
+    overflow: hidden;
+  }
+  /* live: 200px black-to-clear overlay over the top of the grid lines */
+  .gv-why::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 200px;
+    background: linear-gradient(180deg, #000 0%, #00000080 50%, #0000 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .gv-why__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .gv-why__top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .gv-why__title {
+    flex: 1;
+    padding-bottom: 200px;
+  }
+  .gv-why__text {
+    max-width: 532px;
+    color: var(--c-white);
+  }
+  .gv-why__text strong {
+    font-weight: 700;
+  }
+  .gv-why__gallery {
+    display: flex;
+    align-items: flex-end;
+    gap: 55px;
+  }
+  .gv-why__col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .gv-why__col--a {
+    padding-bottom: 220px;
+  }
+  .gv-why__col--b {
+    min-height: 291px;
+    padding-bottom: 100px;
+  }
+  .gv-why__img {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  /* live: the praying photo is "contained" in a 3:4 box, so it floats mid-box */
+  .gv-why__img--a {
+    aspect-ratio: 0.75;
+    display: flex;
+    align-items: center;
+  }
+  .gv-why__img--a :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .gv-why__img--c {
+    aspect-ratio: 0.923077;
+  }
+  .gv-why__img--c :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- Online giving ---------- */
+  .gv-online {
+    background: var(--c-bg);
+  }
+  .gv-online__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .gv-online__phone {
+    flex: none;
+    width: 600px;
+    height: 380px;
+    overflow: hidden;
+  }
+  .gv-online__phone :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 27%;
+  }
+  .gv-online__info {
+    flex: none;
+    width: 541px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gv-online__give {
+    display: flex;
+    align-items: center;
+    min-height: 65px;
+  }
+  .gv-online__give--phone {
+    display: none;
+  }
+  .gv-online__apps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 65px;
+  }
+  /* live app-store pills are a touch narrower so all three fit in 541px */
+  .gv-online__apps :global(.btn) {
+    padding-inline: 18px;
+  }
+
+  /* ---------- Legacy offering ---------- */
+  .gv-legacy {
+    padding: 130px 0;
+  }
+  .gv-legacy__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+  .gv-legacy__top {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .gv-legacy__top h2 {
+    margin-bottom: 44px;
+  }
+  .gv-legacy__intro {
+    color: var(--c-black);
+  }
+  .gv-legacy__intro strong {
+    font-weight: 700;
+  }
+  .gv-focus {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+  }
+  .gv-focus__card {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 44px;
+    padding: 10px 20px;
+    border-left: 1px solid var(--c-hairline);
+  }
+  .gv-focus__card :global(.gv-focus__icon) {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .gv-focus__text {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 228px;
+  }
+  .gv-focus__title {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -1px;
+    color: var(--c-black);
+  }
+  .gv-focus__body {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+
+  /* ---------- Stock donations ---------- */
+  .gv-stock {
+    background: var(--c-bg);
+    padding: 130px 0;
+    min-height: 843px;
+    display: flex;
+    align-items: center;
+  }
+  .gv-stock__inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .gv-stock__info {
+    flex: none;
+    width: 541px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .gv-stock__text {
+    max-width: 490px;
+  }
+  .gv-stock__text strong {
+    font-weight: 700;
+    color: var(--c-black);
+  }
+  .gv-stock__media {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .gv-stock__video {
+    width: 100%;
+    height: 328px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+  }
+  .gv-stock__video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .gv-stock__cta {
+    width: 100%;
+    max-width: 579px;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .gv-hero { padding: 160px 0 100px; }
+    .gv-hero__grid { grid-template-columns: 1fr 355px; }
+    .gv-hero__media :global(img) { height: auto; }
+    .gv-why { padding: 100px 0; }
+    .gv-why__top { align-items: flex-start; gap: 40px; }
+    .gv-why__title { flex: none; max-width: 334px; padding-bottom: 0; }
+    .gv-why__text { flex: 1; max-width: none; }
+    .gv-why__gallery { gap: 20px; }
+    .gv-why__col--a { padding-bottom: 0; }
+    .gv-online { padding-top: 100px; }
+    .gv-online__inner { flex-direction: column-reverse; gap: 48px; }
+    .gv-online__info { width: 100%; }
+    .gv-online__phone { width: 100%; max-width: 600px; }
+    .gv-legacy { padding: 100px 0; }
+    .gv-legacy__inner { gap: 48px; }
+    .gv-focus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .gv-stock { padding: 100px 0; min-height: 0; }
+    .gv-stock__inner { flex-direction: column; align-items: stretch; gap: 48px; }
+    .gv-stock__info { width: 100%; }
+    .gv-stock__text { max-width: none; }
+    .gv-stock__media { gap: 50px; }
+    .gv-stock__video { height: 398px; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .gv-hero { padding: 120px 0 60px; }
+    .gv-hero__grid { grid-template-columns: 1fr; gap: 35px; }
+    .gv-hero__title { max-width: 350px; }
+    .gv-hero__cta { width: auto; margin-top: 30px; }
+    section .gv-hero__cta :global(.gv-btn-full) { width: auto; }
+
+    .gv-why { padding: 60px 0; }
+    .gv-why__top { flex-direction: column; gap: 30px; }
+    .gv-why__title { max-width: 274px; }
+    .gv-why__gallery { flex-direction: column; align-items: stretch; gap: 16px; }
+    .gv-why__col--b { display: none; }
+    .gv-why__col { flex: none; width: 100%; }
+
+    .gv-online { padding-top: 60px; }
+    .gv-online__inner { flex-direction: column-reverse; gap: 32px; }
+    .gv-online__info { gap: 20px; }
+    .gv-online__give { display: none; }
+    .gv-online__give--phone { display: flex; min-height: 0; }
+    .gv-online__apps { flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 0; }
+    .gv-online__phone { width: 351px; max-width: 100%; height: 240px; }
+
+    .gv-legacy { padding: 60px 0; }
+    .gv-legacy__inner { gap: 24px; }
+    .gv-legacy__top h2 { margin-bottom: 0; }
+    .gv-focus { grid-template-columns: 1fr; gap: 10px; }
+    .gv-focus__card {
+      padding: 20px 20px 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--c-hairline);
+    }
+    .gv-focus__text { max-width: none; }
+
+    .gv-stock { padding: 60px 0; }
+    .gv-stock__inner { gap: 32px; }
+    .gv-stock__media { gap: 30px; }
+    .gv-stock__video { height: 196px; }
+  }
+</style>

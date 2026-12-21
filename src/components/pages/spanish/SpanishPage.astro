@@ -1,0 +1,456 @@
+---
+/**
+ * /spanish and /es/spanish (same layout; the page is in Spanish in both, only
+ * the hero labels in src/i18n/pages/spanish.ts change). See
+ * src/pages/spanish.astro for the capture notes.
+ *
+ * Props: lang ('en' default)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import VideoToggle from '../../VideoToggle.astro';
+import Button from '../../Button.astro';
+import Img from '../../Img.astro';
+import { contact, serviceTimes, heroVideo } from '../../../data/site';
+import { publicFromUrl } from '../../../lib/images';
+import { spanishCopy } from '../../../i18n/pages/spanish';
+import { localizePath, type Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = spanishCopy[lang];
+
+/** Same as live: the hero card goes to the home page (/es on /es/spanish). Probably should be '/visit'. */
+const heroVisitHref = '/';
+
+/** YouTube playlist used by the live "Escucha en español" carousel. */
+const spanishPlaylistId = 'PLFzwoqqIX3fm5eKQLTj5xfoP80Z8mF0c4';
+const spanishPlaylistEmbed = `https://www.youtube.com/embed/videoseries?list=${spanishPlaylistId}`;
+
+/** SÍ AMÉN video (exact embed URL from the live page). */
+const siAmenVideo =
+  'https://www.youtube.com/embed/ABQMYzvwuEU?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0';
+
+/** Spanish VisitorReach Typeform, exactly as captured. Do not change without Poncho's approval. */
+const spanishTypeform =
+  'https://form.typeform.com/to/hVfNGib7?typeform-embed-id=17440653035759024&typeform-embed=embed-widget&typeform-source=dreamerschurch.com&typeform-medium=embed-sdk&typeform-medium-version=next';
+
+/** Song buttons: external links and /files/ downloads, the same in both languages (no lang on these Buttons). */
+const songButtons = [
+  { label: 'Spotify', href: 'https://open.spotify.com/track/0sRRzPelyjoj8bGGHGnyey?si=9219f556de83437d', variant: 'black' },
+  { label: 'Apple Music', href: 'https://music.apple.com/us/song/si-amen/1512386745', variant: 'black' },
+  { label: 'Descarga Gratis', href: publicFromUrl('https://storage.snappages.site/GM2QDM/assets/files/Si-Amen-M2.1.mp3'), variant: 'black' },
+  { label: 'Acordes', href: publicFromUrl('https://storage.snappages.site/GM2QDM/assets/files/Yes-Amen-Chord-Chart.pdf'), variant: 'orange' },
+  { label: 'Sesión de Ableton', href: 'https://drive.google.com/drive/folders/1XxdY1lF0VDn9CqIffELoKn67qHj7rKlp', variant: 'orange', desktopOnly: true },
+  { label: 'Multitrack', href: 'https://drive.google.com/drive/folders/1A63cUqDnHZ-C49b1NsDploDq2VVesUHe', variant: 'orange', desktopOnly: true },
+] as const;
+---
+<BaseLayout page="/spanish" lang={lang}>
+  <link slot="head" rel="preload" as="image" href={heroVideo.poster} fetchpriority="high" />
+
+  <!-- ============ HERO ============ -->
+  <section class="es-hero bg-black" aria-labelledby="es-hero-title">
+    <video
+      class="es-hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={heroVideo.poster}
+      aria-hidden="true"
+      tabindex="-1"
+      data-es-hero-video
+    >
+      <source src={heroVideo.src} type="video/mp4" />
+    </video>
+    <div class="es-hero__overlay" aria-hidden="true"></div>
+    <VideoToggle anchor=".es-visit-card" target="[data-es-hero-video]" lang={lang} />
+
+    <div class="container es-hero__inner">
+      <h1 class="t-h1 es-hero__title" id="es-hero-title">
+        <span class="c-white" data-appear>BIENVENIDO A</span>{' '}
+        <span class="c-orange" data-appear style="--appear-delay: .1s">DREAMER'S</span>{' '}
+        <span class="c-orange" data-appear style="--appear-delay: .2s">CHURCH</span>
+      </h1>
+
+      <div class="es-hero__bottom" data-appear style="--appear-delay: .3s">
+        <div class="es-hero__facts">
+          <p class="t-label c-white es-hero__fact">
+            <span>{c.sundays}</span>
+            <span>{serviceTimes.sundayTimesLong}</span>
+          </p>
+          <a class="t-label c-white es-hero__fact es-hero__fact--link" href={contact.mapsLink} target="_blank" rel="noopener">
+            <span>{contact.address.street.toUpperCase()}</span>
+            <span>{contact.address.city.toUpperCase()}, {contact.address.stateLong} {contact.address.zip}</span>
+          </a>
+        </div>
+        <a class="es-visit-card" href={localizePath(heroVisitHref, lang)}>
+          <span class="es-visit-card__icon" aria-hidden="true">
+            <Img name="rv6b4DrFR4DzoeeLf08IuO8CRo.svg" alt="" width="128" height="128" />
+          </span>
+          <span class="es-visit-card__text">
+            <span>{c.planVisit}</span>
+            <span class="es-visit-card__arrow" aria-hidden="true">
+              <Img name="bF5K2r8kt9UKj4nRg9IgotPJJ3Q.svg" alt="" width="22" height="14" />
+              <Img name="RhfDa97Q61UHP1AZAYSCII9iM.svg" alt="" width="22" height="14" />
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ESCUCHA EN ESPAÑOL ============ -->
+  <section class="section es-listen" aria-labelledby="es-listen-title">
+    <div class="es-listen__bg" aria-hidden="true">
+      <Img name="H4FMAbdkf6WUTYZpsxEGDU2LhhE.webp" alt="" sizes="100vw" />
+    </div>
+    <div class="container">
+      <h2 class="t-h2 c-orange es-listen__title" id="es-listen-title" data-appear>ESCUCHA EN<br />ESPAÑOL</h2>
+      <p class="t-body c-white es-listen__text" data-appear>Escucha el mensaje en tu propio idioma.</p>
+      <div class="es-video es-listen__video" data-appear>
+        <iframe
+          src={spanishPlaylistEmbed}
+          title="Mensajes en español de Dreamer's Church (lista de YouTube)"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CANCIONES ============ -->
+  <section class="section bg-white es-songs" aria-labelledby="es-songs-title">
+    <div class="container">
+      <h2 class="t-h2 c-navy es-songs__title" id="es-songs-title" data-appear>Canciones de Dreamer's Church Worship</h2>
+      <div class="es-songs__grid">
+        <div class="es-songs__text" data-appear>
+          <h3 class="es-songs__h3"><span class="c-orange">SÍ AMÉN</span> | Una declaración de fe que sobrepasa el temor</h3>
+          <p class="es-songs__body">
+            <strong>SÍ AMÉN</strong> fue escrita y grabada en el estudio de Dreamer's Church en la semana inicial de la pandemia global. Es una canción para creyentes a nivel mundial, para declarar como un himno de fe venciendo el temor. Esta es una canción para estos tiempos, y la estamos dando completamente gratis. ¡Nuestra oración es que esta canción levante tu fe y ponga tus ojos en Jesús!
+          </p>
+        </div>
+        <div class="es-video es-songs__video" data-appear>
+          <iframe
+            src={siAmenVideo}
+            title="SÍ AMÉN – Dreamer's Church Worship (YouTube)"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+      <ul class="es-songs__buttons" role="list">
+        {songButtons.map((b) => (
+          <li class:list={[{ 'es-desktop-only': 'desktopOnly' in b && b.desktopOnly }]}>
+            <Button href={b.href} variant={b.variant} external={b.href.startsWith('/files/') ? true : undefined}>{b.label}</Button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CONECTA ============ -->
+  <section class="section bg-cream es-connect" aria-labelledby="es-connect-title">
+    <div class="container">
+      <h2 class="t-h2 c-navy es-connect__title" id="es-connect-title" data-appear>¡Conecta con un líder de nuestro equipo!</h2>
+      <p class="t-label c-body es-connect__intro" data-appear>
+        Nuestro servicio de las 11:30 AM ofrece traducción al español para que puedas sentirte plenamente conectado.
+      </p>
+      <div class="es-connect__row">
+        <div class="es-connect__card" data-appear>
+          <iframe
+            src={spanishTypeform}
+            title="Formulario: conecta con un líder de nuestro equipo (Typeform)"
+            loading="lazy"
+            allow="microphone; camera"
+          ></iframe>
+        </div>
+        <div class="es-connect__photo" data-appear="fade">
+          <Img
+            name="wcjlsWSzekrmlLCYUWyVw9rdmE.webp"
+            alt="Dos mujeres conversando con un hombre y una mujer usando su teléfono al aire libre."
+            sizes="529px"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .es-hero {
+    position: relative;
+    min-height: 982px;
+    overflow: hidden;
+    display: flex;
+    isolation: isolate;
+  }
+  .es-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .es-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0) calc(100% - 168px), #000 100%),
+      linear-gradient(to bottom, #000 0, #000 191px, rgba(0, 0, 0, 0) 532px);
+  }
+  .es-hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 215px 0 30px;
+  }
+  .es-hero__title span {
+    display: block;
+  }
+  .es-hero__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+  }
+  .es-hero__facts {
+    display: grid;
+    grid-template-columns: 406px auto;
+    align-items: start;
+  }
+  .es-hero__fact {
+    display: flex;
+    flex-direction: column;
+  }
+  .es-hero__fact--link:hover span {
+    text-decoration: underline;
+  }
+  .es-visit-card {
+    display: flex;
+    width: 328px;
+    height: 86px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex: none;
+  }
+  .es-visit-card__icon {
+    flex: none;
+    width: 86px;
+    background: var(--c-navy);
+    display: grid;
+    place-items: center;
+  }
+  .es-visit-card__icon :global(img) {
+    width: 40px;
+    height: 40px;
+  }
+  .es-visit-card__text {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--c-white);
+    color: var(--c-body);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  /* /es/spanish: "PLANIFICA TU VISITA" is longer than "PLAN YOUR VISIT";
+     keep a gap before the arrow. */
+  .es-visit-card__text:lang(es) {
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .es-visit-card__arrow {
+    flex: none;
+    position: relative;
+    width: 22px;
+    height: 14px;
+    overflow: hidden;
+  }
+  .es-visit-card__arrow :global(img) {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .es-visit-card__arrow :global(img:last-child) {
+    transform: translateX(-120%);
+  }
+  .es-visit-card:hover .es-visit-card__arrow :global(img:first-child) {
+    transform: translateX(120%);
+  }
+  .es-visit-card:hover .es-visit-card__arrow :global(img:last-child) {
+    transform: none;
+  }
+
+  /* ---------- Shared video frame ---------- */
+  .es-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #111;
+  }
+  .es-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ---------- Escucha en español ---------- */
+  .es-listen {
+    isolation: isolate;
+    background: #000;
+    padding: 130px 0 120px;
+    overflow: hidden;
+  }
+  .es-listen__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .es-listen__bg :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .es-listen__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .es-listen__text {
+    margin-top: 26px;
+  }
+  .es-listen__video {
+    margin-top: 60px;
+    max-width: 640px;
+  }
+
+  /* ---------- Canciones ---------- */
+  .es-songs {
+    padding: 130px 0;
+  }
+  .es-songs__title {
+    max-width: 716px;
+  }
+  .es-songs__grid {
+    display: grid;
+    grid-template-columns: 500px 660px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 44px;
+  }
+  .es-songs__h3 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -1.4px;
+    color: var(--c-body);
+  }
+  .es-songs__body {
+    margin-top: 10px;
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--c-body);
+  }
+  .es-songs__body strong {
+    font-weight: 700;
+  }
+  .es-songs__buttons {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 57px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ---------- Conecta ---------- */
+  .es-connect {
+    padding: 130px 0;
+  }
+  .es-connect__title {
+    max-width: 716px;
+  }
+  .es-connect__intro {
+    max-width: 500px;
+    margin-top: 60px;
+  }
+  .es-connect__row {
+    display: grid;
+    grid-template-columns: 758px 529px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .es-connect__card {
+    background: var(--c-ink-2);
+    border-radius: 0 100px 0 0;
+    padding: 10px 40px 38px;
+  }
+  .es-connect__card iframe {
+    display: block;
+    width: 100%;
+    height: 700px;
+    border: 0;
+  }
+  .es-connect__photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .es-hero__facts { grid-template-columns: 1fr; gap: 20px; }
+    .es-songs__grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .es-songs__buttons { justify-content: flex-start; }
+    .es-connect__row { grid-template-columns: 1fr; }
+    .es-connect__photo { display: none; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .es-hero { min-height: 719px; }
+    .es-hero__overlay {
+      background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) calc(100% - 168px), #000 100%),
+        linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0) 515px);
+    }
+    .es-hero__inner { padding: 120px 0 30px; gap: 40px; }
+    .es-hero__bottom { flex-direction: column; align-items: flex-start; gap: 23px; }
+    .es-hero__facts { gap: 19px; }
+
+    .es-listen { padding: 60px 0; }
+    .es-listen__video { margin-top: 30px; border-radius: 10px; }
+
+    .es-songs { padding: 60px 0; }
+    .es-songs__grid { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+    .es-songs__h3 { font-size: 30px; line-height: 1.4; }
+    .es-songs__video { border-radius: 10px; }
+    .es-songs__buttons { flex-direction: column; align-items: center; margin-top: 40px; }
+    .es-desktop-only { display: none; }
+
+    .es-connect { padding: 60px 0; }
+    .es-connect__intro { margin-top: 24px; }
+    .es-connect__row { margin-top: 30px; }
+    .es-connect__card { padding: 10px 16px 20px; border-radius: 0 60px 0 0; }
+  }
+</style>
