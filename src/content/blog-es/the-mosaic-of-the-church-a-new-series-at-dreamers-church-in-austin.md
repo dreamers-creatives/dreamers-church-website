@@ -38,7 +38,8 @@ No somos solo un grupo de espectadores del domingo por la mañana; somos partici
 
 [**Mira el primer mensaje**](https://www.youtube.com/live/EbWoOA-e4TU?si=v_sp94rIt6AzaoiP&t=2406)
 
-**Una iglesia real. Gente real. Un propósito real.**Si has estado buscando una iglesia en Austin o buscando “iglesias cerca de mí” que de verdad se sientan como familia, esta es tu invitación. Ven a descubrir quiénes somos y quién eres tú en Cristo.
+**Una iglesia real. Gente real. Un propósito real.**\
+Si has estado buscando una iglesia en Austin o buscando “iglesias cerca de mí” que de verdad se sientan como familia, esta es tu invitación. Ven a descubrir quiénes somos y quién eres tú en Cristo.
 
 Dreamer’s Church es un lugar seguro para crecer con Dios un paso a la vez. Ya sea que seas totalmente nuevo en la iglesia, que estés regresando después de mucho tiempo o que estés buscando una iglesia cerca de ti en Austin, aquí eres bienvenido.
 

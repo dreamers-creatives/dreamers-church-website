@@ -48,7 +48,7 @@ Todo mover de Dios comienza con compasión. Pero la compasión que se queda en e
 
 > *“Y viéndole, fue movido a misericordia.”* — Lucas 10:33
 
-En la iglesia primitiva, la compasión se convirtió en la cultura.**No esperaban a que alguien más supliera la necesidad: ellos se convirtieron en la respuesta a la oración.**El mismo Espíritu vive hoy en nosotros.\
+En la iglesia primitiva, la compasión se convirtió en la cultura. **No esperaban a que alguien más supliera la necesidad: ellos se convirtieron en la respuesta a la oración.** El mismo Espíritu vive hoy en nosotros.\
 Cuando la compasión toque tu corazón, no dejes que se quede ahí. La compasión es la invitación del cielo a moverte: a dar, a servir, a construir. Por eso nos derramamos en nuestra ciudad con colectas de alimentos, mochilas para el regreso a clases, alcances con pañales y regalos de Navidad para familias necesitadas.
 
 Hemos descubierto que la compasión es contagiosa. Cuando una persona se mueve en amor, despierta en otros la fe para hacer lo mismo.
@@ -117,7 +117,7 @@ Pero la verdadera medida no es el total; es el testimonio. Cada dólar represent
 
 El legado nunca es pérdida. Es multiplicación. Es la confianza tranquila de que nada que se rinde a Dios se queda pequeño. Jesús hizo esta promesa:
 
-“No hay ninguno que haya dejado casa, o hermanos, o hermanas, o tierras, por causa de mí y del evangelio, que no reciba cien veces más ahora en este tiempo…” — Marcos 10:29–30
+“No hay ninguno que haya dejado casa, o hermanos, o hermanas, o padre, o madre, o mujer, o hijos, o tierras, por causa de mí y del evangelio, que no reciba cien veces más ahora en este tiempo…” — Marcos 10:29–30
 
 ## *Nuestras acciones de legado serán el centro de nuestra primera conversación cara a cara con Dios.*
 

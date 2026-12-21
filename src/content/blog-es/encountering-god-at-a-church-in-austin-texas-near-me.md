@@ -21,7 +21,7 @@ Esto no es solo buena teología; son buenas noticias. Porque en un mundo donde l
 
 ## Del Tabernáculo al Templo, y a ti
 
-A lo largo de toda la Escritura, Dios siempre ha anhelado habitar con su pueblo. En Éxodo 25:8, Dios le dijo a Moisés:*“Y harán un santuario para mí, y habitaré en medio de ellos.”*Esto llevó a la construcción del Tabernáculo: un lugar de adoración móvil, lleno de simbolismo, donde la presencia de Dios reposaba en medio de su pueblo.
+A lo largo de toda la Escritura, Dios siempre ha anhelado habitar con su pueblo. En Éxodo 25:8, Dios le dijo a Moisés: *“Y harán un santuario para mí, y habitaré en medio de ellos.”* Esto llevó a la construcción del Tabernáculo: un lugar de adoración móvil, lleno de simbolismo, donde la presencia de Dios reposaba en medio de su pueblo.
 
 Más tarde, el Templo de Salomón se convirtió en la morada permanente de la presencia de Dios en Israel. Cuando fue dedicado, la Escritura dice: “Y los sacerdotes no pudieron permanecer para ministrar por causa de la nube; porque la gloria de Jehová había llenado la casa de Jehová” (1 Reyes 8:11).\
 Pero aun el templo más glorioso construido por manos humanas era solo una sombra de lo que Dios realmente deseaba. El apóstol Pablo nos recuerda en Hechos 17:24:*“El Dios que hizo el mundo y todas las cosas que en él hay, siendo Señor del cielo y de la tierra, no habita en templos hechos por manos humanas.”*
@@ -45,7 +45,7 @@ Cuando nos reunimos los domingos, o en grupos pequeños durante la semana, estam
 
 ## Un lugar de encuentro
 
-En Dreamer’s Church, nuestro anhelo es que la gente no solo asista a los servicios, sino que realmente se encuentre con Dios. Así como Moisés clamó en Éxodo 33:15,*“Si tu presencia no ha de ir conmigo, no nos saques de aquí”,*creemos que sin su presencia no tenemos nada que ofrecer. Pero cuando su Espíritu llena nuestra vida, todo cambia.
+En Dreamer’s Church, nuestro anhelo es que la gente no solo asista a los servicios, sino que realmente se encuentre con Dios. Así como Moisés clamó en Éxodo 33:15: *“Si tu presencia no ha de ir conmigo, no nos saques de aquí”,* creemos que sin su presencia no tenemos nada que ofrecer. Pero cuando su Espíritu llena nuestra vida, todo cambia.
 
 Si estás en Austin y buscas un lugar para crecer, para ser conocido y para encontrarte con Dios, esta es tu invitación. Fuiste creado para ser parte de este mosaico, para llevar su presencia a tu vida diaria y para hacer la diferencia en esta ciudad.
 

@@ -56,7 +56,7 @@ export interface EventTranslation {
 export const events: ChurchEvent[] = [
   {
     id: "candlelight-service-2026",
-    status: 'upcoming',
+    status: 'past',
     title: "Candlelight Service",
     date: "2026-12-20",
     button: { label: "Invite a Friend", href: "https://vreach.co/aboutdreamerschurch" },
@@ -246,12 +246,11 @@ export const events: ChurchEvent[] = [
     status: 'past',
     title: "Easter Sunday Additional Services",
     date: "2026-04-05",
-    button: { label: "RSVP", href: "https://dreamerschurch.com/easter" },
+    // Live linked "RSVP" to /easter, which no longer exists; past event, so no button.
     // Image not captured (the Past tab's images were not in the saved HTML).
     description: "There's something special for the whole family! RSVP today to save your spots for the service you plan to attend.\n\nWe have 3 services to choose from; 9:30 AM & 11:30 AM English and 1:30 PM Español. We'll have a family photo booth, an animal petting zoo for the kids, an egg hunt, and our cafe will be open before and after service. We’ve have an exciting Kids program, powerful worship, and a message that’ll stir your faith and gratitude.",
     es: {
       title: "Servicios adicionales del Domingo de Resurrección",
-      buttonLabel: "Reserva tu lugar",
       description: "¡Hay algo especial para toda la familia! Reserva hoy tus lugares para el servicio al que planeas asistir.\n\nTenemos 3 servicios para elegir: 9:30 AM y 11:30 AM en inglés, y 1:30 PM en español. Tendremos una cabina de fotos familiar, un mini zoológico para que los niños acaricien a los animales, una búsqueda de huevos, y nuestro café estará abierto antes y después del servicio. Tendremos un emocionante programa para niños, adoración poderosa y un mensaje que avivará tu fe y tu gratitud.",
     },
   },

@@ -20,6 +20,8 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const c = spanishCopy[lang];
+/** "9:30 AM & 11:30 AM" from site.ts; Spanish reads "9:30 AM y 11:30 AM" */
+const sundayTimesLong = lang === 'es' ? serviceTimes.sundayTimesLong.replace(' & ', ' y ') : serviceTimes.sundayTimesLong;
 
 /** Same as live: the hero card goes to the home page (/es on /es/spanish). Probably should be '/visit'. */
 const heroVisitHref = '/';
@@ -40,7 +42,7 @@ const spanishTypeform =
 const songButtons = [
   { label: 'Spotify', href: 'https://open.spotify.com/track/0sRRzPelyjoj8bGGHGnyey?si=9219f556de83437d', variant: 'black' },
   { label: 'Apple Music', href: 'https://music.apple.com/us/song/si-amen/1512386745', variant: 'black' },
-  { label: 'Descarga Gratis', href: publicFromUrl('https://storage.snappages.site/GM2QDM/assets/files/Si-Amen-M2.1.mp3'), variant: 'black' },
+  { label: 'Descarga gratis', href: publicFromUrl('https://storage.snappages.site/GM2QDM/assets/files/Si-Amen-M2.1.mp3'), variant: 'black' },
   { label: 'Acordes', href: publicFromUrl('https://storage.snappages.site/GM2QDM/assets/files/Yes-Amen-Chord-Chart.pdf'), variant: 'orange' },
   { label: 'Sesión de Ableton', href: 'https://drive.google.com/drive/folders/1XxdY1lF0VDn9CqIffELoKn67qHj7rKlp', variant: 'orange', desktopOnly: true },
   { label: 'Multitrack', href: 'https://drive.google.com/drive/folders/1A63cUqDnHZ-C49b1NsDploDq2VVesUHe', variant: 'orange', desktopOnly: true },
@@ -79,7 +81,7 @@ const songButtons = [
         <div class="es-hero__facts">
           <p class="t-label c-white es-hero__fact">
             <span>{c.sundays}</span>
-            <span>{serviceTimes.sundayTimesLong}</span>
+            <span>{sundayTimesLong}</span>
           </p>
           <a class="t-label c-white es-hero__fact es-hero__fact--link" href={contact.mapsLink} target="_blank" rel="noopener">
             <span>{contact.address.street.toUpperCase()}</span>

@@ -31,9 +31,9 @@ La humildad es una de esas llaves. Un atajo del Reino.
 **10 maneras de activar el atajo de la humildad**\
 Así se ve la humildad en acción; no son solo rasgos de carácter, son puntos de acceso:
 
-1. **Reconoce la Imago Dei en todos**Génesis 1:27 — *Entonces dijo Dios: “Hagamos al hombre a nuestra imagen, conforme a nuestra semejanza; y señoree en los peces del mar, en las aves de los cielos, en las bestias, en toda la tierra, y en todo animal que se arrastra sobre la tierra.”*
+1. **Reconoce la Imago Dei en todos**Génesis 1:26 — *Entonces dijo Dios: “Hagamos al hombre a nuestra imagen, conforme a nuestra semejanza; y señoree en los peces del mar, en las aves de los cielos, en las bestias, en toda la tierra, y en todo animal que se arrastra sobre la tierra.”*
 2. **Recuerda quién es Dios, y quién no eres tú**Santiago 4:6 — *Dios resiste a los soberbios, y da gracia a los humildes.*
-3. **Mantente arraigado en la Palabra**2 Timoteo 3:16–17 — *Toda la Escritura es inspirada por Dios… a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obraEscoge el último lugar*
+3. **Mantente arraigado en la Palabra**2 Timoteo 3:16–17 — *Toda la Escritura es inspirada por Dios… a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.* **Escoge el último lugar.**
 4. **Exalta a los demás**Romanos 12:15 — *Gozaos con los que se gozan; llorad con los que lloran.* Lucas 14:11 — *Porque cualquiera que se enaltece, será humillado; y el que se humilla, será enaltecido.*
 5. **Sirve sin que te vean**Mateo 20:26 — *El que quiera hacerse grande entre vosotros será vuestro servidor*.
 6. **Vive agradecido, no con derecho a todo**1 Tesalonicenses 5:18 — *Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.*
@@ -44,7 +44,8 @@ Así se ve la humildad en acción; no son solo rasgos de carácter, son puntos d
 
 *“El poder del Reino fluye a través de los pobres en espíritu.”* —Dallas Willard
 
-**El Reino te está llamando: ¿lo vas a activar?**En un mundo lleno de ajetreo, autopromoción y de construir plataformas, la humildad es un atajo radical del Reino. No exige: se rinde. No busca demostrar: confía. Y cuando caminas en ella, Dios promete exaltarte.
+**El Reino te está llamando: ¿lo vas a activar?**\
+En un mundo lleno de ajetreo, autopromoción y de construir plataformas, la humildad es un atajo radical del Reino. No exige: se rinde. No busca demostrar: confía. Y cuando caminas en ella, Dios promete exaltarte.
 
 **Jesús es el modelo:**<em>“Haya, pues, en vosotros este sentir que hubo también en Cristo Jesús… se humilló a sí mismo, haciéndose obediente hasta la muerte, y muerte de cruz.”</em> —Filipenses 2:5, 8 (RVR1960)
 

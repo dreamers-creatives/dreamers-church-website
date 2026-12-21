@@ -508,6 +508,8 @@ const iframeAllow =
 
   /* ---------- Phone ---------- */
   @media (max-width: 767.98px) {
+    /* Spanish "ministeriales" is wider than a 350px phone column at 51px */
+    :global(html[lang="es"]) .dbc-focus__title { font-size: min(51px, 11.5vw); }
     .dbc-hero { padding: 120px 0 20px; }
     .dbc-hero__grid { grid-template-columns: 1fr; gap: 30px; }
     .dbc-hero__tagline { margin: 20px 0 8px; }

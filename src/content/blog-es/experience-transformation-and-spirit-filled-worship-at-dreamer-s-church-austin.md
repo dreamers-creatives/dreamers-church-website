@@ -3,7 +3,7 @@ slug: "experience-transformation-and-spirit-filled-worship-at-dreamer-s-church-a
 title: "Vive la transformación y una adoración llena del Espíritu en Dreamer's Church Austin"
 date: 2023-07-12
 category: "Church Life"
-seoTitle: "Vive la transformación y una adoración llena del Espíritu en Dreamer's Church Austin | Dreamer's Church Austin"
+seoTitle: "Vive la transformación y una adoración llena del Espíritu | Dreamer's Church Austin"
 description: "Vive la transformación y una adoración llena del Espíritu en Dreamer's Church en Austin. Descubre qué esperar y cómo acompañarnos."
 cover: ../../assets/images/blog/Co95P8aQtrQaTvxAokkf2p6s.png
 coverAlt: ""

@@ -8,7 +8,8 @@ description: "¿Qué es un constructor del Reino? Descubre el Reino de Dios en l
 cover: ../../assets/images/blog/9G8aA9a44ghGXTuqtt4fH4vY.png
 coverAlt: ""
 ---
-**¿Qué es un constructor del Reino?**En la Biblia, el concepto del Reino de Dios es un tema central. Se menciona más de 120 veces solo en el Nuevo Testamento. Pero, ¿qué es exactamente el Reino de Dios? El Reino de Dios no es solo un evento futuro, sino una realidad presente. Es el gobierno de Dios en el mundo, donde se hace su voluntad y se cumplen sus propósitos.
+**¿Qué es un constructor del Reino?**\
+En la Biblia, el concepto del Reino de Dios es un tema central. Se menciona más de 120 veces solo en el Nuevo Testamento. Pero, ¿qué es exactamente el Reino de Dios? El Reino de Dios no es solo un evento futuro, sino una realidad presente. Es el gobierno de Dios en el mundo, donde se hace su voluntad y se cumplen sus propósitos.
 
 En Mateo 6:33, Jesús instruye a sus seguidores: "buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas". Este versículo se usa a menudo para animar a los creyentes a poner su relación con Dios por encima de todo lo demás. Pero, ¿qué significa ser un constructor del Reino?
 

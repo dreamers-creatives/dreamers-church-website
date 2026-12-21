@@ -19,8 +19,8 @@ Desde el principio, la humanidad fue llamada a reflejar el carácter de Dios, ll
 **¿Qué es la expectativa del Reino?**\
 La expectativa del Reino es vivir con la certeza confiada de que Dios se está moviendo en medio de nosotros. Está arraigada en la fe y espera que las promesas de Dios se cumplan aquí en la tierra:
 
-- **Rey - Creador** (Relación): Fuimos hechos a su imagen (Selem) para tener una relación con nuestro Creador. Gén 1:27-28 *Entonces dijo Dios: “Hagamos al hombre a nuestra **imagen**, conforme a nuestra semejanza,*
-- **Cultura del Reino** (Carácter): Encarnamos su semejanza (Demut), reflejando sus valores, creencias y acciones. Gén 1:27-28 *Entonces dijo Dios: “Hagamos al hombre a nuestra imagen, conforme a nuestra **semejanza**,*
+- **Rey - Creador** (Relación): Fuimos hechos a su imagen (Selem) para tener una relación con nuestro Creador. Gén 1:26 *Entonces dijo Dios: “Hagamos al hombre a nuestra **imagen**, conforme a nuestra semejanza,*
+- **Cultura del Reino** (Carácter): Encarnamos su semejanza (Demut), reflejando sus valores, creencias y acciones. Gén 1:26 *Entonces dijo Dios: “Hagamos al hombre a nuestra imagen, conforme a nuestra **semejanza**,*
 - **Ciudadanía del Reino** (Función): Se nos ha confiado la mayordomía y somos llamados a representarlo como sus embajadores. Gén 1:27-28 para que **señoreen** en los peces, en las aves, en todo animal”
 - **Llamado del Reino** – (Reproducción/Embajadores): Se nos ha dado la asignación de representar al Rey en la tierra. Gén 1:28 *Y los bendijo Dios, y les dijo: “**Fructificad** y **multiplicaos**; **llenad** la tierra, y **sojuzgadla**, y señoread en los peces del mar, en las aves de los cielos, y en todas las bestias que se mueven sobre la tierra.”*
 

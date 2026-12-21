@@ -31,7 +31,7 @@ const es: Widen<typeof en> = {
   registerNavy: 'Regístrate para visitar',
   registerRest: 'nuestro Bible College Preview Day',
   body: [
-    'El Preview Day de Dreamer’s Bible College es una invitación abierta a dar un paso hacia lo que Dios pueda estar despertando en ti. Abrimos nuestras puertas para una experiencia de un día completo, diseñada para darte un vistazo real de la vida en el colegio bíblico. Podrás presenciar clases, conocer a nuestros maestros, conectar con estudiantes actuales y compartir tiempo con nuestro equipo de liderazgo. Este es un espacio para hacer preguntas, escuchar atentamente y discernir a qué te podría estar llamando el Señor en esta temporada.',
+    'El Preview Day de Dreamer’s Bible College es una invitación abierta a dar un paso hacia lo que Dios pueda estar despertando en ti. Abrimos nuestras puertas para una experiencia de un día completo, diseñada para darte un vistazo real de la vida en el instituto bíblico. Podrás presenciar clases, conocer a nuestros maestros, conectar con estudiantes actuales y compartir tiempo con nuestro equipo de liderazgo. Este es un espacio para hacer preguntas, escuchar atentamente y discernir a qué te podría estar llamando el Señor en esta temporada.',
     'Este evento es completamente gratuito y está abierto para cualquier persona a partir de los 16 años interesada en profundizar en las Escrituras, su llamado y la comunidad. También recibirás una bolsa de regalos como muestra de agradecimiento por acompañarnos. La inscripción es obligatoria y el cupo es limitado, así que asegúrate de reservar tu lugar. Creemos que este día puede ser un paso significativo para muchos, y nos encantaría vivirlo contigo.',
   ],
 };

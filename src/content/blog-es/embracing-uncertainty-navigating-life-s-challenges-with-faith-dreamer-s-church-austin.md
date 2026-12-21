@@ -1,12 +1,12 @@
 ---
 slug: "embracing-uncertainty-navigating-life-s-challenges-with-faith-dreamer-s-church-austin"
-title: "Embracing Uncertainty: cómo enfrentar los desafíos de la vida con fe | Dreamer's Church Austin"
+title: "Embracing Uncertainty: cómo enfrentar los desafíos de la vida con fe"
 date: 2023-07-12
 category: "Church Life"
-seoTitle: "Embracing Uncertainty: cómo enfrentar los desafíos de la vida con fe | Dreamer's Church Austin | Dreamer's Church Austin"
+seoTitle: "Embracing Uncertainty: cómo enfrentar los desafíos de la vida con fe | Dreamer's Church Austin"
 description: "Enfrenta los desafíos de la vida con fe. Lecciones para abrazar la incertidumbre desde Dreamer's Church en Austin, Texas."
 cover: ../../assets/images/blog/5gv3cMEltxzsVxwZV0z49d7AmY.jpg
-coverAlt: "Embracing Uncertainty: cómo enfrentar los desafíos de la vida con fe | Dreamer's Church Austin"
+coverAlt: "Embracing Uncertainty: cómo enfrentar los desafíos de la vida con fe"
 ---
 En el camino de seguir a Jesús, *abrazar la incertidumbre* se vuelve una cualidad esencial. La vida está marcada por lo impredecible, los desafíos y el cambio constante. Sin embargo, como creyentes, tenemos la oportunidad de caminar en la paz de Dios al decidir buscarlo a Él por encima de todo, o primero. Esa búsqueda nos pide abrazar la incertidumbre y activar nuestra fe y nuestra confianza, sin importar cuál sea el resultado. En esta nueva serie de mensajes, titulada "Embracing Uncertainty", exploramos el poder transformador del que Pablo le habla a Timoteo en 2 Timoteo 1:7, que nos recuerda que el Espíritu que Dios nos ha dado le dice no al temor y, en cambio, nos llena de amor, dominio propio y valentía.
 

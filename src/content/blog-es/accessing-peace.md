@@ -9,7 +9,7 @@ cover: ../../assets/images/blog/9TmfnbMvzf6brpLVJRnH8t6KxGI.jpg
 coverAlt: ""
 ---
 **Nos es nacido: un Rey que trae paz**\
-La temporada navideña nos recuerda el anuncio más extraordinario de la historia: "Porque un niño nos es nacido, hijo nos es dado, y el principado sobre su hombro; y se llamará su nombre Admirable, Consejero, Dios Fuerte, Padre Eterno, Príncipe de Paz” (Isaías 9:6).
+La temporada navideña nos recuerda el anuncio más extraordinario de la historia: “Porque un niño nos es nacido, hijo nos es dado, y el principado sobre su hombro; y se llamará su nombre Admirable, Consejero, Dios Fuerte, Padre Eterno, Príncipe de Paz” (Isaías 9:6).
 
 Imagínate esto: pastores en el campo, sorprendidos por un anuncio angelical: "Os ha nacido hoy, en la ciudad de David, un Salvador, que es CRISTO el Señor" (Lucas 2:11). ¡Qué declaración! Un Rey que nació no en grandeza sino en humildad; un Rey que no vino a dominar sino a redimir. Este es el Rey Jesús, el Príncipe de Paz. ¿Y qué significa esto para nosotros hoy? Significa acceso a una paz que el mundo no puede ofrecer.
 

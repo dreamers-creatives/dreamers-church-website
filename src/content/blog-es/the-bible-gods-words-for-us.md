@@ -59,7 +59,7 @@ Por eso no construimos doctrina sobre:
 
 Pablo advierte a la iglesia que no se desvíe hacia “un evangelio diferente" (Gálatas 1:6-9).
 
-> "Estoy maravillado de que tan pronto os hayáis alejado del que os llamó por la gracia de Cristo, para seguir un evangelio diferente. 7 No que haya otro, sino que hay algunos que os perturban y quieren pervertir el evangelio de Cristo. 8 Mas si aun nosotros, o un ángel del cielo, os anunciare otro evangelio diferente del que os hemos anunciado, sea anatema. 9 Como antes hemos dicho, también ahora lo repito: Si alguno os predica diferente evangelio del que habéis recibido, sea anatema. Gálatas 1:6-9
+> "Estoy maravillado de que tan pronto os hayáis alejado del que os llamó por la gracia de Cristo, para seguir un evangelio diferente. 7 No que haya otro, sino que hay algunos que os perturban y quieren pervertir el evangelio de Cristo. 8 Mas si aun nosotros, o un ángel del cielo, os anunciare otro evangelio diferente del que os hemos anunciado, sea anatema. 9 Como antes hemos dicho, también ahora lo repito: Si alguno os predica diferente evangelio del que habéis recibido, sea anatema." (Gálatas 1:6-9)
 
 ## La Biblia es una luz que guía el lunes, no solo el domingo
 

@@ -34,7 +34,7 @@ Y no hay nada más auténtico que un Salvador que dio su vida cuando menos lo me
 - Declara propósito sobre el dolor.
 - Prepara nuestro corazón para la victoria del Domingo de Resurrección.
 
-Si te sientes lejos de Dios o abrumado por la vida, el Viernes Santo es para ti. **Es la manera en que Dios te dice: “No estás solo.**Yo ya pagué el precio. Vuelve a casa”.
+Si te sientes lejos de Dios o abrumado por la vida, el Viernes Santo es para ti. **Es la manera en que Dios te dice: “No estás solo.** Yo ya pagué el precio. Vuelve a casa”.
 
 Este domingo en Dreamers Church celebraremos la resurrección, pero el viernes… el viernes es donde comienza la belleza de la gracia.**Invita a un amigo este domingo a los servicios de las 9:30 o las 11:30 AM, ven con expectativa,** y recordemos juntos la Cruz. Porque el Viernes Santo no se trata solo de la muerte; se trata de un amor que la vence.
 

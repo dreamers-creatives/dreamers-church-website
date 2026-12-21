@@ -30,7 +30,7 @@ Una manera de vivir.
 
 Algunos piensan que “desbordar” es para los que son positivos por naturaleza. Los que adoran en voz alta. Los que tienen dinero de sobra. Los que tienen historias fáciles.
 
-**Pero la Escritura pinta otro cuadro.**Pablo ora para que el Señor los haga “crecer y abundar en amor”.[ 1 Tesalonicenses 3:12](https://www.biblegateway.com/passage/?search=1+Thessalonians+3:12&version=RVR1960)\
+**Pero la Escritura pinta otro cuadro.** Pablo ora para que el Señor los haga “crecer y abundar en amor”.[ 1 Tesalonicenses 3:12](https://www.biblegateway.com/passage/?search=1+Thessalonians+3:12&version=RVR1960)\
 Para que abunden en esperanza “por el poder del Espíritu Santo”. [Romanos 15:13](https://www.biblegateway.com/passage/?search=Romans+15:13&version=RVR1960)
 
 Eso significa que desbordar no es un tipo de personalidad. Es una vida llena del Espíritu. Y eso importa, porque algunos estamos tratando de producir desborde a pura fuerza de voluntad.\

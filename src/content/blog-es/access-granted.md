@@ -76,7 +76,7 @@ Te sienta en su victoria.
 
 Jesús dijo: “Toda potestad me es dada en el cielo y en la tierra” (Mateo 28:18-20). Y luego se da la vuelta y envía a su pueblo con propósito.
 
-También “despojó a los principados y a las potestades” por medio de la cruz (Colosenses 2:15).
+También despojó “a los principados y a las potestades” por medio de la cruz (Colosenses 2:15).
 
 Y prometió poder, no exageración. Poder para testificar, para tener valor y para cumplir la misión (Hechos 1:8).
 

@@ -52,7 +52,7 @@ Juntos, comprometámonos a usar nuestras palabras para moldear un mundo que refl
 
 **Proverbios 18:21**  La muerte y la vida están en poder de la lengua, y el que la ama comerá de sus frutos.
 
-**Marcos 11:23** Jesús dijo: “Cualquiera que dijere a este monte: Quítate y échate en el mar, y no dudare en su corazón, sino creyere que será hecho lo que dice, lo que diga le será hecho.
+**Marcos 11:23** Jesús dijo: “Cualquiera que dijere a este monte: Quítate y échate en el mar, y no dudare en su corazón, sino creyere que será hecho lo que dice, lo que diga le será hecho.”
 
 **Juan 6:63** (Jesús dijo a sus discípulos) El espíritu es el que da vida; la carne para nada aprovecha; las palabras que yo os he hablado son espíritu y son vida.
 
@@ -74,11 +74,11 @@ Juntos, comprometámonos a usar nuestras palabras para moldear un mundo que refl
 
 **1 Corintios 1:10** - "Os ruego, pues, hermanos, por el nombre de nuestro Señor Jesucristo, que habléis todos una misma cosa, y que no haya entre vosotros divisiones, sino que estéis perfectamente unidos en una misma mente y en un mismo parecer."
 
-**Marcos 11:23** “De cierto os digo que cualquiera que dijere a este monte: Quítate y échate en el mar, y no dudare en su corazón, sino creyere que será hecho lo que dice, lo que diga le será hecho.
+**Marcos 11:23** “De cierto os digo que cualquiera que dijere a este monte: Quítate y échate en el mar, y no dudare en su corazón, sino creyere que será hecho lo que dice, lo que diga le será hecho.”
 
 **1 Tesalonicenses 5:11** - "Por lo cual, animaos unos a otros, y edificaos unos a otros, así como lo hacéis."
 
-**Romanos 14:19** - " sigamos lo que contribuye a la paz y a la mutua edificación."
+**Romanos 14:19** - "Así que, sigamos lo que contribuye a la paz y a la mutua edificación."
 
 **Efesios 4:29** - "Ninguna palabra corrompida salga de vuestra boca, sino la que sea buena para la necesaria edificación, a fin de dar gracia a los oyentes."
 

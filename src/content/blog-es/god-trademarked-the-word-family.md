@@ -53,7 +53,7 @@ La Iglesia no es idea del hombre; es el diseño de Dios para revelar su pasión 
 
 **Nombre e identidad compartidos:** En el Reino, tu nombre lleva tu llamado. *“Y engrandeceré tu nombre, y serás bendición.”* Génesis 12:2. Cuando llegas a ser parte de la familia de Dios, tomas su nombre, su propósito y su legado.
 
-**Interdependencia y mayordomía:** La familia bíblica significa que administramos juntos los recursos de Dios. “*Vendrá su pariente más próximo y rescatará...”* Levítico 25:25 No solo compartimos las bancas; compartimos la responsabilidad por el bienestar de los demás.
+**Interdependencia y mayordomía:** La familia bíblica significa que administramos juntos los recursos de Dios. “*...su pariente más próximo vendrá y rescatará...”* Levítico 25:25. No solo compartimos las bancas; compartimos la responsabilidad por el bienestar de los demás.
 
 **El matrimonio como fundamento:** La familia está edificada sobre el pacto del matrimonio, el diseño sagrado de Dios. “*Y serán una sola carne.”*  Génesis 2:24. Cuando el mundo intenta redefinir la familia, nosotros volvemos al plano original.
 

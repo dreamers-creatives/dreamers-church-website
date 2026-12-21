@@ -32,7 +32,7 @@ export const seoEs: Record<string, PageSeoEs> = {
   '/': {
     title: "Dreamer's Church | Iglesia no denominacional en Austin, TX",
     description:
-      'Iglesia no denominacional en Austin, TX. Acompáñenos los domingos a las 9:30 y 11:30 a. m., en 10700 Anderson Mill Rd. Traducción en vivo al español a las 11:30.',
+      'Iglesia no denominacional en Austin, TX. Acompáñanos los domingos a las 9:30 y 11:30 AM, en 10700 Anderson Mill Rd. Traducción en vivo al español a las 11:30 AM.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -41,7 +41,7 @@ export const seoEs: Record<string, PageSeoEs> = {
         name: "Dreamer's Church",
         url: 'https://dreamerschurch.com/es',
         description:
-          'Iglesia no denominacional en Austin, TX. Servicios los domingos a las 9:30 y 11:30 a. m., con traducción en vivo al español a las 11:30 a. m.',
+          'Iglesia no denominacional en Austin, TX. Servicios los domingos a las 9:30 y 11:30 AM, con traducción en vivo al español a las 11:30 AM.',
         telephone: '+1-512-537-5871',
         email: 'admin@dreamers.church',
         address,
@@ -65,7 +65,7 @@ export const seoEs: Record<string, PageSeoEs> = {
       'Nuestras creencias fundamentales: la Biblia, Jesucristo, la Trinidad, el Espíritu Santo, el bautismo y la iglesia. Conoce lo que cree Dreamer’s Church en Austin.',
   },
   '/give': {
-    title: "Dar en Línea | Dreamer's Church Austin",
+    title: "Dar en línea | Dreamer's Church Austin",
     description:
       'Da de forma segura en línea o desde nuestra app, programa tus donaciones recurrentes o dona acciones. Tu generosidad ayuda a Dreamer’s Church a alcanzar a Austin y más allá.',
   },
@@ -85,12 +85,12 @@ export const seoEs: Record<string, PageSeoEs> = {
       'Únete a un grupo pequeño en Dreamer’s Church en Austin. Forma amistades verdaderas y crece con un camino de discipulado de dos años. Inscríbete en línea.',
   },
   '/events': {
-    title: "Próximos Eventos | Dreamer's Church Austin",
+    title: "Próximos eventos | Dreamer's Church Austin",
     description:
       'Descubre los próximos eventos en Dreamer’s Church en Austin, incluidos grupos pequeños, bautismos en agua, Encounter Day y campamento de jóvenes. Inscríbete en línea.',
   },
   '/spanish': {
-    title: "Iglesia Cristiana en Austin | Dreamer's Church en Español",
+    title: "Iglesia cristiana en Austin | Dreamer's Church en español",
     description:
       'Bienvenido a Dreamer’s Church en Austin, TX. Traducción en vivo al español los domingos a las 11:30 AM en 10700 Anderson Mill Rd.',
   },
@@ -163,7 +163,7 @@ export const seoEs: Record<string, PageSeoEs> = {
     ],
   },
   '/visit': {
-    title: "Visite Dreamer's Church | Horarios de domingo y qué esperar",
+    title: "Visita Dreamer's Church | Horarios del domingo y qué esperar",
     description:
       '¿Estás planeando tu primera visita? Servicios dominicales a las 9:30 y 11:30 AM, café gratis, ministerio para niños y cómo vestir. 10700 Anderson Mill Rd, Austin.',
   },

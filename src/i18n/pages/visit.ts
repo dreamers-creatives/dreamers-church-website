@@ -70,7 +70,7 @@ const es: Widen<typeof en> = {
     visit: 'VISITAR',
     name: "DREAMER'S CHURCH",
     city: 'AUSTIN',
-    sunday: 'DOMINGO',
+    sunday: 'DOMINGOS',
     belong: '¡ESTE ES TU LUGAR!',
     imgAlt: 'Miembros de la iglesia saludándose, abrazándose y conversando en el vestíbulo.',
   },

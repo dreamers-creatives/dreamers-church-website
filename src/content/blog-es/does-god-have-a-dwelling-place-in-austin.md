@@ -10,9 +10,9 @@ coverAlt: ""
 ---
 ¿Alguna vez has pensado en la increíble realidad de que **Dios quiere habitar con su pueblo?** Desde el huerto del Edén hasta la historia de Moisés, el corazón de Dios siempre ha sido vivir entre nosotros, guiándonos y transformándonos.
 
-Cuando alguien pregunta: "¿Tiene Dios una morada en Austin?", la respuesta es sencilla... Sí: tú y yo. Pablo nos dice en 1 Corintios 3:16 que somos templo de Dios y que el Espíritu de Dios mora en nosotros. 17 Si alguno destruyere el templo de Dios, Dios le destruirá a él; porque el templo de Dios, el cual sois vosotros, santo es. A lo largo de toda la Biblia, Dios muestra este deseo de habitar con su pueblo.
+Cuando alguien pregunta: "¿Tiene Dios una morada en Austin?", la respuesta es sencilla... Sí: tú y yo. Pablo nos dice en 1 Corintios 3:16 que somos templo de Dios y que el Espíritu de Dios mora en nosotros. Y en el versículo 17 añade: “Si alguno destruyere el templo de Dios, Dios le destruirá a él; porque el templo de Dios, el cual sois vosotros, santo es”. A lo largo de toda la Biblia, Dios muestra este deseo de habitar con su pueblo.
 
-- *“Y harán un santuario para mí, y **habitaré en medio de ellos**. Conforme a todo lo que yo te muestre, el diseño del tabernáculo, y el diseño de todos sus utensilios, así lo haréis. - Éxodo 25:8 "*
+- *“Y harán un santuario para mí, y **habitaré en medio de ellos**. Conforme a todo lo que yo te muestre, el diseño del tabernáculo, y el diseño de todos sus utensilios, así lo haréis.”* (Éxodo 25:8-9)
 
 La historia de Moisés aparece en Hebreos 11:24-29 porque es un ejemplo poderosísimo de vivir “por la fe”. Moisés tomó decisiones valientes, no basadas en lo que podía ver, sino en las promesas invisibles de Dios. Eligió dejar atrás los tesoros de Egipto, soportar el maltrato y seguir el llamado de Dios. ¿Por qué? Porque vivía con una fe inquebrantable en que Dios habitaría con su pueblo.
 

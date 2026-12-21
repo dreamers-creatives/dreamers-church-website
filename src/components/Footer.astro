@@ -24,6 +24,8 @@ const { lang = 'en', showCta = true } = Astro.props;
 const copy = t(lang);
 const f = copy.footer;
 const a = contact.address;
+/** "9:30 & 11:30 AM" from site.ts; Spanish reads "9:30 y 11:30 AM" */
+const sundayTimes = lang === 'es' ? serviceTimes.sundayTimes.replace(' & ', ' y ') : serviceTimes.sundayTimes;
 ---
 <footer class="site-footer bg-black grid-bg">
   {showCta && <CtaBand lang={lang} />}
@@ -48,7 +50,7 @@ const a = contact.address;
       <div class="site-footer__block site-footer__block--times">
         <h2 class="t-label site-footer__label">{f.serviceTimes}</h2>
         <p class="t-info site-footer__info">
-          <strong>{f.sundays}</strong> {serviceTimes.sundayTimes}<br />
+          <strong>{f.sundays}</strong> {sundayTimes}<br />
           {f.spanishTranslation} {serviceTimes.spanishTranslation}<br />
           {f.allChurchPrayer} {serviceTimes.churchPrayer}
         </p>

@@ -25,6 +25,8 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 const c = visitCopy[lang];
+/** "9:30 & 11:30 AM" from site.ts; Spanish reads "9:30 y 11:30 AM" */
+const sundayTimes = lang === 'es' ? serviceTimes.sundayTimes.replace(' & ', ' y ') : serviceTimes.sundayTimes;
 
 /** "PLAN YOUR VISIT" under VISIT US THIS SUNDAY (VisitorReach form, as captured). */
 const planVisitHref =
@@ -75,7 +77,7 @@ const jsonLd =
           <span class="c-orange">{c.hero.city}</span>
         </h1>
         <p class="vhero__sub">
-          <span class="vhero__times">{c.hero.sunday} {serviceTimes.sundayTimes}</span>
+          <span class="vhero__times">{c.hero.sunday} {sundayTimes}</span>
           <span class="vhero__belong">{c.hero.belong}</span>
         </p>
       </div>
@@ -152,10 +154,10 @@ const jsonLd =
       <div class="vtimes__info">
         <h2 class="t-h2 c-peach" id="vtimes-title">{c.times.title}</h2>
         <p class="t-body vtimes__p">
-          {c.times.sundayServices}<br /><strong>{serviceTimes.sundayTimes}</strong>
+          {c.times.sundayServices}<br /><strong>{sundayTimes}</strong>
         </p>
         <p class="t-body vtimes__p">
-          <span lang="es">{c.times.translation}</span><br /><strong>{serviceTimes.spanishTranslation}</strong>
+          <span lang={lang === 'es' ? undefined : 'es'}>{c.times.translation}</span><br /><strong>{serviceTimes.spanishTranslation}</strong>
         </p>
         <p class="t-body vtimes__p">
           <strong>{c.times.youth}</strong><br />{c.times.youthWhen}<strong>{serviceTimes.youthMinistryStart}</strong>

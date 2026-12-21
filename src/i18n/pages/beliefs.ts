@@ -63,7 +63,7 @@ const esText: Omit<Belief, 'icon'>[][] = [
   [
     {
       alt: '',
-      title: 'LA TRINIDAD - Dios; tres en uno',
+      title: 'LA TRINIDAD - Dios: tres en uno',
       body: 'Dios se ha revelado como un solo Dios que existe en tres personas: el Padre, el Hijo y el Espíritu Santo. Cada una de ellas es única y distinta de las demás pero, al mismo tiempo, no pueden separarse la una de la otra.   (Mateo 28:19; 2 Corintios 13:14)',
     },
     {

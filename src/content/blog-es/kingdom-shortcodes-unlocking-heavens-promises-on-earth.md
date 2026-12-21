@@ -35,7 +35,7 @@ Entradas sencillas. Resultados poderosos. Así funcionan los shortcodes.
 Dios ha escrito “códigos” poderosos en su Palabra: llaves que abren paz, avance, sanidad y propósito. Aquí tienes solo algunos shortcodes directamente del cielo:
 
 - **\[prayer\]** (oración) — "No tenéis lo que deseáis, porque no pedís." (Santiago 4:2)
-- **\[worship\]** (adoración) — "Dios habita entre las alabanzas de su pueblo." (Salmos 22:3)
+- **\[worship\]** (adoración) — "Tú que habitas entre las alabanzas de Israel." (Salmos 22:3)
 - **\[humility\]** (humildad) — "Humillaos… para que él os exalte." (1 Pedro 5:6)
 - **\[love\]** (amor) — "Amaos unos a otros entrañablemente, de corazón puro." (1 Pedro 1:22)
 - **\[honor\]** (honra) — "En cuanto a honra, prefiriéndoos los unos a los otros." (Romanos 12:10)

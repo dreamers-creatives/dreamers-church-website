@@ -77,7 +77,7 @@ const es: Widen<typeof en> = {
   why: {
     title1: 'Por qué',
     title2: 'damos.',
-    textBefore: "¡Gracias por unirte a Dreamer's Church! ",
+    textBefore: "¡Gracias por colaborar con Dreamer's Church! ",
     textStrong: 'Tu generosidad nos permite ayudar a más y más personas',
     textAfter:
       ' a conocer a Dios, encontrar comunidad, descubrir su propósito y marcar la diferencia. Estamos verdaderamente agradecidos por tu generosidad y esperamos que la comodidad y sencillez de dar en línea te sea de gran ayuda.',
@@ -90,7 +90,7 @@ const es: Widen<typeof en> = {
     body: 'Donar en línea o desde nuestra aplicación móvil es simple y seguro. Puedes dar una ofrenda única o programar donaciones recurrentes usando tu cuenta bancaria, tarjeta de débito o crédito. Una vez que crees tu cuenta, podrás ofrendar en solo segundos.',
     appStore: 'App Store',
     googlePlay: 'Google Play',
-    amazon: 'Amazon Appstore',
+    amazon: 'Amazon App Store',
   },
   legacy: {
     title: 'Ofrenda de Legado',
@@ -101,7 +101,7 @@ const es: Widen<typeof en> = {
       { title: 'Sede Legacy', body: 'Unas instalaciones para albergar los servicios de nuestra iglesia, la escuela y las actividades de alcance comunitario.' },
       { title: 'Alcance', body: 'Alcance para toda la ciudad, creyendo por un avivamiento aquí en Austin y más allá.' },
       { title: 'Música de alabanza', body: 'A través de la composición de canciones y el crecimiento del equipo, llevemos la alabanza a nuevas alturas en 2026.' },
-      { title: 'Colegio Bíblico', body: 'Dreamer’s Bible College y Escuela de Alabanza/Música.' },
+      { title: 'Instituto bíblico', body: 'Dreamer’s Bible College y Escuela de Alabanza/Música.' },
       { title: 'Ministerio en español', body: 'Generar más impulso para alcanzar a nuestra comunidad hispana local.' },
       { title: 'Plantación de iglesias', body: 'Levantar y enviar plantadores de iglesias, y apoyar la obra misionera.' },
     ],

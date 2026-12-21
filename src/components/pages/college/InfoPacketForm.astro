@@ -115,6 +115,12 @@ const newTab = t(lang).a11y.opensNewTab;
     .ipf__actions {
       justify-content: flex-start;
     }
+    /* long Spanish label: let it wrap inside the card instead of overflowing */
+    .ipf__actions :global(.btn) {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
     .ipf__quote {
       margin-top: 50px;
       font-size: 16px;

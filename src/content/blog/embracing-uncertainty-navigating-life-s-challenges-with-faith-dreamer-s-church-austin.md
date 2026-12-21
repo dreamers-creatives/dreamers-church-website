@@ -3,7 +3,7 @@ slug: "embracing-uncertainty-navigating-life-s-challenges-with-faith-dreamer-s-c
 title: "Embracing Uncertainty: Navigating Life's Challenges with Faith | Dreamer's Church Austin"
 date: 2023-07-12
 category: "Church Life"
-seoTitle: "Embracing Uncertainty: Navigating Life's Challenges with Faith | Dreamer's Church Austin | Dreamer's Church Austin"
+seoTitle: "Embracing Uncertainty: Navigating Life's Challenges with Faith | Dreamer's Church Austin"
 description: "Navigate life's challenges with faith. Lessons on embracing uncertainty from Dreamer's Church in Austin, Texas."
 cover: ../../assets/images/blog/5gv3cMEltxzsVxwZV0z49d7AmY.jpg
 coverAlt: "Embracing Uncertainty: Navigating Life's Challenges with Faith | Dreamer's Church Austin"

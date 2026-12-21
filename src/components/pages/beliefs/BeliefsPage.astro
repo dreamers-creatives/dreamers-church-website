@@ -192,6 +192,8 @@ const cols = c.columns.length;
     .bf-core { padding: 60px 0; }
     .bf-core__inner { gap: 24px; }
     .bf-core__title span { display: block; }
+    /* Spanish "fundamentales" is wider than a 350px phone column at 51px */
+    :global(html[lang="es"]) .bf-core__title { font-size: min(51px, 10.5vw); }
     .bf-grid { grid-template-columns: 1fr; gap: 10px; }
     .bf-card {
       padding: 20px 20px 20px 0;
