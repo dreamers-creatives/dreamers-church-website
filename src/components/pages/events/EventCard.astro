@@ -8,19 +8,24 @@
  * Description formatting follows src/data/events.ts: "\n\n" = new paragraph,
  * "\n" = line break, `links` turn a phrase into a link. Bold phrases that the
  * live page shows but events.ts cannot express yet come from `bold`
- * (see src/data/pages/events.ts).
+ * (see src/i18n/pages/events.ts).
+ *
+ * Pass the event already localized (localizeEvent(event, lang)); `lang` sets
+ * the date format ("Dec 20, 2026" / "20 dic 2026") and the Button language.
  */
 import Img from '../../Img.astro';
 import Button from '../../Button.astro';
-import { formatEventDate, type ChurchEvent } from '../../../data/events';
+import { formatEventDate, dateLocale, type ChurchEvent } from '../../../data/events';
+import type { Lang } from '../../../i18n';
 
 interface Props {
   event: ChurchEvent;
   bold?: string[];
   headingLevel?: 'h2' | 'h3';
   eager?: boolean;
+  lang?: Lang;
 }
-const { event: e, bold = [], headingLevel: H = 'h3', eager = false } = Astro.props;
+const { event: e, bold = [], headingLevel: H = 'h3', eager = false, lang = 'en' } = Astro.props;
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -58,7 +63,7 @@ const paragraphs = (e.description ?? '')
         sizes="(min-width: 1200px) 832px, (min-width: 768px) 60vw, calc(100vw - 80px)"
       />
     )}
-    <p class="ev-card__date"><time datetime={e.date}>{formatEventDate(e.date)}</time></p>
+    <p class="ev-card__date"><time datetime={e.date}>{formatEventDate(e.date, 'short', dateLocale(lang))}</time></p>
   </div>
   <div class="ev-card__body">
     <H class="ev-card__title">{e.title}</H>
@@ -66,7 +71,7 @@ const paragraphs = (e.description ?? '')
       {paragraphs.map((p) => <p set:html={p} />)}
     </div>
     {e.button && (
-      <Button href={e.button.href} variant="black" class="ev-card__btn">{e.button.label}</Button>
+      <Button href={e.button.href} variant="black" class="ev-card__btn" lang={lang}>{e.button.label}</Button>
     )}
   </div>
 </article>
