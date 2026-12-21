@@ -1,0 +1,19 @@
+---
+/**
+ * /es/blog/<slug>: one page per Spanish post in src/content/blog-es/. Same
+ * slug as the English post (as the live site). Template:
+ * src/components/blog/BlogPost.astro.
+ */
+import BlogPost from '../../../components/blog/BlogPost.astro';
+import { postsInOrder, relatedFor, cardCover } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await postsInOrder('es');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, related: relatedFor(post.id, posts) },
+  }));
+}
+const { post, related } = Astro.props;
+---
+<BlogPost post={post} related={related} cardCover={cardCover} lang="es" />

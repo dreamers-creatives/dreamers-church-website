@@ -1,7 +1,7 @@
 ---
 /**
- * White "EN | ES" pill. Links to the same page in each language (the /es
- * pages are computed, they do not exist yet).
+ * White "EN | ES" pill. Links to the same page in each language. On the
+ * "page not found" page it links to the two home pages.
  * Props: lang (current), path (current page path, default Astro.url.pathname)
  */
 import { alternatePaths, t, type Lang } from '../i18n';
@@ -12,7 +12,7 @@ interface Props {
   class?: string;
 }
 const { lang = 'en', path = Astro.url.pathname, class: className } = Astro.props;
-const alt = alternatePaths(path);
+const alt = /^\/(es\/)?404(\.html)?$/.test(path) ? { en: '/', es: '/es' } : alternatePaths(path);
 const copy = t(lang);
 ---
 <nav class:list={['lang-switch', className]} aria-label={copy.a11y.language}>

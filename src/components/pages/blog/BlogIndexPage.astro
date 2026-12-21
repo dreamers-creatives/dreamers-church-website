@@ -1,0 +1,276 @@
+---
+/**
+ * Blog index, English (/blog) and Spanish (/es/blog). Props: lang.
+ *
+ * /blog — blog index. Rebuilt from the live Framer page captured 21 Dec 2026:
+ * capture/content/blog.json (+ .mobile.json), capture/pages/blog.html,
+ * capture/screenshots/blog-desktop.png / -mobile.png, capture/blog-posts.csv.
+ * Compare: node scripts/compare.mjs /blog
+ *
+ * Cards come from src/data/pages/blog.ts (all 48 posts, live order). The
+ * posts themselves are the `blog` content collection (src/content/blog/).
+ *
+ * Like live:
+ *  - Desktop/tablet: 3-column masonry, cards dealt round-robin into the
+ *    columns (card 1 → column 1, card 2 → column 2, …), columns 360px wide
+ *    (the grid is 1140px and left-aligned, so the right side stays empty).
+ *  - Phone: one column in list order.
+ *  - Shows 18 cards (phone: 6) and loads more as you scroll near the end. All
+ *    48 are in the HTML; without JavaScript they are all visible.
+ *  - Every card's pill says "Church Life" (live ignores the real category).
+ *  - No excerpt on the cards.
+ *
+ * Spanish: same cards and order; titles come from the Spanish posts
+ * (src/content/blog-es/), dates in Spanish, links to /es/blog/<slug>.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Img from '../../Img.astro';
+import { hasImg } from '../../../lib/images';
+import { blogPosts, pageSize, type BlogCard } from '../../../data/pages/blog';
+import { postsInOrder, postPath, formatPostDate, categoryLabel } from '../../../lib/blog';
+import { blogIndexCopy } from '../../../i18n/pages/blog';
+import type { Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const c = blogIndexCopy[lang];
+
+const decode = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+
+// Spanish titles by post id (decoded slug). A post with no Spanish file keeps its English title.
+const esTitles = new Map(
+  lang === 'es' ? (await postsInOrder('es')).map((p) => [p.id, p.data.title] as const) : [],
+);
+const cardHref = (post: BlogCard) => (lang === 'es' ? postPath(decode(post.slug), 'es') : `/blog/${post.slug}`);
+const cardTitle = (post: BlogCard) => (lang === 'es' ? esTitles.get(decode(post.slug)) ?? post.title : post.title);
+const cardDate = (post: BlogCard) =>
+  lang === 'es' ? formatPostDate(new Date(`${post.date}T00:00:00Z`), 'es') : post.dateLabel;
+// Live shows "Church Life" on every card, whatever the real category.
+const pill = categoryLabel('Church Life', lang);
+
+const columns = [0, 1, 2].map((col) =>
+  blogPosts.map((post, i) => ({ post, i })).filter(({ i }) => i % 3 === col),
+);
+const cardSizes = '(min-width: 1200px) 320px, (min-width: 768px) 28vw, calc(100vw - 80px)';
+---
+<BaseLayout page="/blog" lang={lang}>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-cream blog-hero">
+    <div class="container blog-hero__grid">
+      <h1 class="t-h1 blog-hero__title">
+        {c.title.map((word, i) => (
+          <>
+            {i > 0 && ' '}
+            <span class={i === 0 ? 'c-navy' : 'c-orange'} data-appear style={i ? `--appear-delay: .${i}s` : undefined}>
+              {word}
+            </span>
+          </>
+        ))}
+      </h1>
+      <div class="blog-hero__media" data-appear="fade">
+        <Img
+          name="HiSDffmKEbTDpqlXvxwWeQXdCk.webp"
+          alt={c.heroAlt}
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 570px, (min-width: 768px) 45vw, 264px"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POSTS ============ -->
+  <section class="section bg-page blog-list" aria-label={c.listLabel}>
+    <div class="container">
+      <div
+        class="blog-grid"
+        data-blog-grid
+        data-page-desktop={pageSize.desktop}
+        data-page-phone={pageSize.phone}
+      >
+        {columns.map((col) => (
+          <div class="blog-grid__col">
+            {col.map(({ post, i }) => (
+              <article class="blog-card" data-index={i} style={`order:${i}`}>
+                <a class="blog-card__link" href={cardHref(post)}>
+                  <div class="blog-card__media">
+                    {hasImg(post.cover) ? (
+                      <Img name={post.cover} alt="" sizes={cardSizes} />
+                    ) : (
+                      <span class="blog-card__noimg" aria-hidden="true"></span>
+                    )}
+                    <span class="blog-card__pill">{pill}</span>
+                  </div>
+                  <p class="blog-card__date"><time datetime={post.date}>{cardDate(post)}</time></p>
+                  <h2 class="blog-card__title">{cardTitle(post)}</h2>
+                </a>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="blog-sentinel" data-blog-sentinel aria-hidden="true"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // "Load more on scroll" like the live Framer index: show one page of cards,
+  // reveal the next page when the end of the list comes into view.
+  const grid = document.querySelector<HTMLElement>('[data-blog-grid]');
+  const sentinel = document.querySelector<HTMLElement>('[data-blog-sentinel]');
+  if (grid && sentinel && 'IntersectionObserver' in window) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.blog-card'));
+    const phone = window.matchMedia('(max-width: 767.98px)');
+    const step = () => Number(phone.matches ? grid.dataset.pagePhone : grid.dataset.pageDesktop) || 18;
+    let shown = step();
+    const apply = () => {
+      for (const card of cards) {
+        card.hidden = Number(card.dataset.index) >= shown;
+      }
+      if (shown >= cards.length) io.disconnect();
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && shown < cards.length) {
+          shown += step();
+          apply();
+        }
+      },
+      { rootMargin: '0px 0px 400px 0px' },
+    );
+    apply();
+    io.observe(sentinel);
+  }
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .blog-hero {
+    padding: 215px 0 130px;
+  }
+  .blog-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 660px;
+    align-items: center;
+    gap: 40px;
+  }
+  .blog-hero__title span {
+    display: block;
+  }
+  .blog-hero__media {
+    display: flex;
+    justify-content: center;
+    height: 681px;
+  }
+  .blog-hero__media :global(img) {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* ---------- List ---------- */
+  .blog-list {
+    padding: 130px 0;
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 360px);
+    gap: 30px;
+    align-items: start;
+  }
+  .blog-grid__col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .blog-card[hidden] {
+    display: none;
+  }
+  .blog-card__link {
+    display: block;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--c-white);
+    color: var(--c-black);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+  }
+  .blog-card__link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  }
+  .blog-card__media {
+    position: relative;
+    aspect-ratio: 320 / 262;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e6e6e6;
+  }
+  .blog-card__media :global(img),
+  .blog-card__noimg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .blog-card__pill {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    background: var(--c-orange);
+    color: var(--c-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .blog-card__date {
+    margin-top: 20px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+  .blog-card__title {
+    margin-top: 19px;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+    color: var(--c-black);
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .blog-hero__grid { grid-template-columns: 1fr 45%; }
+    .blog-hero__media { height: auto; }
+    .blog-hero__media :global(img) { width: 100%; height: auto; }
+    .blog-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .blog-grid__col { gap: 20px; }
+    .blog-card__title { font-size: 24px; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .blog-hero { padding: 120px 0 60px; }
+    .blog-hero__grid { grid-template-columns: 1fr; gap: 35px; }
+    .blog-hero__media { height: 315px; }
+    .blog-hero__media :global(img) { width: auto; height: 100%; }
+
+    .blog-list { padding: 60px 0; }
+    /* One column in list order: columns dissolve, cards sort by `order`. */
+    .blog-grid { display: flex; flex-direction: column; gap: 20px; }
+    .blog-grid__col { display: contents; }
+    .blog-card__title { font-size: 22px; line-height: 1; }
+  }
+</style>
