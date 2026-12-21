@@ -18,8 +18,8 @@ import Ticker from '../../Ticker.astro';
 import { getSeo } from '../../../data/seo';
 import { getSeoEs } from '../../../data/seo-es';
 import { contact, serviceTimes, apps, external, heroVideo } from '../../../data/site';
-import { upcomingEvents, formatEventDate } from '../../../data/events';
-import { homeCopy, homeEventsEs } from '../../../i18n/pages/home';
+import { upcomingEvents, formatEventDate, localizeEvent } from '../../../data/events';
+import { homeCopy } from '../../../i18n/pages/home';
 import { localizePath, type Lang } from '../../../i18n';
 
 interface Props {
@@ -61,15 +61,13 @@ const and = (s: string) => s.replace(' & ', ` ${c.times.and} `);
 /** "9:30 AM & 11:30 AM" in the hero; the live Spanish page writes "9:30 AM Y 11:30 AM". */
 const heroTimes = and(serviceTimes.sundayTimesLong).toUpperCase();
 
-/** Event cards: English from events.ts; Spanish text from home.ts when present. */
+/** Event cards: wording from events.ts (Spanish from each event's `es` block). */
 const events = upcomingEvents.map((e) => {
-  const t = lang === 'es' ? homeEventsEs[e.id] : undefined;
+  const l = localizeEvent(e, lang);
   return {
-    ...e,
-    title: t?.title ?? e.title,
-    imageAlt: t?.imageAlt ?? e.imageAlt,
-    text: t?.summary ?? e.summary ?? e.description,
-    button: e.button && { href: e.button.href, label: t?.button ?? e.button.label },
+    ...l,
+    text: l.summary ?? l.description,
+    button: l.button && { href: e.button!.href, label: l.button.label },
   };
 });
 

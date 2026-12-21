@@ -240,38 +240,4 @@ const es: Widen<typeof en> = {
 
 export const homeCopy: Record<Lang, Widen<typeof en>> = { en, es };
 
-/** Spanish text for the home page event cards, by event id (src/data/events.ts). */
-export interface EventCardCopy {
-  title: string;
-  button?: string;
-  imageAlt?: string;
-  summary: string;
-}
-export const homeEventsEs: Record<string, EventCardCopy> = {
-  'candlelight-service-2026': {
-    title: 'Servicio a la luz de las velas',
-    button: 'Invita a un amigo',
-    imageAlt: 'servicios a la luz de las velas',
-    summary:
-      'Hay algo hermoso en bajar el ritmo, reunirnos y recordar la esperanza que tenemos en Jesús. Acompáñanos en Dreamer’s Church para un Servicio a la luz de las velas y vivamos juntos la maravilla de la Navidad. Trae a tu familia, invita a un amigo y haz espacio para un momento especial en medio de una temporada tan ocupada. Domingo 20 de diciembre 9:30 u 11:30 AM 10700 Anderson Mill Rd, Austin, TX 78750 ¡Te guardamos un lugar!',
-  },
-  'water-baptism-2026-12': {
-    title: 'Domingo de bautismos en agua',
-    button: 'INSCRÍBETE',
-    imageAlt: 'Domingo de bautismos en agua',
-    summary: 'El bautismo en agua simboliza tu declaración pública de fe.',
-  },
-  'small-groups-sign-up-2027': {
-    title: 'Inscripción a grupos pequeños',
-    button: 'Más información',
-    imageAlt: 'Inscripción a grupos pequeños',
-    summary:
-      '¡Los grupos pequeños están comenzando! No fuimos hechos para vivir la vida solos. Ya sea que seas nuevo en la iglesia o lleves años aquí, esta es tu oportunidad de reunirte con otros, construir relaciones genuinas y profundizar tu caminar con Dios.',
-  },
-  'youth-summer-camp-2027': {
-    title: 'Campamento de verano de jóvenes 2027',
-    button: 'MÁS INFORMACIÓN E INSCRIPCIÓN',
-    imageAlt: 'Campamento de verano de jóvenes 2027',
-    summary: '¡Dreamer’s Youth Camp 2027 va a ser increíble! Este año, el campamento de jóvenes será del 7 al 11 de junio.',
-  },
-};
+

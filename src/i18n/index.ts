@@ -45,9 +45,12 @@ export function stripLang(path: string): string {
  * prefixed with /es (home is /es). External links are returned unchanged.
  *   localizePath('/give', 'es') -> '/es/give'
  *   localizePath('/', 'es')     -> '/es'
+ *   localizePath('/files/x.pdf', 'es') -> '/files/x.pdf' (static files stay)
  */
 export function localizePath(href: string, lang: Lang = defaultLang): string {
   if (!isInternal(href)) return href;
+  // Static files (PDFs, MP3s, images, video) have no /es copy: never prefix them.
+  if (/^\/(files|og|video|fonts|_astro)\//.test(href) || /\.[a-z0-9]{2,5}([?#].*)?$/i.test(href)) return href;
   const base = stripLang(normalizePath(href));
   if (lang === 'en') return base;
   return base === '/' ? '/es' : `/es${base}`;
