@@ -1,30 +1,13 @@
 /**
- * /college settings that are likely to change.
- *
- * REQUEST INFO PACKET form (PLACEHOLDER — waiting on the pastor's decision).
- * On the live Framer site this form posts to Framer's own form service, which
- * we cannot keep. Until a replacement is chosen (most likely a Church Center
- * form), the rebuilt form looks the same but sends NOTHING: on submit it shows
- * an inline "not connected yet" notice with Email / Call buttons (the email
- * button pre-fills a message with what the visitor typed, so nothing is lost)
- * and the Populi link the live button also opens.
- *
- * To connect it later: paste the new form's URL into `url`. The REQUEST INFO
- * PACKET button then opens that URL in a new tab instead of showing the notice.
+ * "REQUEST INFO PACKET" form: the Bible College's VisitorReach Typeform
+ * (pastor's decision, 21 Dec 2026), embedded in the card and also opened by
+ * the button under it. URL exactly as given by the pastor.
  */
-export const infoPacketForm: {
-  /** Replacement form URL (e.g. a Church Center form). Empty = placeholder notice. */
-  url: string;
-} = {
-  url: '', // TODO(college form): waiting on the pastor's decision (likely a Church Center form)
-};
-
-/**
- * The live "REQUEST INFO PACKET" submit button wraps a link to this Populi
- * online application (opens in a new tab). Kept as captured.
- */
-export const populiInfoPacketHref =
-  'https://dreamers.populiweb.com/router/admissions/onlineapplications/index?application_form=2';
+export const infoPacketForm = {
+  url: 'https://8k5qf8m313q.typeform.com/to/zn5BWuFU?account_number=VR20&group_id=f48ba3ed-3977-45d3-940d-71f7b7aa646e&typeform-source=www.dreamerschurch.com',
+  /** Embed height in px */
+  height: 560,
+} as const;
 
 /** "Sign Up for Our Preview Day" on the Preview Day photo (Populi inquiry form). */
 export const populiPreviewDayHref =
