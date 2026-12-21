@@ -81,11 +81,20 @@ export const heroVideo = {
 /**
  * "Have Questions or Need Help?" contact form.
  *
- * It will become a Church Center form. Until its URL is known the card shows a
- * clearly marked placeholder ("Form coming soon") plus a link fallback.
- *   mode: 'placeholder'  -> placeholder card (default today)
+ *   mode: 'form'         -> our own form with the same fields as the live
+ *                           "Send us a message" form (default today)
  *   mode: 'iframe'       -> embeds `url` in an <iframe> inside the card
  *   mode: 'link'         -> shows a button that opens `url` in a new tab
+ *   mode: 'placeholder'  -> "Form coming soon" panel with email/phone buttons
+ *
+ * TODO(contact form): submissions must go to poncho@dreamers.church. How is
+ * still being confirmed (Church Center form, or an email form service):
+ *   - Church Center: set mode 'iframe' (or 'link') and url to the form's URL.
+ *   - Email form service: set `action` to its POST endpoint (mode stays 'form').
+ * While `action` is empty the form is NOT connected: pressing Send keeps the
+ * typed details on the page and shows "This form isn't connected yet" with
+ * the email address and phone number, so nothing is lost silently.
+ * Do not add a service, account or key without Poncho's approval.
  *
  * For reference, the live Framer site currently embeds this VisitorReach
  * Typeform (form C2sqLQIX) on ~15 pages:
@@ -93,22 +102,28 @@ export const heroVideo = {
  * Do not re-enable it without Poncho's approval.
  */
 export const contactForm: {
-  mode: 'placeholder' | 'iframe' | 'link';
+  mode: 'form' | 'iframe' | 'link' | 'placeholder';
+  /** Church Center (or other) form URL for 'iframe' / 'link' modes. */
   url: string;
+  /** POST endpoint for 'form' mode. Empty = not connected yet. */
+  action: string;
+  /** Where submissions should end up (for whoever wires up `action`). */
+  deliverTo: string;
   /** iframe height in px when mode is 'iframe' (Typeform was 700px). */
   height: number;
 } = {
-  mode: 'placeholder',
+  mode: 'form',
   url: '',
+  action: '', // TODO(contact form): endpoint that delivers to poncho@dreamers.church
+  deliverTo: 'poncho@dreamers.church',
   height: 700,
 };
 
 /**
  * Black "READY TO / dream / AGAIN?" band above the footer.
- * NOTE: on the live site its PLAN YOUR VISIT button links to "/" (the home
- * page), which looks like a Framer mistake. We point it at /visit. Change
- * back to '/' here if an exact copy is wanted.
+ * Same as live: PLAN YOUR VISIT links to "/" (the home page). That is probably
+ * a Framer mistake and should likely be '/visit'; waiting on the pastor.
  */
 export const ctaBand = {
-  buttonHref: '/visit',
+  buttonHref: '/', // probably should be '/visit' (see note above)
 } as const;

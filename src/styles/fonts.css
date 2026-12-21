@@ -7,15 +7,15 @@
  */
 
 /* ------------------------------------------------------------------------
- * DISPLAY / HEADING FONT  -- READ THIS BEFORE GOING LIVE
+ * DISPLAY / HEADING FONT
  *
- * "Strong Regular" is a custom font that was uploaded to Framer. Its licence
- * is NOT confirmed: we do not yet know whether the church may self-host it on
- * Vercel. This is the ONLY @font-face for the heading font, and every heading
+ * "Strong Regular" is the custom font the live Framer site uses. Licence
+ * CONFIRMED: the church has confirmed it has the rights to use it, so it is
+ * self-hosted here. This is the ONLY @font-face for the heading font, and every heading
  * on the site uses it through ONE variable: --font-display (src/styles/tokens.css).
  *
- * To swap to DM Serif Display (Google Fonts, SIL Open Font Licence, the
- * closest free match):
+ * If the heading font ever needs to change, swap to DM Serif Display (Google
+ * Fonts, SIL Open Font Licence, the closest free match):
  *   1. Put DMSerifDisplay-Regular.woff2 in public/fonts/ (download it from
  *      Google Fonts / the google/fonts GitHub repo, ofl/dmserifdisplay).
  *   2. In the block below change  font-family: 'Strong Regular'  to

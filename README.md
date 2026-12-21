@@ -51,16 +51,21 @@ from `../capture/assets/manifest.csv` (maps live URLs to local files).
 ## Common changes
 
 **Contact form.** In `src/data/site.ts` set
-`contactForm = { mode, url, height }`:
-- `'placeholder'` (now): shows a "Form coming soon" panel with Email/Call buttons.
+`contactForm = { mode, url, action, deliverTo, height }`. Submissions go to
+poncho@dreamers.church; how is still being confirmed (see the TODO there).
+- `'form'` (now): our own form with the live fields (first name, last name,
+  phone, email). It posts to `action`. While `action` is empty it is NOT
+  connected: Send keeps the details on the page and shows a "not connected
+  yet" message with the email address and phone number.
 - `'iframe'`: embeds `url` (e.g. the Church Center form) at `height` px.
 - `'link'`: shows a button that opens `url` in a new tab.
+- `'placeholder'`: "Form coming soon" panel with Email/Call buttons.
 
 The old Typeform URL is recorded in a comment there.
 
 **Heading font.** Everything uses `--font-display` (`src/styles/tokens.css`).
-"Strong Regular" is the font the live site uses; its licence needs checking.
-To swap to DM Serif Display follow the steps at the top of
+"Strong Regular" is the font the live site uses; the church has confirmed it
+has the rights to use it. If it ever needs to change, to swap to DM Serif Display follow the steps at the top of
 `src/styles/fonts.css`, and also set `--display-case: uppercase`, because
 Strong Regular is an all-caps font: headings typed in lowercase only look
 capitalised because of the font.
