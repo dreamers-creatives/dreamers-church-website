@@ -529,9 +529,15 @@ const iframeAllow =
     .dbc-next__title { font-size: 30px; line-height: 1.4; }
     .dbc-next__body { margin-top: 18px; }
 
+    /* "Apply For Scholarship To Bible College" is ~371px on one line, wider
+       than the 350px column at 390: let it wrap instead of widening the page
+       (live clips it at the screen edge). */
+    .dbc-stack :global(.btn),
+    .dbc-side-cta :global(.btn) { max-width: 100%; white-space: normal; }
+
     .dbc-overview { padding: 60px 0; }
     .dbc-overview__intro { margin-top: 24px; }
-    .dbc-overview__row { margin-top: 24px; gap: 30px; }
+    .dbc-overview__row { grid-template-columns: minmax(0, 1fr); margin-top: 24px; gap: 30px; }
     .dbc-side-text { margin-top: 32px; }
     .dbc-side-rule { margin-top: 32px; }
 
