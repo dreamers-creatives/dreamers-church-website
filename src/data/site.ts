@@ -79,22 +79,19 @@ export const heroVideo = {
 } as const;
 
 /**
- * "Have Questions or Need Help?" contact form.
+ * "Have Questions or Need Help?" contact form = a Church Center form
+ * (Church Center emails submissions to poncho@dreamers.church).
  *
- *   mode: 'form'         -> our own form with the same fields as the live
- *                           "Send us a message" form (default today)
- *   mode: 'iframe'       -> embeds `url` in an <iframe> inside the card
- *   mode: 'link'         -> shows a button that opens `url` in a new tab
- *   mode: 'placeholder'  -> "Form coming soon" panel with email/phone buttons
+ * TODO(contact form): paste the Church Center form URL here; submissions go
+ * to poncho@dreamers.church. Church Center form URLs usually look like
+ *   https://<subdomain>.churchcenter.com/people/forms/<id>
  *
- * TODO(contact form): submissions must go to poncho@dreamers.church. How is
- * still being confirmed (Church Center form, or an email form service):
- *   - Church Center: set mode 'iframe' (or 'link') and url to the form's URL.
- *   - Email form service: set `action` to its POST endpoint (mode stays 'form').
- * While `action` is empty the form is NOT connected: pressing Send keeps the
- * typed details on the page and shows "This form isn't connected yet" with
- * the email address and phone number, so nothing is lost silently.
- * Do not add a service, account or key without Poncho's approval.
+ *   url empty           -> placeholder card: "Form coming soon" notice with
+ *                          Email us / Call us buttons (default today)
+ *   mode: 'link'        -> big orange "Send us a message" button that opens
+ *                          the form in a new tab
+ *   mode: 'iframe'      -> embeds the form in the card (`height` px tall,
+ *                          like the old 700px Typeform)
  *
  * For reference, the live Framer site currently embeds this VisitorReach
  * Typeform (form C2sqLQIX) on ~15 pages:
@@ -102,20 +99,14 @@ export const heroVideo = {
  * Do not re-enable it without Poncho's approval.
  */
 export const contactForm: {
-  mode: 'form' | 'iframe' | 'link' | 'placeholder';
-  /** Church Center (or other) form URL for 'iframe' / 'link' modes. */
+  mode: 'link' | 'iframe';
+  /** Church Center form URL. Empty = placeholder card. */
   url: string;
-  /** POST endpoint for 'form' mode. Empty = not connected yet. */
-  action: string;
-  /** Where submissions should end up (for whoever wires up `action`). */
-  deliverTo: string;
-  /** iframe height in px when mode is 'iframe' (Typeform was 700px). */
+  /** iframe height in px when mode is 'iframe'. */
   height: number;
 } = {
-  mode: 'form',
-  url: '',
-  action: '', // TODO(contact form): endpoint that delivers to poncho@dreamers.church
-  deliverTo: 'poncho@dreamers.church',
+  mode: 'link',
+  url: '', // TODO(contact form): paste the Church Center form URL here; submissions go to poncho@dreamers.church
   height: 700,
 };
 

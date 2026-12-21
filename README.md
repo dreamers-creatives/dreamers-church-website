@@ -50,16 +50,14 @@ from `../capture/assets/manifest.csv` (maps live URLs to local files).
 
 ## Common changes
 
-**Contact form.** In `src/data/site.ts` set
-`contactForm = { mode, url, action, deliverTo, height }`. Submissions go to
-poncho@dreamers.church; how is still being confirmed (see the TODO there).
-- `'form'` (now): our own form with the live fields (first name, last name,
-  phone, email). It posts to `action`. While `action` is empty it is NOT
-  connected: Send keeps the details on the page and shows a "not connected
-  yet" message with the email address and phone number.
-- `'iframe'`: embeds `url` (e.g. the Church Center form) at `height` px.
-- `'link'`: shows a button that opens `url` in a new tab.
-- `'placeholder'`: "Form coming soon" panel with Email/Call buttons.
+**Contact form.** "Send us a message" is a Church Center form (it emails
+poncho@dreamers.church). Paste its URL into `contactForm.url` in
+`src/data/site.ts` (usually `https://<subdomain>.churchcenter.com/people/forms/<id>`):
+- `url` empty (now): a clearly marked "Form coming soon" notice with
+  Email us / Call us buttons.
+- `mode: 'link'`: a big orange "Send us a message" button that opens the
+  form in a new tab.
+- `mode: 'iframe'`: embeds the form in the card, `height` px tall (700 by default).
 
 The old Typeform URL is recorded in a comment there.
 

@@ -4,15 +4,11 @@
  * mono intro, dark "Send us a message" card, two arch photos on the right
  * (desktop only).
  *
- * The form itself is controlled by `contactForm` in src/data/site.ts:
- *   mode 'form' (default now): our own form with the live form's fields
- *        (first name, last name, phone, email). Posts to contactForm.action;
- *        while that is empty, Send shows "not connected yet" with the email
- *        and phone instead of sending (src/scripts/contact-form.ts).
- *   mode 'iframe': embeds contactForm.url (the future Church Center form)
- *   mode 'link':   a button that opens contactForm.url in a new tab
- *   mode 'placeholder': "Form coming soon" panel with email / phone buttons
- * 'iframe' and 'link' with no url fall back to 'form'.
+ * The form is a Church Center form, set by `contactForm` in src/data/site.ts:
+ *   url empty (today): placeholder notice "Form coming soon" with Email us /
+ *        Call us buttons, clearly marked, inside the dark card
+ *   mode 'link':   big orange "Send us a message" button, opens url in a new tab
+ *   mode 'iframe': embeds url in the card (contactForm.height px tall)
  *
  * BaseLayout renders this automatically above the CTA band when the page's
  * showContact is true. Pages where it sits elsewhere (/visit) render
@@ -32,9 +28,9 @@ interface Props {
 }
 const { lang = 'en', id = 'contact', class: className } = Astro.props;
 const copy = t(lang).contact;
-const { mode, url, height, action } = contactForm;
-const effectiveMode = (mode === 'iframe' || mode === 'link') && !url ? 'form' : mode;
-const f = `${id}-form`;
+const { mode, url, height } = contactForm;
+const effectiveMode = url ? mode : 'placeholder';
+const newTab = t(lang).a11y.opensNewTab;
 ---
 <section class:list={['contact-block', 'bg-cream', className]} id={id} aria-labelledby={`${id}-title`}>
   <div class="container">
@@ -53,73 +49,14 @@ const f = `${id}-form`;
             title={copy.iframeTitle}
             style={`height:${height}px`}
             loading="lazy"
-            allow="microphone; camera"
           />
-        )}
-
-        {effectiveMode === 'form' && (
-          <div class="contact-form-wrap">
-            <form
-              class="contact-form"
-              id={f}
-              method="post"
-              action={action || undefined}
-              data-contact-form
-              data-connected={action ? 'true' : 'false'}
-              aria-describedby={`${f}-lead`}
-            >
-              <p class="contact-form__lead" id={`${f}-lead`}>{copy.formLead}</p>
-
-              <div class="contact-form__field">
-                <label for={`${f}-first`}>{copy.firstName}<span class="contact-form__req" aria-hidden="true"> *</span></label>
-                <input id={`${f}-first`} name="first_name" type="text" autocomplete="given-name" placeholder={copy.firstNamePlaceholder} required />
-              </div>
-              <div class="contact-form__field">
-                <label for={`${f}-last`}>{copy.lastName}</label>
-                <input id={`${f}-last`} name="last_name" type="text" autocomplete="family-name" placeholder={copy.lastNamePlaceholder} />
-              </div>
-              <div class="contact-form__field">
-                <label for={`${f}-phone`}>{copy.phone}</label>
-                <div class="contact-form__phone">
-                  <span class="contact-form__cc" aria-hidden="true">US +1</span>
-                  <input id={`${f}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder={copy.phonePlaceholder} />
-                </div>
-              </div>
-              <div class="contact-form__field">
-                <label for={`${f}-email`}>{copy.email}<span class="contact-form__req" aria-hidden="true"> *</span></label>
-                <input id={`${f}-email`} name="email" type="email" autocomplete="email" placeholder={copy.emailPlaceholder} required />
-              </div>
-
-              <button class="contact-form__submit" type="submit" disabled data-submit data-label={copy.submit} data-sending={copy.sending}>
-                {copy.submit}
-              </button>
-
-              <div class="contact-form__status" role="status" aria-live="polite" tabindex="-1" data-status hidden>
-                <p class="contact-form__status-title" data-status-title></p>
-                <p data-status-body></p>
-                <p class="contact-form__status-links" data-status-links>
-                  <a href={contact.emailHref}>{contact.email}</a>
-                  <a href={contact.phoneHref}>{contact.phone}</a>
-                </p>
-              </div>
-              <template data-messages>
-                <span data-key="notConnected" data-title={copy.notConnectedTitle} data-body={copy.notConnectedBody}></span>
-                <span data-key="sent" data-title={copy.sentTitle} data-body={copy.sentBody}></span>
-                <span data-key="error" data-title={copy.errorTitle} data-body={copy.errorBody}></span>
-              </template>
-
-              <noscript>
-                <p class="contact-form__noscript">
-                  {copy.noscript} <a href={contact.emailHref}>{contact.email}</a> · <a href={contact.phoneHref}>{contact.phone}</a>
-                </p>
-              </noscript>
-            </form>
-          </div>
         )}
 
         {effectiveMode === 'link' && (
           <div class="contact-block__link">
-            <Button href={url} external>{copy.openForm}</Button>
+            <Button href={url} external class="contact-block__link-btn">
+              {copy.openFormButton}<span class="visually-hidden"> {newTab}</span>
+            </Button>
           </div>
         )}
 
@@ -130,7 +67,6 @@ const f = `${id}-form`;
             <div class="contact-block__fallback">
               <Button href={contact.emailHref} external={false}>{copy.emailUs}</Button>
               <Button href={contact.phoneHref} variant="white" external={false}>{copy.callUs}</Button>
-              {url && <Button href={url} variant="white" external>{copy.openForm}</Button>}
             </div>
             <p class="t-info contact-block__details">
               <a href={contact.emailHref}>{contact.email}</a><br />
@@ -151,10 +87,6 @@ const f = `${id}-form`;
     </div>
   </div>
 </section>
-
-<script>
-  import '../scripts/contact-form';
-</script>
 
 <style>
   .contact-block {
@@ -251,135 +183,10 @@ const f = `${id}-form`;
     height: auto;
   }
 
-  /* ---- Own form (mode 'form'), styled after the live Typeform ---- */
-  .contact-form-wrap {
-    margin-top: 47px;
-    padding: 50px 80px 60px;
-  }
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    max-width: 518px;
-    color: var(--c-white);
-    font-family: var(--font-body);
-  }
-  .contact-form__lead {
-    font-size: 22px;
-    line-height: 1.3;
-  }
-  .contact-form__field {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .contact-form label {
-    font-size: 17px;
-    line-height: 1.3;
-  }
-  .contact-form__req {
-    color: var(--c-coral);
-  }
-  .contact-form input {
-    width: 100%;
-    min-width: 0;
-    padding: 4px 0 8px;
-    border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 0;
-    background: transparent;
-    color: var(--c-white);
-    font: inherit;
-    font-size: 22px;
-    line-height: 1.3;
-  }
-  .contact-form input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
-  }
-  .contact-form input:focus {
-    outline: none;
-    border-bottom-color: var(--c-orange);
-    box-shadow: 0 1px 0 0 var(--c-orange);
-  }
-  .contact-form input:focus-visible {
-    outline: 2px solid var(--c-orange);
-    outline-offset: 4px;
-  }
-  .contact-form__phone {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-  }
-  .contact-form__cc {
-    flex: none;
-    padding: 4px 4px 8px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-    color: rgba(255, 255, 255, 0.75);
+  .contact-block__link :global(.contact-block__link-btn) {
+    min-height: 64px;
+    padding: 16px 34px;
     font-size: 18px;
-    line-height: calc(22px * 1.3);
-  }
-  .contact-form__submit {
-    align-self: flex-start;
-    min-width: 64px;
-    min-height: 40px;
-    margin-top: 4px;
-    padding: 8px 20px;
-    border: 0;
-    border-radius: 20px;
-    background: var(--c-orange);
-    color: var(--c-white);
-    font: inherit;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  .contact-form__submit:hover:not(:disabled) {
-    background: var(--c-orange-hover);
-  }
-  .contact-form__submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-  .contact-form__status {
-    padding: 20px;
-    border-left: 3px solid var(--c-orange);
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--c-peach);
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  .contact-form__status[hidden] {
-    display: none;
-  }
-  .contact-form__status-title {
-    color: var(--c-white);
-    font-weight: 700;
-  }
-  .contact-form__status-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    margin-top: 8px;
-    font-family: var(--font-mono);
-    font-weight: 500;
-  }
-  .contact-form a {
-    color: var(--c-white);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .contact-form a:hover {
-    color: var(--c-orange);
-  }
-  .contact-form__noscript {
-    color: var(--c-peach);
-  }
-
-  @media (max-width: 1199.98px) {
-    .contact-form-wrap {
-      padding: 40px 40px 50px;
-    }
   }
 
   @media (max-width: 1199.98px) {
@@ -411,18 +218,8 @@ const f = `${id}-form`;
     }
     .contact-block__iframe,
     .contact-block__link,
-    .contact-block__placeholder,
-    .contact-form-wrap {
+    .contact-block__placeholder {
       margin-top: 33px;
-    }
-    .contact-form-wrap {
-      padding: 0 0 20px;
-    }
-    .contact-form__lead {
-      font-size: 20px;
-    }
-    .contact-form input {
-      font-size: 20px;
     }
     .contact-block__placeholder {
       min-height: 360px;
