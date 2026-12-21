@@ -1,29 +1,242 @@
 ---
 /**
- * /next-steps — PLACEHOLDER. Page builders: replace the TODO section with the real
- * sections. SEO, header theme and the contact block / CTA band / footer come
- * from BaseLayout via page="/next-steps" (src/data/seo.ts, src/data/pages.ts).
- *
- * Reference: capture/content/next-steps.json (+ .interactions.json, .mobile.json),
- * capture/pages/next-steps.html, capture/screenshots/next-steps-desktop.png / -mobile.png.
+ * /next-steps — rebuilt from the live Framer page captured 21 Dec 2026:
+ * capture/content/next-steps.json (+ .mobile.json), capture/pages/next-steps.html,
+ * capture/screenshots/next-steps-desktop.png / -mobile.png.
  * Compare: node scripts/compare.mjs /next-steps
+ *
+ * Sections: black hero (NEXT STEPS + photo collage) and the four Next Steps
+ * classes (image left, text right). Contact block, CTA band and footer come
+ * from BaseLayout.
+ *
+ * Text is copied from the live rich text, including its bold phrases. Live
+ * quirks kept as they are: "Find Community" has no Sign Up button, and its
+ * last sentence ("Food and childcare are provided.") is not bold, unlike the
+ * other three. All Sign Up buttons go to the same Church Center form.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+
+const signUpHref = 'https://dreamerschurch.churchcenter.com/people/forms/13107';
+
+const intro =
+  'The <strong>NEXT STEPS EXPERIENCE</strong> is a four-step journey designed to help you find your people, discover your place, and get connected at Dreamer’s Church.';
+const when =
+  '<strong>Our Next Steps Experience takes place every Sunday right after both services.</strong> It starts right after both services and goes for about 30 minutes. <strong>Food and childcare are provided.</strong>';
+
+/** Each class: paragraphs are trusted HTML copied from the live page. */
+const steps = [
+  {
+    title: 'Know God Class',
+    image: 'Jed65SB5VW30QbLzDsXiU2T8sk.png',
+    alt: 'Know God Class',
+    paragraphs: [
+      intro,
+      '<strong>KNOW GOD</strong> is all about hearing and doing the voice of God. We look at the Sunday services, personal devotions, and other ways you can connect with God and people at Dreamer\'s.',
+      when,
+    ],
+    button: true,
+  },
+  {
+    title: 'Find Community',
+    image: 'UnHGXZUYRUeYyPon4wx1w1LZwU.png',
+    alt: 'Find Community',
+    paragraphs: [
+      '<strong>FIND COMMUNITY</strong> is a look at our small groups, how to meet people and discover where you belong.',
+      intro,
+      '<strong>Our Next Steps Experience takes place every Sunday right after both services.</strong>&nbsp;The class starts right after both services and goes for about 30 minutes. Food and childcare are provided.',
+    ],
+    // Live page has no Sign Up button on this one.
+    button: false,
+  },
+  {
+    title: 'Discover Purpose',
+    image: 'bfIwHEPEBoAeb0V77X3rIoV7U.png',
+    alt: 'Discover Purpose',
+    paragraphs: [
+      '<strong>DISCOVER PURPOSE</strong> is a journey to learning how God has wired you, given you gifting and purpose as a follower of Jesus.',
+      intro,
+      when,
+    ],
+    button: true,
+  },
+  {
+    title: 'Make A Difference',
+    image: 'qHJsqmqfdEsjgObuY3xIk61eas.png',
+    alt: 'Make A Difference',
+    paragraphs: [
+      '<strong>Make A Difference</strong> is about ways to serve and make an impact, how to be discipled, and how to disciple others.',
+      intro,
+      when,
+    ],
+    button: true,
+  },
+];
 ---
 <BaseLayout page="/next-steps">
-  <section class="section bg-black todo-hero">
-    <div class="container">
-      <p class="t-label c-orange">TODO: build this page</p>
-      <h1 class="t-h1 c-white">NEXT STEPS</h1>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-black nhero" aria-labelledby="nhero-title">
+    <div class="container nhero__grid">
+      <h1 class="t-h1 nhero__title" id="nhero-title">
+        <span class="c-white">NEXT</span>{' '}
+        <span class="c-orange">STEPS</span>
+      </h1>
+      <div class="nhero__media" data-appear="scale">
+        <Img
+          name="R12XgeFvsYalMUoSfdzATECuEZM.webp"
+          alt="Church members greeting one another and singing during worship."
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 590px, (min-width: 768px) 60vw, calc(100vw - 40px)"
+        />
+      </div>
     </div>
+  </section>
+
+  <!-- ============ THE FOUR STEPS ============ -->
+  <section class="section bg-white nsteps" aria-label="The Next Steps Experience">
+    <ul class="nsteps__list" role="list">
+      {steps.map((s, i) => (
+        <li class="nstep" data-appear>
+          <div class="nstep__media">
+            <Img
+              name={s.image}
+              alt={s.alt}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              sizes="(min-width: 1200px) 550px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+            />
+          </div>
+          <div class="nstep__body">
+            <h2 class="nstep__title">{s.title}</h2>
+            <div class="nstep__text">
+              {s.paragraphs.map((p) => <p set:html={p} />)}
+            </div>
+            {s.button && (
+              <Button href={signUpHref} variant="black" class="nstep__btn">Sign Up</Button>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
 
 <style>
-  .todo-hero {
-    padding: 200px 0 120px;
+  /* ---------------- Hero ---------------- */
+  .nhero {
+    padding: 215px 0 130px;
+    overflow: hidden;
   }
-  .todo-hero h1 {
-    overflow-wrap: anywhere;
+  .nhero__grid {
+    display: grid;
+    grid-template-columns: 1fr 590px;
+    gap: 40px;
+    align-items: center;
+  }
+  .nhero__title {
+    margin-bottom: 30px;
+  }
+  .nhero__title span {
+    display: block;
+  }
+  .nhero__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------------- Steps ---------------- */
+  .nsteps {
+    padding: 130px 0 130px;
+  }
+  /* The live rows run wider than the usual column: 30px from each edge. */
+  .nsteps__list {
+    width: calc(100% - 60px);
+    max-width: 1380px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 86px;
+  }
+  .nstep {
+    display: grid;
+    grid-template-columns: 550px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .nstep__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 550 / 344;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .nstep__title {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--c-black);
+  }
+  .nstep__text {
+    margin-top: 24px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--c-black);
+  }
+  .nstep__text :global(strong) {
+    font-weight: 700;
+  }
+  .nstep__body :global(.nstep__btn) {
+    margin-top: 26px;
+  }
+
+  /* ---------------- Tablet ---------------- */
+  @media (max-width: 1199.98px) {
+    .nhero__grid {
+      grid-template-columns: 1fr;
+    }
+    .nhero__media {
+      max-width: 590px;
+    }
+    .nstep {
+      grid-template-columns: 45% 1fr;
+    }
+  }
+
+  /* ---------------- Phone ---------------- */
+  @media (max-width: 767.98px) {
+    .nhero {
+      padding: 120px 0 60px;
+    }
+    .nhero__title {
+      font-size: 60px;
+      margin-bottom: 0;
+    }
+    .nhero__grid {
+      gap: 40px;
+    }
+    .nsteps {
+      padding: 60px 0 80px;
+    }
+    .nsteps__list {
+      width: calc(100% - 40px);
+      gap: 80px;
+    }
+    .nstep {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .nstep__title {
+      font-size: 30px;
+    }
+    .nstep__text {
+      margin-top: 30px;
+      font-size: 18px;
+    }
   }
 </style>

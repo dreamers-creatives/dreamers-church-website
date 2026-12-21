@@ -1,31 +1,449 @@
 ---
 /**
- * /visit — PLACEHOLDER. Page builders: replace the TODO section with the real
- * sections. SEO, header theme and the contact block / CTA band / footer come
- * from BaseLayout via page="/visit" (src/data/seo.ts, src/data/pages.ts).
- *
- * Reference: capture/content/visit.json (+ .interactions.json, .mobile.json),
- * capture/pages/visit.html, capture/screenshots/visit-desktop.png / -mobile.png.
+ * /visit — rebuilt from the live Framer page captured 21 Dec 2026:
+ * capture/content/visit.json (+ .mobile.json), capture/pages/visit.html,
+ * capture/screenshots/visit-desktop.png / -mobile.png.
  * Compare: node scripts/compare.mjs /visit
-  This page shows the contact block MID-PAGE (after the photo collage,
-  before "VISIT US THIS SUNDAY"): render <ContactBlock /> there (import from ../components/ContactBlock.astro).
+ *
+ * Sections: navy hero (VISIT DREAMER'S CHURCH AUSTIN + photo collage),
+ * What to Expect on Sunday (9 question cards), photo collage, the contact
+ * block (mid-page on this page only), VISIT US THIS SUNDAY, Service Times +
+ * map. CTA band and footer come from BaseLayout. FAQPage JSON-LD comes from
+ * src/data/seo.ts.
+ *
+ * The live page also opens a "PLAN YOUR VISIT" pop-up on load: see
+ * src/components/pages/visit/PlanVisitPopup.astro.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import Img from '../components/Img.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import PlanVisitPopup from '../components/pages/visit/PlanVisitPopup.astro';
+import { contact, serviceTimes } from '../data/site';
+
+/** "PLAN YOUR VISIT" under VISIT US THIS SUNDAY (VisitorReach form, as captured). */
+const planVisitHref =
+  'https://visitorform.visitorreach.com/?account_number=VR01&group_id=8c81f1fd-b514-41fe-9ae5-dedab35a6703&form_id=rcJkuTmd';
+
+/** What to Expect on Sunday: text and icons exactly as on the live page. */
+const expect = [
+  { icon: '9oh1wd2W5Jr39DXRgbFhJxejT4.svg', q: 'What Should I Wear?', a: 'Most people at our church, including the pastors, wear jeans. Please dress however you feel most comfortable.' },
+  { icon: 'tjUq4qtHcZk1XoICidf7sliIKWM.svg', q: 'Do You Serve Coffee?', a: 'We’ve got espresso, breakfast tacos, and great drip coffee! Grab a free cup before heading into the auditorium.' },
+  { icon: 'YhO2oGL1U0P8k5SYlS9ymylJeA.svg', q: 'What About My Kids?', a: 'Your kids will love Dreamer’s Kids! It’s a safe, fun space featuring high-energy worship, games, and lessons tailored just for them.' },
+  { icon: 'P0ndhnLDOcchQidsKTnIQJjA8.svg', q: 'Do You Have Small Groups?', a: 'Sign up for a year-round small group at the Connect Center or click SMALL GROUPS.' },
+  { icon: 'UWIUqVoHnWlggRqHNmM2btWE4FM.svg', q: 'How Do I Meet People?', a: 'Discover your church home at Next Steps! Sundays, right after both services (about 30 minutes). Childcare included.' },
+  { icon: 'ZxVAxKJ8Hq872cfyGVVcAXCiC0.svg', q: 'What Kind Of Music Do You Play?', a: "We praise God through modern, celebratory worship, including original music written by the Dreamer's Church band." },
+  { icon: 'VKQrFfIJTje2OpVzovgxLi8jbkY.svg', q: 'How Long Is The Service', a: 'Services are 90 minutes. Join us for coffee and fellowship at 9:00 AM or 11:00 AM before our 9:30 and 11:30 AM services!' },
+  { icon: 'DPC6XWL2eCFXcPkFUGyf9FAz2Y.svg', q: 'Do You Have Prayer?', a: 'Join our all-church prayer at 8:45 AM, or receive personal prayer during worship at either service.' },
+  { icon: 'nPjV83bmImtHLghplZVjd0QiEGg.svg', q: 'Can I Learn More About The Church', a: 'Join Next Steps right after both services (about 30 minutes) to hear our vision, meet our pastors, and ask questions. Snacks and childcare provided!' },
+];
+const expectRow1 = expect.slice(0, 4);
+const expectRow2 = expect.slice(4);
 ---
 <BaseLayout page="/visit">
-  <section class="section bg-black todo-hero">
-    <div class="container">
-      <p class="t-label c-orange">TODO: build this page</p>
-      <h1 class="t-h1 c-white">VISIT DREAMER'S CHURCH AUSTIN</h1>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-navy vhero" aria-labelledby="vhero-title">
+    <div class="container vhero__grid">
+      <div class="vhero__text">
+        <h1 class="t-h1 vhero__title" id="vhero-title">
+          <span class="c-orange">VISIT</span>{' '}
+          <span class="c-white">DREAMER'S CHURCH</span>{' '}
+          <span class="c-orange">AUSTIN</span>
+        </h1>
+        <p class="vhero__sub">
+          <span class="vhero__times">SUNDAY {serviceTimes.sundayTimes}</span>
+          <span class="vhero__belong">YOU BELONG HERE!</span>
+        </p>
+      </div>
+      <div class="vhero__media" data-appear="scale">
+        <Img
+          name="hihMSchjA49oZAMjLEflodDftM.webp"
+          alt="Church members greeting, hugging, and talking in the lobby."
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 560px, (min-width: 768px) 60vw, calc(100vw - 40px)"
+        />
+      </div>
     </div>
   </section>
+
+  <!-- ============ WHAT TO EXPECT ============ -->
+  <section class="section bg-white vexpect" aria-labelledby="vexpect-title">
+    <div class="container">
+      <h2 class="t-h2 vexpect__title" id="vexpect-title" data-appear>
+        <span class="c-navy">What to</span> <span class="c-orange">Expect</span><br class="vexpect__br" /> <span class="c-navy">on Sunday</span>
+      </h2>
+      {[expectRow1, expectRow2].map((row, ri) => (
+        <ul class:list={['vexpect__row', `vexpect__row--${ri + 1}`]} role="list">
+          {row.map((item, i) => (
+            <li class="vexpect__item" data-appear style={`--appear-delay: ${i * 0.08}s`}>
+              <Img name={item.icon} alt="" class="vexpect__icon" />
+              <h3 class="vexpect__q">{item.q}</h3>
+              <p class="t-body t-body-grey vexpect__a">{item.a}</p>
+            </li>
+          ))}
+        </ul>
+      ))}
+      <div class="vexpect__collage" data-appear>
+        <Img
+          name="tXtwZrrLBJiSf1d6KI9KcJvdss.webp"
+          alt="Church members socializing, worshiping, and enjoying outdoor activities."
+          sizes="(min-width: 1440px) 1320px, calc(100vw - 2 * var(--gutter))"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT (mid-page on /visit) ============ -->
+  <ContactBlock />
+
+  <!-- ============ VISIT US THIS SUNDAY ============ -->
+  <section class="section bg-black grid-bg vsunday" aria-labelledby="vsunday-title">
+    <div class="container">
+      <SectionHeading
+        id="vsunday-title"
+        class="vsunday__title"
+        color="white"
+        lines={['VISIT US', { text: 'THIS SUNDAY', color: 'orange' }]}
+      />
+      <p class="t-label c-white vsunday__text" data-appear>
+        THINKING ABOUT VISITING THIS SUNDAY? DROP YOUR INFO BELOW AND ONE OF OUR LEADERS WILL SHOOT YOU A TEXT! WE'LL TELL YOU WHAT TO EXPECT, WILL ANSWER ANY QUESTIONS YOU HAVE, AND WILL KNOW TO LOOK FOR YOU THIS WEEKEND!
+      </p>
+      <div class="vsunday__photo" data-appear>
+        <Img
+          name="EnUN8LHh9bM2YGO6sxXlrO7OA34.webp"
+          alt="Worship singers on stage with children and adults gathered in front."
+          sizes="(min-width: 768px) 480px, calc(100vw - 40px)"
+        />
+      </div>
+      <div class="vsunday__cta">
+        <Button href={planVisitHref}>PLAN YOUR VISIT</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE TIMES ============ -->
+  <section class="section bg-orange vtimes" aria-labelledby="vtimes-title">
+    <div class="container vtimes__grid">
+      <div class="vtimes__info">
+        <h2 class="t-h2 c-peach" id="vtimes-title">Service Times</h2>
+        <p class="t-body vtimes__p">
+          Sunday Morning Services<br /><strong>{serviceTimes.sundayTimes}</strong>
+        </p>
+        <p class="t-body vtimes__p">
+          <span lang="es">Traducción en Vivo a Español</span><br /><strong>{serviceTimes.spanishTranslation}</strong>
+        </p>
+        <p class="t-body vtimes__p">
+          <strong>YOUTH MINISTRY</strong><br />Wednesdays at <strong>{serviceTimes.youthMinistryStart}</strong>
+        </p>
+        <p class="t-body vtimes__p vtimes__p--gap">
+          <strong>ADULT SMALL GROUPS</strong><br />Wednesdays at <strong>{serviceTimes.adultSmallGroupsRange}</strong><br />and throughout the week in homes.
+        </p>
+        <div class="vtimes__address">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.5 2.5 2.5 10.5l8 3 3 8 8-19Z" />
+          </svg>
+          <span class="t-info">{contact.address.street},<br />{contact.address.city}, {contact.address.state} {contact.address.zip}</span>
+        </div>
+      </div>
+      <div class="vtimes__map">
+        <iframe
+          src={contact.mapsEmbed}
+          title="Map: Dreamer's Church, 10700 Anderson Mill Rd #150, Austin, TX 78750"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <PlanVisitPopup />
 </BaseLayout>
 
 <style>
-  .todo-hero {
-    padding: 200px 0 120px;
+  /* ---------------- Hero ---------------- */
+  .vhero {
+    padding: 200px 0 130px;
+    overflow: hidden;
   }
-  .todo-hero h1 {
-    overflow-wrap: anywhere;
+  .vhero__grid {
+    display: grid;
+    grid-template-columns: 1fr 560px;
+    gap: 40px;
+    align-items: center;
+  }
+  .vhero__title span {
+    display: block;
+  }
+  .vhero__sub {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 60px;
+    font-family: var(--font-title);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--c-white);
+    line-height: 1.3;
+  }
+  .vhero__times {
+    font-size: 20px;
+  }
+  .vhero__belong {
+    font-size: 28px;
+  }
+  .vhero__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------------- What to expect ---------------- */
+  .vexpect {
+    padding: 130px 0 130px;
+  }
+  .vexpect__title {
+    max-width: 700px;
+  }
+  .vexpect__row {
+    display: grid;
+    margin-top: 70px;
+  }
+  .vexpect__row--1 {
+    grid-template-columns: repeat(4, 330px);
+  }
+  .vexpect__row--2 {
+    grid-template-columns: repeat(5, 264px);
+  }
+  .vexpect__item {
+    border-left: 1px solid var(--c-hairline);
+    padding: 12px 12px 10px 20px;
+    align-self: start;
+  }
+  .vexpect__row--1 .vexpect__q,
+  .vexpect__row--1 .vexpect__a {
+    max-width: 232px;
+  }
+  .vexpect__item :global(.vexpect__icon) {
+    display: block;
+    width: auto;
+    height: 46px;
+    max-width: 52px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .vexpect__q {
+    margin-top: 48px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--c-black);
+  }
+  .vexpect__a {
+    margin-top: 12px;
+  }
+  .vexpect__collage {
+    margin-top: 60px;
+  }
+  .vexpect__collage :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------------- Visit us this Sunday ---------------- */
+  .vsunday {
+    padding: 130px 0 130px;
+  }
+  .vsunday :global(.vsunday__title .section-heading__line:nth-child(2)) {
+    padding-left: 100px;
+  }
+  .vsunday__text {
+    width: 520px;
+    margin: 60px 0 0 auto;
+    padding-right: 10px;
+    line-height: 1.45;
+  }
+  .vsunday__photo {
+    width: 480px;
+    margin-top: 60px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .vsunday__photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 480 / 520;
+    object-fit: cover;
+  }
+  .vsunday__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  /* ---------------- Service times ---------------- */
+  .vtimes {
+    padding: 125px 0 130px;
+  }
+  .vtimes__grid {
+    display: grid;
+    grid-template-columns: 1fr 527px;
+    gap: 40px;
+    align-items: start;
+  }
+  .vtimes__p {
+    color: var(--c-peach);
+    margin-top: 12px;
+  }
+  .vtimes__p strong {
+    font-weight: 700;
+  }
+  .vtimes__p:first-of-type {
+    margin-top: 0;
+  }
+  .vtimes__p--gap {
+    margin-top: 40px;
+  }
+  .vtimes__address {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 45px;
+    padding: 12px 20px;
+    background: var(--c-navy);
+    color: var(--c-white);
+  }
+  .vtimes__map {
+    height: 514px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e5e3df;
+  }
+  .vtimes__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ---------------- Tablet ---------------- */
+  @media (max-width: 1199.98px) {
+    .vhero__grid {
+      grid-template-columns: 1fr;
+    }
+    .vhero__media {
+      max-width: 560px;
+      margin-inline: auto;
+    }
+    .vexpect__row--1,
+    .vexpect__row--2 {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 40px;
+    }
+    .vsunday__text {
+      width: auto;
+      max-width: 560px;
+    }
+    .vtimes__grid {
+      grid-template-columns: 1fr;
+    }
+    .vtimes__map {
+      height: 420px;
+    }
+  }
+
+  /* ---------------- Phone ---------------- */
+  @media (max-width: 767.98px) {
+    .vhero {
+      padding: 120px 0 60px;
+    }
+    .vhero__title {
+      font-size: 55px;
+    }
+    .vhero__sub {
+      margin-top: 30px;
+    }
+    .vhero__times {
+      font-size: 16px;
+    }
+    .vhero__belong {
+      font-size: 22px;
+    }
+    .vhero__media {
+      max-width: 320px;
+      margin-top: 10px;
+    }
+
+    .vexpect {
+      padding: 80px 0 60px;
+    }
+    .vexpect__br {
+      display: none;
+    }
+    .vexpect__row,
+    .vexpect__row--1,
+    .vexpect__row--2 {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+      margin-top: 0;
+    }
+    .vexpect__row--1 {
+      margin-top: 50px;
+    }
+    .vexpect__item {
+      border-left: 0;
+      border-bottom: 1px solid var(--c-hairline);
+      padding: 0 0 24px;
+      margin-bottom: 50px;
+    }
+    .vexpect__row--1 .vexpect__q,
+    .vexpect__row--1 .vexpect__a {
+      max-width: none;
+    }
+    .vexpect__q {
+      margin-top: 50px;
+      font-size: 17px;
+    }
+    .vexpect__a {
+      padding-right: 20px;
+    }
+    .vexpect__collage {
+      margin-top: 0;
+    }
+
+    .vsunday {
+      padding: 80px 0;
+    }
+    .vsunday :global(.vsunday__title .section-heading__line:nth-child(2)) {
+      padding-left: 0;
+    }
+    .vsunday :global(.vsunday__title) {
+      max-width: 300px;
+    }
+    .vsunday__text {
+      margin-top: 40px;
+      line-height: 1.6;
+    }
+    .vsunday__photo {
+      width: 100%;
+      margin-top: 30px;
+    }
+    .vsunday__photo :global(img) {
+      aspect-ratio: 350 / 380;
+    }
+    .vsunday__cta {
+      margin-top: 24px;
+    }
+
+    .vtimes {
+      padding: 80px 0;
+    }
+    .vtimes__address {
+      display: flex;
+    }
+    .vtimes__map {
+      height: 350px;
+      margin-top: 10px;
+    }
   }
 </style>

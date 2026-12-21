@@ -1,0 +1,122 @@
+---
+/**
+ * /visit "PLAN YOUR VISIT" pop-up. The live /visit page opens this white
+ * dialog on page load (Framer custom code, not seasonal): "You're invited to
+ * visit on a Sunday, what service is best?" with two black buttons that both
+ * go to the same VisitorReach form (exact URLs as captured, both identical on
+ * live).
+ *
+ * Rebuilt as a native <dialog> (Esc, the × button and a click on the dim
+ * backdrop close it; focus is trapped while open). Like live, it opens on
+ * every page load. To remove it, delete <PlanVisitPopup /> from
+ * src/pages/visit.astro.
+ */
+const serviceForm =
+  'https://visitorform.visitorreach.com/?account_number=VR01&group_id=57f6b78c-07b6-4480-b09f-539071713637&form_id=pSyMFpFw';
+const buttons = [
+  { label: '9:30 AM Service', href: serviceForm },
+  { label: '11:30 AM Service', href: serviceForm },
+];
+---
+<dialog class="pyv" aria-labelledby="pyv-heading" data-pyv>
+  <form method="dialog" class="pyv__close-form">
+    <button type="submit" class="pyv__close" aria-label="Close">×</button>
+  </form>
+  <h2 id="pyv-heading" class="pyv__title" tabindex="-1" autofocus>Plan Your Visit</h2>
+  <p class="pyv__text">You're invited to visit on a Sunday,<br />what service is best?</p>
+  <div class="pyv__buttons">
+    {buttons.map((b) => <a class="pyv__btn" href={b.href}>{b.label}</a>)}
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-pyv]');
+  if (dlg && typeof dlg.showModal === 'function') {
+    dlg.addEventListener('click', (e) => {
+      if (e.target !== dlg) return;
+      // Clicks on the dialog's own padding also target it: only close when
+      // the click is outside the white box (on the backdrop).
+      const r = dlg.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
+    });
+    // Open after first paint, like the live snippet (which runs after load).
+    window.setTimeout(() => {
+      if (!dlg.open) dlg.showModal();
+    }, 400);
+  }
+</script>
+
+<style>
+  .pyv {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 40px 28px 32px;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: #111;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    font-family: var(--font-ui);
+  }
+  .pyv::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .pyv__close-form {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+  }
+  .pyv__close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: none;
+    color: #111;
+    font-size: 26px;
+    line-height: 36px;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  .pyv__close:hover {
+    opacity: 1;
+  }
+  .pyv__title {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .pyv__title:focus {
+    outline: none;
+  }
+  .pyv__text {
+    margin: 12px 0 24px;
+    font-size: 17px;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+  .pyv__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pyv__btn {
+    display: block;
+    padding: 16px 20px;
+    background: #111;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .pyv__btn:hover {
+    background: #2a2a2a;
+  }
+</style>

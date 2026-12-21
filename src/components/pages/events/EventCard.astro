@@ -1,0 +1,179 @@
+---
+/**
+ * One event card on /events: white rounded card, image + orange date tag on
+ * the left, title / description / black button on the right (desktop).
+ * On phones the text comes first, then the image and a full-width date tag,
+ * like live.
+ *
+ * Description formatting follows src/data/events.ts: "\n\n" = new paragraph,
+ * "\n" = line break, `links` turn a phrase into a link. Bold phrases that the
+ * live page shows but events.ts cannot express yet come from `bold`
+ * (see src/data/pages/events.ts).
+ */
+import Img from '../../Img.astro';
+import Button from '../../Button.astro';
+import { formatEventDate, type ChurchEvent } from '../../../data/events';
+
+interface Props {
+  event: ChurchEvent;
+  bold?: string[];
+  headingLevel?: 'h2' | 'h3';
+  eager?: boolean;
+}
+const { event: e, bold = [], headingLevel: H = 'h3', eager = false } = Astro.props;
+
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Escape, then apply bold phrases and links (both matched on the escaped text). */
+function format(text: string): string {
+  let html = esc(text);
+  for (const b of bold) {
+    const t = esc(b);
+    html = html.replace(t, `<strong>${t}</strong>`);
+  }
+  for (const l of e.links ?? []) {
+    const t = esc(l.text);
+    html = html.replace(
+      t,
+      `<a class="ev-card__link" href="${esc(l.href)}" target="_blank" rel="noopener">${t}</a>`,
+    );
+  }
+  return html;
+}
+const paragraphs = (e.description ?? '')
+  .split(/\n\s*\n/)
+  .map((p) => p.replace(/\s+$/, ''))
+  .filter(Boolean)
+  .map((p) => format(p).replace(/\n/g, '<br />'));
+---
+<article class:list={['ev-card', !e.image && 'ev-card--no-image']} data-appear>
+  <div class="ev-card__media">
+    {e.image && (
+      <Img
+        name={e.image}
+        alt={e.imageAlt ?? e.title}
+        class="ev-card__img"
+        loading={eager ? 'eager' : 'lazy'}
+        sizes="(min-width: 1200px) 832px, (min-width: 768px) 60vw, calc(100vw - 80px)"
+      />
+    )}
+    <p class="ev-card__date"><time datetime={e.date}>{formatEventDate(e.date)}</time></p>
+  </div>
+  <div class="ev-card__body">
+    <H class="ev-card__title">{e.title}</H>
+    <div class="t-body ev-card__desc">
+      {paragraphs.map((p) => <p set:html={p} />)}
+    </div>
+    {e.button && (
+      <Button href={e.button.href} variant="black" class="ev-card__btn">{e.button.label}</Button>
+    )}
+  </div>
+</article>
+
+<style>
+  .ev-card {
+    display: grid;
+    grid-template-columns: 832px 1fr;
+    gap: 40px;
+    padding: 24px;
+    background: var(--c-white);
+    border-radius: 16px;
+  }
+  .ev-card--no-image {
+    grid-template-columns: 305px 1fr;
+  }
+  .ev-card__media :global(.ev-card__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .ev-card__date {
+    display: flex;
+    align-items: center;
+    width: 305px;
+    max-width: 100%;
+    height: 52px;
+    margin-top: 10px;
+    padding: 0 20px;
+    background: var(--c-orange);
+    color: var(--c-white);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 18px;
+  }
+  .ev-card--no-image .ev-card__date {
+    margin-top: 0;
+  }
+  .ev-card__body {
+    padding-right: 0;
+  }
+  .ev-card__title {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--c-black);
+  }
+  .ev-card__desc {
+    margin-top: 14px;
+    color: var(--c-body);
+  }
+  .ev-card__desc p + p {
+    margin-top: 16px;
+  }
+  .ev-card__desc :global(strong) {
+    font-weight: 700;
+  }
+  .ev-card__desc :global(.ev-card__link) {
+    color: var(--c-orange);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ev-card__desc :global(.ev-card__link:hover) {
+    text-decoration: underline;
+  }
+  .ev-card__body :global(.ev-card__btn) {
+    margin-top: 18px;
+  }
+
+  @media (max-width: 1199.98px) {
+    .ev-card,
+    .ev-card--no-image {
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .ev-card,
+    .ev-card--no-image {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 30px 20px 20px;
+      border-radius: 20px;
+    }
+    .ev-card__media {
+      order: 2;
+    }
+    .ev-card__title {
+      font-size: 29px;
+    }
+    .ev-card__desc {
+      margin-top: 18px;
+    }
+    .ev-card__date {
+      width: 100%;
+      margin-top: 14px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 17px;
+      border-radius: 6px;
+    }
+  }
+</style>
