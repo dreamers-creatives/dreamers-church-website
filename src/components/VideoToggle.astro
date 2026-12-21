@@ -85,7 +85,7 @@ const copy = t(lang);
     reduce.addEventListener?.('change', applyMotionPref);
 
     // Optional: sit just above the right end of the anchor element.
-    const section = btn.offsetParent as HTMLElement | null;
+    const section = btn.parentElement;
     const anchorEl = btn.dataset.anchor && section ? section.querySelector<HTMLElement>(btn.dataset.anchor) : null;
     const place = () => {
       if (!anchorEl || !section) return;
