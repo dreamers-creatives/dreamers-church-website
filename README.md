@@ -51,13 +51,16 @@ from `../capture/assets/manifest.csv` (maps live URLs to local files).
 ## Common changes
 
 **Contact form.** "Send us a message" is a Church Center form (it emails
-poncho@dreamers.church). Paste its URL into `contactForm.url` in
-`src/data/site.ts` (usually `https://<subdomain>.churchcenter.com/people/forms/<id>`):
-- `url` empty (now): a clearly marked "Form coming soon" notice with
+poncho@dreamers.church), set by `contactForm` in `src/data/site.ts`. It is
+now `https://dreamerschurch.churchcenter.com/people/forms/1394097` in
+`mode: 'link'`:
+- `url` empty: a clearly marked "Form coming soon" notice with
   Email us / Call us buttons.
-- `mode: 'link'`: a big orange "Send us a message" button that opens the
+- `mode: 'link'` (now): a big orange "Send us a message" button that opens the
   form in a new tab.
-- `mode: 'iframe'`: embeds the form in the card, `height` px tall (700 by default).
+- `mode: 'iframe'`: embeds the form in the card, `height` px tall (700 by
+  default). Not used: Church Center's embedded form is cut off in a
+  phone-width card (see the comment in `site.ts`).
 
 The old Typeform URL is recorded in a comment there.
 

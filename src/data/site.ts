@@ -79,19 +79,23 @@ export const heroVideo = {
 } as const;
 
 /**
- * "Have Questions or Need Help?" contact form = a Church Center form
- * (Church Center emails submissions to poncho@dreamers.church).
- *
- * TODO(contact form): paste the Church Center form URL here; submissions go
- * to poncho@dreamers.church. Church Center form URLs usually look like
+ * "Have Questions or Need Help?" contact form = the pastor's Church Center
+ * form "Send us a message". Church Center emails submissions to
+ * poncho@dreamers.church. Church Center form URLs look like
  *   https://<subdomain>.churchcenter.com/people/forms/<id>
  *
  *   url empty           -> placeholder card: "Form coming soon" notice with
- *                          Email us / Call us buttons (default today)
+ *                          Email us / Call us buttons
  *   mode: 'link'        -> big orange "Send us a message" button that opens
  *                          the form in a new tab
  *   mode: 'iframe'      -> embeds the form in the card (`height` px tall,
  *                          like the old 700px Typeform)
+ *
+ * 'link' is used because Church Center's embedded layout does not fit a
+ * phone-width card: in a frame narrower than ~480px its form is ~85px wider
+ * than the frame and gets cut off on both sides (checked 21 Dec 2026). Framing
+ * itself is allowed (no X-Frame-Options / frame-ancestors) and it looks fine
+ * on desktop at ~840px tall, so 'iframe' is an option if phones are handled.
  *
  * For reference, the live Framer site currently embeds this VisitorReach
  * Typeform (form C2sqLQIX) on ~15 pages:
@@ -106,7 +110,7 @@ export const contactForm: {
   height: number;
 } = {
   mode: 'link',
-  url: '', // TODO(contact form): paste the Church Center form URL here; submissions go to poncho@dreamers.church
+  url: 'https://dreamerschurch.churchcenter.com/people/forms/1394097', // submissions go to poncho@dreamers.church
   height: 700,
 };
 
