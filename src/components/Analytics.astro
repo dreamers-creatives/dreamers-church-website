@@ -1,0 +1,27 @@
+---
+/**
+ * Analytics / ad-tracking extension point. RENDERS NOTHING ON PURPOSE.
+ *
+ * Status: awaiting Poncho's decision before launch. Do not add any tag here
+ * until he has said which ones to keep (and the privacy policy matches).
+ * BaseLayout already includes <Analytics /> in <head>, so whatever goes here
+ * lands on every page.
+ *
+ * Tags the live Framer site loads (found in capture/pages/index.html,
+ * 21 Dec 2026):
+ *   - Google Ads: AW-621697054 (gtag.js), with two click conversions:
+ *       AW-621697054/cS6iCJDNmsAdEJ6wuagC  click on a visitorform.visitorreach.com link
+ *       AW-621697054/K9AfCPGDhrYdEJ6wuagC  click on a dreamersbiblecollege.com or
+ *                                          populiweb.com link
+ *   - Google Analytics 4: G-X75GCHGK31
+ *   - Meta (Facebook) pixels: 701863138558034 and 1477609587628480
+ *     (the second also sends a "Lead" event when the contact form is submitted)
+ *   - TikTok pixel: CJJ2CUBC77U2JVNG3Q3G
+ *   - OpenAI pixel (openai.com/sdk/oaiq.min.js): CApgndidrAC77B7xrkck3g, with a
+ *     "lead_created" event on clicks to typeform.com links
+ *
+ * Note: the conversion selectors above point at the OLD forms (VisitorReach /
+ * Typeform). If tracking is kept, they need to match the new links (e.g. the
+ * Church Center form) instead.
+ */
+---
