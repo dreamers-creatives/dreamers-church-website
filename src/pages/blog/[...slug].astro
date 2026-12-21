@@ -1,0 +1,19 @@
+---
+/**
+ * /blog/<slug>: one page per English post in src/content/blog/. The URL is the
+ * live slug exactly (see src/content.config.ts). Template:
+ * src/components/blog/BlogPost.astro.
+ */
+import BlogPost from '../../components/blog/BlogPost.astro';
+import { postsInOrder, relatedFor, cardCover } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await postsInOrder('en');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, related: relatedFor(post.id, posts) },
+  }));
+}
+const { post, related } = Astro.props;
+---
+<BlogPost post={post} related={related} cardCover={cardCover} lang="en" />

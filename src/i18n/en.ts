@@ -1,6 +1,6 @@
 /**
  * English copy for SHARED components (header, menus, CTA band, contact block,
- * footer). Page-specific copy lives in the page files.
+ * blog post template, footer). Page-specific copy lives in the page files.
  *
  * Spanish: create src/i18n/es.ts exporting `const es: Dictionary = {...}` with
  * the same keys, then register it in src/i18n/index.ts. The live site's
@@ -70,6 +70,20 @@ export const en = {
     callUs: 'Call us',
     iframeTitle: 'Send us a message',
     openFormButton: 'Send us a message',
+  },
+  blog: {
+    /** "Related Articles" heading under each post (two lines, as live) */
+    relatedLine1: 'Related',
+    relatedLine2: 'Articles',
+    /** Locale for post dates ("May 15, 2026") */
+    dateLocale: 'en-US',
+    /** Category pill labels (keys = `category` in the post front matter) */
+    categories: {
+      'Church Life': 'Church Life',
+      'Sermon Series': 'Sermon Series',
+      Beliefs: 'Beliefs',
+      'Next Steps': 'Next Steps',
+    },
   },
   footer: {
     location: 'Location:',

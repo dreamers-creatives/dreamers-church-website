@@ -5,8 +5,8 @@
  * capture/screenshots/blog-desktop.png / -mobile.png, capture/blog-posts.csv.
  * Compare: node scripts/compare.mjs /blog
  *
- * Cards come from src/data/pages/blog.ts (all 48 posts, live order). Later
- * they will come from the `blog` content collection (same card shape).
+ * Cards come from src/data/pages/blog.ts (all 48 posts, live order). The
+ * posts themselves are the `blog` content collection (src/content/blog/).
  *
  * Like live:
  *  - Desktop/tablet: 3-column masonry, cards dealt round-robin into the
@@ -17,9 +17,6 @@
  *    48 are in the HTML; without JavaScript they are all visible.
  *  - Every card's pill says "Church Life" (live ignores the real category).
  *  - No excerpt on the cards.
- *
- * NOTE: the post pages (/blog/<slug>) are NOT built yet, so every card link
- * 404s until the content collection pass.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Img from '../components/Img.astro';

@@ -17,9 +17,9 @@
  * src/assets/images/blog/. Every cover is there; a missing one would show as a
  * grey box (see hasImg() in src/pages/blog.astro).
  *
- * LATER: when the posts move into the `blog` content collection, replace
- * `blogPosts` with getCollection('blog') mapped to the same `BlogCard` shape
- * (keep `slug` = live URL segment, URL-encoded exactly as below).
+ * This list also fixes the ORDER used for "Related Articles" under each post
+ * (src/lib/blog.ts). A new post must be added here AND as a Markdown file in
+ * src/content/blog/ (and src/content/blog-es/ for Spanish).
  */
 export interface BlogCard {
   /** Live URL segment after /blog/ (kept exactly, including %-encoding). */

@@ -15,45 +15,56 @@
  * a slugified id by accident.
  * Cover images go in src/assets/images/blog/ and are referenced relatively:
  *   cover: ../../assets/images/blog/abc.png
- * Post pages (src/pages/blog/[...slug].astro) are NOT built yet.
+ * Post pages: src/pages/blog/[...slug].astro (template:
+ * src/components/blog/BlogPost.astro).
+ *
+ * blogEs: the Spanish translations for /es/blog/<slug>, in
+ * src/content/blog-es/, same file names, same `slug:` (the Spanish URL keeps
+ * the English slug, as live), same schema. Every English post must have one.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const blog = defineCollection({
-  loader: glob({
-    base: './src/content/blog',
-    pattern: '**/[^_]*.{md,mdx}',
-    // Exact live slug, never slugified (Astro's default would turn
-    // "why-good-friday-still-matters-(especially-in-austin-tx)" into
-    // "why-good-friday-still-matters-especially-in-austin-tx").
-    generateId: ({ entry, data }) => {
-      const raw = typeof data.slug === 'string' && data.slug ? data.slug : entry.replace(/\.(md|mdx)$/, '');
-      try {
-        return decodeURIComponent(raw);
-      } catch {
-        return raw;
-      }
-    },
-  }),
-  schema: ({ image }) =>
-    z.object({
-      /** Live URL slug after /blog/, exactly as in capture/blog-posts.csv
-       *  (percent-encoded is fine). Required: it becomes the entry id. */
-      slug: z.string().min(1),
-      title: z.string(),
-      /** Publish date as shown on the live site */
-      date: z.coerce.date(),
-      category: z.string().optional(),
-      /** Short text on the /blog card */
-      excerpt: z.string().optional(),
-      /** Meta description (falls back to excerpt) */
-      description: z.string().optional(),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
-      draft: z.boolean().default(false),
+const makeBlog = (base: string) =>
+  defineCollection({
+    loader: glob({
+      base,
+      pattern: '**/[^_]*.{md,mdx}',
+      // Exact live slug, never slugified (Astro's default would turn
+      // "why-good-friday-still-matters-(especially-in-austin-tx)" into
+      // "why-good-friday-still-matters-especially-in-austin-tx").
+      generateId: ({ entry, data }) => {
+        const raw = typeof data.slug === 'string' && data.slug ? data.slug : entry.replace(/\.(md|mdx)$/, '');
+        try {
+          return decodeURIComponent(raw);
+        } catch {
+          return raw;
+        }
+      },
     }),
-});
+    schema: ({ image }) =>
+      z.object({
+        /** Live URL slug after /blog/, exactly as in capture/blog-posts.csv
+         *  (percent-encoded is fine). Required: it becomes the entry id. */
+        slug: z.string().min(1),
+        title: z.string(),
+        /** Publish date as shown on the live site */
+        date: z.coerce.date(),
+        category: z.string().optional(),
+        /** <title> / og:title as on the live post ("Title | Dreamer's Church Austin") */
+        seoTitle: z.string().optional(),
+        /** Short text on the /blog card */
+        excerpt: z.string().optional(),
+        /** Meta description (falls back to excerpt) */
+        description: z.string().optional(),
+        cover: image().optional(),
+        coverAlt: z.string().optional(),
+        draft: z.boolean().default(false),
+      }),
+  });
 
-export const collections = { blog };
+const blog = makeBlog('./src/content/blog');
+const blogEs = makeBlog('./src/content/blog-es');
+
+export const collections = { blog, blogEs };

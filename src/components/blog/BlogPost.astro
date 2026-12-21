@@ -1,0 +1,435 @@
+---
+/**
+ * One blog post page (/blog/<slug> and /es/blog/<slug>), rebuilt from the
+ * live Framer template (capture/pages/blog/*.html, screenshots/blog/*):
+ *   black hero: date, title (display font), category pill, then the cover
+ *   image overlapping into the light-grey body; body column max 645px;
+ *   "Related Articles": the first three posts of the blog index order other
+ *   than this one (same rule as live, checked against all 48 captured posts);
+ *   CTA band + footer (no contact block, as live).
+ *
+ * Differences from live, on purpose:
+ *   - Links inside posts are orange (live renders them white on the light-grey
+ *     background, i.e. invisible).
+ *   - Valid BlogPosting JSON-LD instead of Framer's unfilled placeholder.
+ *
+ * Props:
+ *   post     the collection entry (blog or blogEs)
+ *   related  up to three entries for "Related Articles" (same language)
+ *   cardCover  map of entry id -> index-card cover filename (src/assets/images)
+ *   lang     'en' | 'es'
+ */
+import { getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Img from '../Img.astro';
+import { site } from '../../data/site';
+import { localizePath, t, type Lang } from '../../i18n';
+import { postPath, formatPostDate, categoryLabel } from '../../lib/blog';
+
+type Post = CollectionEntry<'blog'> | CollectionEntry<'blogEs'>;
+interface Props {
+  post: Post;
+  related: Post[];
+  cardCover: Record<string, string>;
+  lang?: Lang;
+}
+const { post, related, cardCover, lang = 'en' } = Astro.props;
+const copy = t(lang);
+const { Content } = await render(post);
+const d = post.data;
+
+const path = postPath(post.id, lang);
+const canonical = new URL(path, site.url).href;
+const enHref = new URL(postPath(post.id, 'en'), site.url).href;
+const esHref = new URL(postPath(post.id, 'es'), site.url).href;
+
+// Share image: the cover as a 1200px-wide JPEG.
+const og = d.cover ? await getImage({ src: d.cover, width: 1200, format: 'jpg' }) : undefined;
+const ogImage = og ? new URL(og.src, site.url).href : undefined;
+const title = d.seoTitle ?? `${d.title} | Dreamer's Church Austin`;
+const description = d.description ?? d.excerpt ?? '';
+const isoDate = d.date.toISOString().slice(0, 10);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${canonical}#article`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    url: canonical,
+    headline: d.title,
+    description,
+    ...(ogImage ? { image: [ogImage] } : {}),
+    datePublished: isoDate,
+    dateModified: isoDate,
+    inLanguage: lang === 'es' ? 'es-US' : 'en-US',
+    ...(d.category ? { articleSection: categoryLabel(d.category, lang) } : {}),
+    author: { '@type': 'Organization', '@id': 'https://dreamerschurch.com/#church', name: "Dreamer's Church", url: 'https://dreamerschurch.com/' },
+    publisher: {
+      '@type': 'Organization',
+      '@id': 'https://dreamerschurch.com/#church',
+      name: "Dreamer's Church",
+      url: 'https://dreamerschurch.com/',
+      logo: { '@type': 'ImageObject', url: 'https://dreamerschurch.com/apple-touch-icon.png' },
+    },
+  },
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  ogImage={ogImage}
+  jsonLd={jsonLd}
+  headerTheme="dark"
+  showContact={false}
+  alternates={[
+    { hreflang: 'en', href: enHref },
+    { hreflang: 'es', href: esHref },
+    { hreflang: 'x-default', href: enHref },
+  ]}
+>
+  <article class="post" lang={lang}>
+    <header class="post-hero bg-black">
+      <div class="container post-hero__inner">
+        <p class="post-hero__date"><time datetime={isoDate}>{formatPostDate(d.date, lang)}</time></p>
+        <h1 class="post-hero__title" data-appear>{d.title}</h1>
+        {d.category && <p class="post-pill" data-appear style="--appear-delay: .1s">{categoryLabel(d.category, lang)}</p>}
+      </div>
+      {d.cover && (
+        <div class="post-hero__band">
+          <div class="container post-hero__media">
+            <Img
+              src={d.cover}
+              alt={d.coverAlt ?? ''}
+              loading="eager"
+              fetchpriority="high"
+              sizes="(min-width: 1440px) 1320px, (min-width: 768px) calc(100vw - 60px), calc(100vw - 40px)"
+            />
+          </div>
+        </div>
+      )}
+    </header>
+
+    <div class="post-body">
+      <div class="post-content">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="post-related" aria-labelledby="related-title">
+      <div class="container">
+        <h2 class="post-related__title" id="related-title">
+          <span>{copy.blog.relatedLine1}</span> <span>{copy.blog.relatedLine2}</span>
+        </h2>
+        <div class="post-related__grid">
+          {related.map((r) => (
+            <article class="rel-card">
+              <a class="rel-card__link" href={postPath(r.id, lang)}>
+                <div class="rel-card__media">
+                  {cardCover[r.id] ? (
+                    <Img name={cardCover[r.id]} alt="" sizes="(min-width: 1200px) 400px, (min-width: 768px) 30vw, calc(100vw - 80px)" />
+                  ) : r.data.cover ? (
+                    <Img src={r.data.cover} alt="" sizes="(min-width: 1200px) 400px, (min-width: 768px) 30vw, calc(100vw - 80px)" />
+                  ) : null}
+                  {r.data.category && <span class="rel-card__pill">{categoryLabel(r.data.category, lang)}</span>}
+                </div>
+                <p class="rel-card__date"><time datetime={r.data.date.toISOString().slice(0, 10)}>{formatPostDate(r.data.date, lang)}</time></p>
+                <h3 class="rel-card__title">{r.data.title}</h3>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .post-hero {
+    padding-top: 200px;
+    background: var(--c-black);
+  }
+  .post-hero__date {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--c-white);
+  }
+  .post-hero__title {
+    margin-top: 20px;
+    max-width: 720px;
+    font-family: var(--font-display);
+    text-transform: var(--display-case, none);
+    font-weight: 400;
+    font-size: 100px;
+    line-height: 1.05;
+    color: var(--c-white);
+    overflow-wrap: anywhere;
+  }
+  .post-pill {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    background: var(--c-orange-hover);
+    color: var(--c-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  /* Cover image: the top 30% sits on black, the rest on the grey body (as live). */
+  .post-hero__band {
+    margin-top: 68px;
+    background: linear-gradient(to bottom, var(--c-black) 30%, var(--c-bg) 30%);
+  }
+  .post-hero__media :global(img) {
+    aspect-ratio: 1.8333;
+    border-radius: 10px;
+    background: #e6e6e6;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* ---------- Body ---------- */
+  .post-body {
+    background: var(--c-bg);
+    padding: 110px 30px 180px;
+  }
+  .post-content {
+    max-width: 645px;
+    margin: 0 auto;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+  .post-content :global(p),
+  .post-content :global(ul),
+  .post-content :global(ol),
+  .post-content :global(blockquote) {
+    margin: 0 0 16px;
+  }
+  .post-content :global(h2) {
+    margin: 50px 0 16px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1;
+    letter-spacing: -3.2px;
+    color: var(--c-black);
+  }
+  .post-content :global(h3) {
+    margin: 40px 0 16px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -1.4px;
+    color: var(--c-black);
+  }
+  .post-content > :global(:first-child) {
+    margin-top: 0;
+  }
+  .post-content :global(strong) {
+    font-weight: 700;
+  }
+  .post-content :global(ul),
+  .post-content :global(ol) {
+    padding-left: 24px;
+  }
+  .post-content :global(ul) {
+    list-style: disc;
+  }
+  .post-content :global(ol) {
+    list-style: decimal;
+  }
+  .post-content :global(li + li) {
+    margin-top: 4px;
+  }
+  .post-content :global(blockquote) {
+    padding-left: 20px;
+    border-left: 3px solid var(--c-orange);
+  }
+  .post-content :global(a) {
+    color: var(--c-orange);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+  .post-content :global(a:hover) {
+    color: var(--c-navy);
+  }
+
+  /* ---------- Related ---------- */
+  .post-related {
+    background: var(--c-bg);
+    padding: 0 0 160px;
+  }
+  .post-related__title {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 1;
+    letter-spacing: -3.2px;
+    color: var(--c-black);
+  }
+  .post-related__title span {
+    display: block;
+  }
+  .post-related__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    align-items: start;
+    margin-top: 50px;
+  }
+  .rel-card__link {
+    display: block;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--c-white);
+    color: var(--c-black);
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+  }
+  .rel-card__link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  }
+  .rel-card__media {
+    position: relative;
+    aspect-ratio: 320 / 262;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e6e6e6;
+  }
+  .rel-card__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rel-card__pill {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    background: var(--c-orange);
+    color: var(--c-white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .rel-card__date {
+    margin-top: 20px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+  .rel-card__title {
+    margin-top: 19px;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .post-hero {
+      padding-top: 160px;
+    }
+    .post-hero__band {
+      padding-bottom: 80px;
+      background: var(--c-black);
+    }
+    .post-hero__title {
+      font-size: 62px;
+      letter-spacing: -2px;
+    }
+    .post-hero__media :global(img) {
+      aspect-ratio: 1.5733;
+    }
+    .post-body {
+      padding: 80px 30px;
+    }
+    .post-content :global(h2) {
+      font-size: 48px;
+      letter-spacing: -2px;
+    }
+    .post-content :global(h3) {
+      font-size: 32px;
+      line-height: 1.3;
+      letter-spacing: -1px;
+    }
+    .post-related {
+      padding-bottom: 80px;
+    }
+    .post-related__grid {
+      gap: 20px;
+    }
+    .rel-card__title {
+      font-size: 24px;
+    }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .post-hero {
+      padding-top: 120px;
+    }
+    .post-hero__band {
+      padding-bottom: 60px;
+    }
+    .post-hero__title {
+      font-size: 60px;
+      letter-spacing: 0;
+    }
+    .post-pill {
+      margin-top: 40px;
+    }
+    .post-hero__band {
+      margin-top: 40px;
+    }
+    .post-hero__media :global(img) {
+      aspect-ratio: 1.4;
+    }
+    .post-body {
+      padding: 60px 20px;
+    }
+    .post-content :global(h2) {
+      font-size: 40px;
+      letter-spacing: -1.5px;
+    }
+    .post-content :global(h3) {
+      font-size: 30px;
+      line-height: 1.4;
+      letter-spacing: -1.4px;
+    }
+    .post-related {
+      padding-bottom: 60px;
+    }
+    .post-related__title {
+      font-size: 40px;
+      letter-spacing: -1.5px;
+    }
+    .post-related__grid {
+      grid-template-columns: 1fr;
+      margin-top: 30px;
+    }
+    .rel-card__title {
+      font-size: 22px;
+    }
+  }
+</style>

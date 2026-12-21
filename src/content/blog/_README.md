@@ -34,5 +34,13 @@ draft: false
 ---
 ```
 
-Source data for the 48 English posts: `capture/blog-posts.csv` and
-`capture/content/blog/*.json`.
+The 48 English posts were imported from the live-site capture by
+`python3 scripts/import-blog.py` (do not re-run it once posts have been
+edited by hand: it overwrites them). Front matter also has `seoTitle` (the
+page title as live). The Spanish copy of each post lives in
+`src/content/blog-es/` with the same file name and `slug:`.
+
+**Adding a new post:** add the Markdown file here, its Spanish copy in
+`../blog-es/`, put the cover in `src/assets/images/blog/`, and add a card to
+`src/data/pages/blog.ts` (that list sets the /blog order and "Related
+Articles").
