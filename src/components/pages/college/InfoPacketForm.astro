@@ -8,6 +8,11 @@
  * connected yet", with an Email us button (pre-filled with what was typed),
  * a Call us button, and the Populi info-packet link the live button opens.
  * If `infoPacketForm.url` is set, submitting opens that URL instead.
+ *
+ * Without JavaScript nothing can be sent: the submit button is rendered
+ * disabled (the script enables it once its submit handler is attached), which
+ * also blocks Enter-key submission, and the form is method="post" so even a
+ * forced submit never puts the typed details in a URL.
  */
 import Sparkle from '../../Sparkle.astro';
 import { contact } from '../../../data/site';
@@ -17,8 +22,8 @@ import { infoPacketForm, populiInfoPacketHref } from '../../../data/pages/colleg
   <h3 class="ipf__title">Send us a message</h3>
   <p class="t-body t-body-grey ipf__intro">We’d love to hear from you! Send us a message and one of our pastors will get back.</p>
 
-  <!-- PLACEHOLDER form: no action, no endpoint. See src/data/pages/college.ts. -->
-  <form class="ipf__form" data-ipf-form>
+  <!-- PLACEHOLDER form: no endpoint. See src/data/pages/college.ts. -->
+  <form class="ipf__form" method="post" data-ipf-form>
     <div class="ipf__grid">
       <div class="ipf__field">
         <label for="ipf-first">First Name</label>
@@ -62,11 +67,18 @@ import { infoPacketForm, populiInfoPacketHref } from '../../../data/pages/colleg
         <input type="checkbox" name="terms" required />
         <span>I accept the Terms &amp; Conditions.</span>
       </label>
-      <button type="submit" class="btn btn--orange ipf__submit">
+      <button type="submit" class="btn btn--orange ipf__submit" disabled data-ipf-submit>
         <span class="btn__label">REQUEST INFO PACKET</span>
         <Sparkle />
       </button>
     </div>
+
+    <noscript>
+      <p class="ipf__noscript">
+        This form needs JavaScript. Please email <a href={contact.emailHref}>{contact.email}</a>
+        or call <a href={contact.phoneHref}>{contact.phone}</a>.
+      </p>
+    </noscript>
 
     <div class="ipf__notice" role="status" aria-live="polite" data-ipf-notice tabindex="-1" hidden>
       <p class="ipf__notice-title">This form isn’t connected yet, so your message was not sent.</p>
@@ -91,6 +103,7 @@ import { infoPacketForm, populiInfoPacketHref } from '../../../data/pages/colleg
     const form = root.querySelector<HTMLFormElement>('[data-ipf-form]');
     const notice = root.querySelector<HTMLElement>('[data-ipf-notice]');
     const mailto = root.querySelector<HTMLAnchorElement>('[data-ipf-mailto]');
+    const submit = root.querySelector<HTMLButtonElement>('[data-ipf-submit]');
     if (!form || !notice) return;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -116,6 +129,8 @@ import { infoPacketForm, populiInfoPacketHref } from '../../../data/pages/colleg
       notice.hidden = false;
       notice.focus?.();
     });
+    // Only now can submitting do anything safe: enable the button.
+    if (submit) submit.disabled = false;
   });
 </script>
 
@@ -238,6 +253,21 @@ import { infoPacketForm, populiInfoPacketHref } from '../../../data/pages/colleg
     font-family: var(--font-mono);
     font-size: 18px;
     text-transform: uppercase;
+  }
+  .ipf__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .ipf__noscript {
+    margin-top: 16px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--c-body);
+  }
+  .ipf__noscript a {
+    color: var(--c-orange);
+    text-decoration: underline;
   }
   .ipf__notice {
     margin-top: 24px;
