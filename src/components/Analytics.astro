@@ -18,10 +18,9 @@
  *   - OpenAI pixel: CApgndidrAC77B7xrkck3g, with "lead_created" on clicks to
  *     typeform.com links
  *
- * Note: on live, the Meta "Lead" event fired when the Typeform "Send us a
- * message" form was submitted. That form is now a Church Center link, which
- * cannot report a submission back to this site, so Meta "Lead" now only fires
- * for the Typeform still embedded on /spanish (and /es/spanish).
+ * The Meta "Lead" event listens for submissions of the embedded Typeforms
+ * ("Send us a message" in the contact block, and the Spanish form on /spanish),
+ * as live.
  *
  * The snippets are the vendors' standard loaders, unchanged, as is:inline
  * scripts so Astro does not bundle or reorder them.

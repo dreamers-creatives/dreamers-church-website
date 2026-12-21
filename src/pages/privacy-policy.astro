@@ -5,15 +5,14 @@
  * capture/screenshots/privacy-policy-desktop.png / -mobile.png.
  * Compare: node scripts/compare.mjs /privacy-policy
  *
- * Wording is copied from the live page, except: the "Send us a message"
- * form is now Church Center (live said Typeform), so that sentence and the
- * "Last updated" date changed (21 Dec 2026). On live every heading is an
+ * Wording is copied exactly from the live page. On live every heading is an
  * <h2> (no <h1>); here "Privacy Policy" is the page's <h1> and looks the same.
  * The CTA band and footer come from BaseLayout (no contact block on this page).
  *
  * Heads-up for whoever owns the policy text: it lists the Google Analytics /
  * Meta / TikTok / OpenAI tools loaded by src/components/Analytics.astro and
- * says the "Plan your visit" answers are stored by Typeform. Update the
+ * says the "Send us a message" and "Plan your visit" answers are stored by
+ * Typeform (both are VisitorReach Typeforms). Update the
  * wording if the forms or tracking change.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -22,12 +21,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="section bg-white policy">
     <div class="policy__col">
       <h1 class="policy__h">Privacy Policy</h1>
-      <p>Last updated: December 21, 2026</p>
+      <p>Last updated: November 10, 2026</p>
       <p>Dreamer’s Church (“we,” “us”) is a church at 10700 Anderson Mill Rd, Austin, TX 78750. This policy explains what information we collect when you visit dreamerschurch.com or contact us through it, how we use it, and the choices you have. By using our website, you agree to this policy.</p>
 
       <h2 class="policy__h">Information you give us</h2>
       <p>We collect what you choose to send us through forms and sign-ups on our site. Depending on the form, that can include your name, email address, phone number, the service or event you plan to attend, your message, and any prayer request or notes you write.</p>
-      <p>Information you submit through our website sign-up forms is stored in Planning Center, the church management system we use to follow up with visitors and manage events. Messages you send through our "Send us a message" contact form are collected and stored by Church Center, Planning Center’s website for churches, which we use to receive them. Answers you submit through our "Plan your visit" form are collected and stored by Typeform, which we use to receive them.</p>
+      <p>Information you submit through our website sign-up forms is stored in Planning Center, the church management system we use to follow up with visitors and manage events. Messages you send through our "Send us a message" contact form, and answers you submit through our "Plan your visit" form, are collected and stored by Typeform, which we use to receive them.</p>
       <p>If you ask a leader to follow up about visiting, we may contact you by phone, text message, or email at the contact details you provided. You may also share your contact details through lead forms on our Meta (Facebook and Instagram) and Google ads. If you give us your phone number there and agree to be contacted, we may text you about the visit or event you asked about. When you submit our "Plan your visit" form with your phone number, you agree that we may follow up with you by text message about your visit. Standard message and data rates may apply, and you can tell us to stop at any time.</p>
       <p>Online giving and event registrations are handled through Planning Center on its own pages, and stock gifts are handled through DonateStock. Their privacy policies apply there, and we do not see or store your full card number.</p>
 

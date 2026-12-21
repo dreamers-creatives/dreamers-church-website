@@ -79,38 +79,34 @@ export const heroVideo = {
 } as const;
 
 /**
- * "Have Questions or Need Help?" contact form = the pastor's Church Center
- * form "Send us a message". Church Center emails submissions to
- * poncho@dreamers.church. Church Center form URLs look like
- *   https://<subdomain>.churchcenter.com/people/forms/<id>
+ * "Have Questions or Need Help?" contact form ("Send us a message") = the
+ * VisitorReach Typeform (form C2sqLQIX, account VR01), embedded in the card
+ * exactly as on every live page, English and Spanish (capture/content/*.json
+ * -> iframes; the only per-load difference live is a random typeform-embed-id).
+ * Pastor's decision, 21 Dec 2026: keep it tied to VisitorReach.
  *
  *   url empty           -> placeholder card: "Form coming soon" notice with
  *                          Email us / Call us buttons
  *   mode: 'link'        -> big orange "Send us a message" button that opens
  *                          the form in a new tab
- *   mode: 'iframe'      -> embeds the form in the card (`height` px tall,
- *                          like the old 700px Typeform)
+ *   mode: 'iframe' (now) -> embeds the form in the card, `height` px tall
+ *                          (700, as live)
  *
- * 'link' is used because Church Center's embedded layout does not fit a
- * phone-width card: in a frame narrower than ~480px its form is ~85px wider
- * than the frame and gets cut off on both sides (checked 21 Dec 2026). Framing
- * itself is allowed (no X-Frame-Options / frame-ancestors) and it looks fine
- * on desktop at ~840px tall, so 'iframe' is an option if phones are handled.
- *
- * For reference, the live Framer site currently embeds this VisitorReach
- * Typeform (form C2sqLQIX) on ~15 pages:
- *   https://form.typeform.com/to/C2sqLQIX?account_number=VR01&typeform-embed=embed-widget&typeform-source=dreamerschurch.com
- * Do not re-enable it without Poncho's approval.
+ * Alternative, NOT in use: the pastor's Church Center form "Send us a
+ * message" (emails poncho@dreamers.church). If ever switched to it, use
+ * mode 'link' (its embedded layout is cut off in a phone-width card) and
+ * update the privacy policy wording:
+ *   url: 'https://dreamerschurch.churchcenter.com/people/forms/1394097'
  */
 export const contactForm: {
   mode: 'link' | 'iframe';
-  /** Church Center form URL. Empty = placeholder card. */
+  /** Form URL. Empty = placeholder card. */
   url: string;
   /** iframe height in px when mode is 'iframe'. */
   height: number;
 } = {
-  mode: 'link',
-  url: 'https://dreamerschurch.churchcenter.com/people/forms/1394097', // submissions go to poncho@dreamers.church
+  mode: 'iframe',
+  url: 'https://form.typeform.com/to/C2sqLQIX?account_number=VR01&typeform-embed=embed-widget&typeform-source=dreamerschurch.com',
   height: 700,
 };
 

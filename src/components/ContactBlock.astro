@@ -4,12 +4,13 @@
  * mono intro, dark "Send us a message" card, two arch photos on the right
  * (desktop only).
  *
- * The form is a Church Center form, set by `contactForm` in src/data/site.ts:
+ * The form is the VisitorReach Typeform the live site embeds, set by
+ * `contactForm` in src/data/site.ts:
  *   url empty: placeholder notice "Form coming soon" with Email us /
  *        Call us buttons, clearly marked, inside the dark card
- *   mode 'link' (in use): big orange "Send us a message" button, opens url in
- *        a new tab
- *   mode 'iframe': embeds url in the card (contactForm.height px tall)
+ *   mode 'link': big orange "Send us a message" button, opens url in a new tab
+ *   mode 'iframe' (in use, as live): embeds url in the card
+ *        (contactForm.height px tall)
  *
  * BaseLayout renders this automatically above the CTA band when the page's
  * showContact is true. Pages where it sits elsewhere (/visit) render

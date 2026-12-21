@@ -52,19 +52,19 @@ from `../capture/assets/manifest.csv` (maps live URLs to local files).
 
 ## Common changes
 
-**Contact form.** "Send us a message" is a Church Center form (it emails
-poncho@dreamers.church), set by `contactForm` in `src/data/site.ts`. It is
-now `https://dreamerschurch.churchcenter.com/people/forms/1394097` in
-`mode: 'link'`:
+**Contact form.** "Send us a message" is the VisitorReach Typeform (form
+`C2sqLQIX`, account `VR01`) embedded in the card, exactly as on the live site
+(pastor's decision: keep it tied to VisitorReach). Set by `contactForm` in
+`src/data/site.ts`:
 - `url` empty: a clearly marked "Form coming soon" notice with
   Email us / Call us buttons.
-- `mode: 'link'` (now): a big orange "Send us a message" button that opens the
+- `mode: 'link'`: a big orange "Send us a message" button that opens the
   form in a new tab.
-- `mode: 'iframe'`: embeds the form in the card, `height` px tall (700 by
-  default). Not used: Church Center's embedded form is cut off in a
-  phone-width card (see the comment in `site.ts`).
+- `mode: 'iframe'` (now): embeds the form in the card, `height` px tall (700,
+  as live).
 
-The old Typeform URL is recorded in a comment there.
+The pastor's Church Center form (1394097) is kept only as a commented
+alternative there.
 
 **Heading font.** Everything uses `--font-display` (`src/styles/tokens.css`).
 "Strong Regular" is the font the live site uses; the church has confirmed it
