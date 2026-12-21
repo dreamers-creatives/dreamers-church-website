@@ -17,6 +17,7 @@
  * still read from src/data/seo.ts.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoToggle from '../components/VideoToggle.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Button from '../components/Button.astro';
 import Img from '../components/Img.astro';
@@ -122,7 +123,7 @@ const heroLetters = heroLines.map((line) => ({
       muted
       loop
       playsinline
-      preload="auto"
+      preload="metadata"
       poster={heroVideo.poster}
       aria-hidden="true"
       tabindex="-1"
@@ -131,6 +132,7 @@ const heroLetters = heroLines.map((line) => ({
       <source src={heroVideo.src} type="video/mp4" />
     </video>
     <div class="hero__overlay" aria-hidden="true"></div>
+    <VideoToggle anchor=".visit-card" target="[data-hero-video]" />
 
     <div class="container hero__inner">
       <div class="hero__top">
@@ -424,23 +426,6 @@ const heroLetters = heroLines.map((line) => ({
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // Respect "reduce motion": stop the looping hero video and show its poster.
-  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const apply = () => {
-    if (!video) return;
-    if (reduce.matches) {
-      video.pause();
-      video.removeAttribute('autoplay');
-    } else if (video.paused) {
-      video.play().catch(() => {});
-    }
-  };
-  apply();
-  reduce.addEventListener?.('change', apply);
-</script>
 
 <style>
   /* ---------------- Hero ---------------- */

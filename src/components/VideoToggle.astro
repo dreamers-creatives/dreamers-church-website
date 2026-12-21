@@ -1,0 +1,151 @@
+---
+/**
+ * Pause / play button for a looping, muted background video (WCAG 2.2.2
+ * "Pause, Stop, Hide"), plus the "reduce motion" handling for that video.
+ *
+ * Put it inside the (position: relative) section that holds the video, after
+ * the video. It sits in the bottom-right corner, or, with `anchor`, just above
+ * the right end of that element (e.g. the hero's PLAN YOUR VISIT card), so it
+ * never covers it at any screen width.
+ *
+ *   <video ... data-hero-video>...</video>
+ *   <VideoToggle target="[data-hero-video]" anchor=".visit-card" />
+ *
+ * Behaviour:
+ *   - With "reduce motion" on, the video is paused on load (the poster shows);
+ *     the button can still start it.
+ *   - Otherwise it autoplays; the button pauses / resumes it.
+ *   - Once the visitor has pressed the button, a later "reduce motion" change
+ *     no longer overrides their choice.
+ *   - Without JavaScript the button stays hidden (the video just autoplays as
+ *     before, unless the browser blocks it).
+ *
+ * Props: target (CSS selector of the <video>), anchor (optional CSS selector,
+ *        inside the same section), lang (default 'en'), class
+ */
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  target: string;
+  anchor?: string;
+  lang?: Lang;
+  class?: string;
+}
+const { target, anchor, lang = 'en', class: className } = Astro.props;
+const copy = t(lang);
+---
+<button
+  type="button"
+  class:list={['video-toggle', className]}
+  data-video-toggle={target}
+  data-anchor={anchor}
+  data-label-pause={copy.a11y.pauseVideo}
+  data-label-play={copy.a11y.playVideo}
+  aria-label={copy.a11y.pauseVideo}
+  hidden
+>
+  <svg class="video-toggle__pause" viewBox="0 0 16 16" aria-hidden="true">
+    <rect x="3.5" y="2.5" width="3" height="11" rx="1" /><rect x="9.5" y="2.5" width="3" height="11" rx="1" />
+  </svg>
+  <svg class="video-toggle__play" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7z" />
+  </svg>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-video-toggle]').forEach((btn) => {
+    const video = document.querySelector<HTMLVideoElement>(btn.dataset.videoToggle || '');
+    if (!video) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let userChose = false;
+
+    const sync = () => {
+      const paused = video.paused;
+      btn.dataset.state = paused ? 'paused' : 'playing';
+      btn.setAttribute('aria-label', (paused ? btn.dataset.labelPlay : btn.dataset.labelPause) || '');
+    };
+    const applyMotionPref = () => {
+      if (userChose) return;
+      if (reduce.matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+      } else if (video.paused) {
+        video.play().catch(() => {});
+      }
+      sync();
+    };
+
+    btn.addEventListener('click', () => {
+      userChose = true;
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    reduce.addEventListener?.('change', applyMotionPref);
+
+    // Optional: sit just above the right end of the anchor element.
+    const section = btn.offsetParent as HTMLElement | null;
+    const anchorEl = btn.dataset.anchor && section ? section.querySelector<HTMLElement>(btn.dataset.anchor) : null;
+    const place = () => {
+      if (!anchorEl || !section) return;
+      const s = section.getBoundingClientRect();
+      const a = anchorEl.getBoundingClientRect();
+      btn.style.right = `${Math.round(s.right - a.right)}px`;
+      btn.style.bottom = `${Math.round(s.bottom - a.top + 12)}px`;
+    };
+    if (anchorEl && section) {
+      new ResizeObserver(place).observe(section);
+      // The anchor may slide in with data-appear: re-place when that ends.
+      section.addEventListener('transitionend', place);
+      section.addEventListener('animationend', place);
+    }
+
+    applyMotionPref();
+    btn.hidden = false;
+    place();
+  });
+</script>
+
+<style>
+  .video-toggle {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: var(--c-white);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .video-toggle[hidden] {
+    display: none;
+  }
+  .video-toggle:hover {
+    background: rgba(0, 0, 0, 0.7);
+  }
+  .video-toggle:focus-visible {
+    outline: 2px solid var(--c-orange);
+    outline-offset: 3px;
+  }
+  .video-toggle svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  .video-toggle__play,
+  .video-toggle[data-state='paused'] .video-toggle__pause {
+    display: none;
+  }
+  .video-toggle[data-state='paused'] .video-toggle__play {
+    display: block;
+  }
+</style>

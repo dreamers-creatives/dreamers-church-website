@@ -19,6 +19,11 @@ export const en = {
     switchToSpanish: 'Cambiar a español',
     homeLink: "Dreamer's Church home",
     opensNewTab: '(opens in a new tab)',
+    /** Generic close button (dialogs, pop-ups) */
+    close: 'Close',
+    /** Pause/play button on the looping hero background video */
+    pauseVideo: 'Pause background video',
+    playVideo: 'Play background video',
   },
   nav: {
     churchLife: 'CHURCH LIFE',

@@ -10,7 +10,16 @@
  * backdrop close it; focus is trapped while open). Like live, it opens on
  * every page load. To remove it, delete <PlanVisitPopup /> from
  * src/pages/visit.astro.
+ *
+ * Props: lang (default 'en'), for the close button label.
  */
+import { t, type Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const copy = t(lang);
 const serviceForm =
   'https://visitorform.visitorreach.com/?account_number=VR01&group_id=57f6b78c-07b6-4480-b09f-539071713637&form_id=pSyMFpFw';
 const buttons = [
@@ -20,7 +29,7 @@ const buttons = [
 ---
 <dialog class="pyv" aria-labelledby="pyv-heading" data-pyv>
   <form method="dialog" class="pyv__close-form">
-    <button type="submit" class="pyv__close" aria-label="Close">×</button>
+    <button type="submit" class="pyv__close" aria-label={copy.a11y.close}>×</button>
   </form>
   <h2 id="pyv-heading" class="pyv__title" tabindex="-1" autofocus>Plan Your Visit</h2>
   <p class="pyv__text">You're invited to visit on a Sunday,<br />what service is best?</p>

@@ -27,6 +27,7 @@
  *    /visit. Kept as live (`heroVisitHref`); probably meant to be /visit.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoToggle from '../components/VideoToggle.astro';
 import Button from '../components/Button.astro';
 import Img from '../components/Img.astro';
 import { contact, serviceTimes, heroVideo } from '../data/site';
@@ -67,7 +68,7 @@ const songButtons = [
       muted
       loop
       playsinline
-      preload="auto"
+      preload="metadata"
       poster={heroVideo.poster}
       aria-hidden="true"
       tabindex="-1"
@@ -76,6 +77,7 @@ const songButtons = [
       <source src={heroVideo.src} type="video/mp4" />
     </video>
     <div class="es-hero__overlay" aria-hidden="true"></div>
+    <VideoToggle anchor=".es-visit-card" target="[data-es-hero-video]" />
 
     <div class="container es-hero__inner">
       <h1 class="t-h1 es-hero__title" id="es-hero-title">
@@ -191,23 +193,6 @@ const songButtons = [
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // Respect "reduce motion": stop the looping hero video and show its poster.
-  const video = document.querySelector<HTMLVideoElement>('[data-es-hero-video]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const apply = () => {
-    if (!video) return;
-    if (reduce.matches) {
-      video.pause();
-      video.removeAttribute('autoplay');
-    } else if (video.paused) {
-      video.play().catch(() => {});
-    }
-  };
-  apply();
-  reduce.addEventListener?.('change', apply);
-</script>
 
 <style>
   /* ---------- Hero ---------- */
