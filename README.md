@@ -83,8 +83,13 @@ block and every page that uses them update together.
   (Framer overlay). It was intentionally not rebuilt.
 - No smooth-scroll library (Lenis). Scroll effects use `data-appear`
   (see below), which respects "reduce motion".
-- Nothing loads from framerusercontent.com, SnapPages or Google Fonts.
-  Check after a build: `grep -rlE "framerusercontent|snappages|gstatic" dist` must print nothing.
+- Nothing loads from framerusercontent.com, SnapPages storage or Google Fonts.
+  Check after a build (must print nothing):
+  `grep -rlE "framerusercontent\.com|storage[0-9]*\.snappages\.site|fonts\.(gstatic|googleapis)\.com" dist`.
+  It matches asset hosts, not the bare word: /prayer-and-fasting keeps a
+  Typeform link whose `typeform-source=dreamerschurch.snappages.site` is only
+  a tracking label. Intentional third-party embeds (YouTube, Vimeo, Subsplash,
+  Google Maps, the Typeform on /spanish) are not covered by this rule.
 - Breakpoints follow the live Framer site: desktop >= 1200px, tablet
   768-1199px, phone < 768px.
 - `integrations/prune-unused-images.mjs` removes original images from `dist/`
