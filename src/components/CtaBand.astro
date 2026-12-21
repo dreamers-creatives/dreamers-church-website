@@ -1,0 +1,174 @@
+---
+/**
+ * "READY TO / dream / AGAIN?" call-to-action band with the rolling photo strip.
+ * It sits at the top of the black footer on every page; <Footer showCta>
+ * renders it inside the footer's grid background, so you normally do not use
+ * it directly.
+ *
+ * Desktop: heading left (the word "dream" right-aligned on its own line),
+ * text + PLAN YOUR VISIT on the right, then a ticker of 375px photos
+ * (alternating 280px / 540px tall, bottom-aligned).
+ * Phone: everything stacked; two static photos instead of the ticker.
+ *
+ * Props: lang
+ */
+import Button from './Button.astro';
+import Ticker from './Ticker.astro';
+import Img from './Img.astro';
+import { ctaBand } from '../data/site';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+const copy = t(lang).cta;
+
+// Photo strip, in the live order. tall = 540px, otherwise 280px.
+const strip = [
+  { name: '3jPyAc6rAlsDLHqd0tHJDFbpg.webp', tall: false },
+  { name: 'kobbWIE0tHfyI3o9rE11Ryjw3ic.webp', tall: true },
+  { name: 'yomZgn1X4wnXUzwwT4btt7XBohc.webp', tall: false },
+  { name: 'OZUHUWDFx1OZQcFNGhdXbsl3g8.webp', tall: false },
+  { name: 'sDQBCKl5QvHHJVxm8PLVGt6kgKo.webp', tall: true },
+];
+// Phone shows these two, stacked.
+const phonePhotos = ['CqlWUCWeND1EpkWW1IUCil9qrE.png', 'OfhrwuXHJbPGSWO1EybDrbSMMU.png'];
+---
+<section class="cta-band" aria-labelledby="cta-band-title">
+  <div class="container cta-band__top">
+    <h2 class="t-h2 cta-band__title" id="cta-band-title" data-appear>
+      <span class="cta-band__l1">{copy.line1}</span>
+      <span class="cta-band__l2">{copy.line2}</span>
+      <span class="cta-band__l3">{copy.line3}</span>
+    </h2>
+    <div class="cta-band__aside" data-appear style="--appear-delay: 0.1s">
+      <p class="t-body">
+        {copy.bodyBefore}<strong>{copy.bodyStrong}</strong>{copy.bodyAfter}
+      </p>
+      <Button href={ctaBand.buttonHref} lang={lang}>{copy.button}</Button>
+    </div>
+  </div>
+
+  <div class="cta-band__strip">
+    <Ticker duration={45} align="flex-end" gap="30px">
+      {strip.map((p) => (
+        <div class:list={['cta-band__photo', p.tall && 'is-tall']}>
+          <Img name={p.name} alt="" sizes="375px" widths={[375, 750]} />
+        </div>
+      ))}
+    </Ticker>
+  </div>
+
+  <div class="container cta-band__phone-photos">
+    {phonePhotos.map((name) => (
+      <div class="cta-band__photo-phone">
+        <Img name={name} alt="" sizes="350px" widths={[350, 700]} />
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-top: 130px;
+  }
+  .cta-band__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .cta-band__title {
+    width: 534px;
+    max-width: 100%;
+    color: var(--c-peach);
+  }
+  .cta-band__title span {
+    display: block;
+  }
+  .cta-band__l2 {
+    color: var(--c-orange);
+    text-align: right;
+  }
+  .cta-band__aside {
+    width: 420px;
+    flex: none;
+    color: var(--c-white);
+  }
+  .cta-band__aside p {
+    margin-bottom: 41px;
+  }
+  .cta-band__aside strong {
+    font-weight: 700;
+  }
+
+  .cta-band__strip {
+    margin-top: 140px;
+    height: 540px;
+  }
+  .cta-band__photo {
+    width: 375px;
+    height: 280px;
+    flex: none;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cta-band__photo.is-tall {
+    height: 540px;
+  }
+  .cta-band__photo :global(img),
+  .cta-band__photo-phone :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .cta-band__phone-photos {
+    display: none;
+  }
+
+  @media (max-width: 1199.98px) {
+    .cta-band__top {
+      flex-direction: column;
+    }
+    .cta-band__aside {
+      width: min(420px, 100%);
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .cta-band {
+      padding-top: 60px;
+    }
+    .cta-band__top {
+      gap: 32px;
+    }
+    .cta-band__title {
+      width: auto;
+    }
+    .cta-band__l2 {
+      text-align: left;
+    }
+    .cta-band__aside {
+      width: 100%;
+    }
+    .cta-band__aside p {
+      margin-bottom: 24px;
+    }
+    .cta-band__strip {
+      display: none;
+    }
+    .cta-band__phone-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 39px;
+    }
+    .cta-band__photo-phone {
+      height: 261px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+  }
+</style>

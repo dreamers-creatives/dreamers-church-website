@@ -1,0 +1,62 @@
+---
+/**
+ * White "EN | ES" pill. Links to the same page in each language (the /es
+ * pages are computed, they do not exist yet).
+ * Props: lang (current), path (current page path, default Astro.url.pathname)
+ */
+import { alternatePaths, t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+  path?: string;
+  class?: string;
+}
+const { lang = 'en', path = Astro.url.pathname, class: className } = Astro.props;
+const alt = alternatePaths(path);
+const copy = t(lang);
+---
+<nav class:list={['lang-switch', className]} aria-label={copy.a11y.language}>
+  <a
+    href={alt.en}
+    hreflang="en"
+    lang="en"
+    aria-label={copy.a11y.switchToEnglish}
+    aria-current={lang === 'en' ? 'true' : undefined}>{copy.lang.en}</a
+  >
+  <span aria-hidden="true">|</span>
+  <a
+    href={alt.es}
+    hreflang="es"
+    lang="es"
+    aria-label={copy.a11y.switchToSpanish}
+    aria-current={lang === 'es' ? 'true' : undefined}>{copy.lang.es}</a
+  >
+</nav>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: var(--radius-round);
+    background: var(--c-white);
+    color: var(--c-black);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  .lang-switch a {
+    padding: 10px 4px;
+    font-weight: 400;
+  }
+  .lang-switch a[aria-current='true'] {
+    font-weight: 700;
+  }
+  .lang-switch a:hover {
+    color: var(--c-orange);
+  }
+</style>

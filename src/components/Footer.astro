@@ -1,0 +1,222 @@
+---
+/**
+ * Black footer with the faint grid: (optional) CTA band, then logo,
+ * LOCATION, SERVICE TIMES, LINKS, copyright row and social icons.
+ * All facts come from src/data/site.ts, links from src/data/nav.ts, copy from
+ * src/i18n.
+ *
+ * Props:
+ *   lang     'en' (default) | 'es'
+ *   showCta  render the "READY TO dream AGAIN?" band at the top (default true)
+ */
+import Logo from './Logo.astro';
+import CtaBand from './CtaBand.astro';
+import SocialIcons from './SocialIcons.astro';
+import { contact, serviceTimes } from '../data/site';
+import { footerLinks } from '../data/nav';
+import { localizePath, t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+  showCta?: boolean;
+}
+const { lang = 'en', showCta = true } = Astro.props;
+const copy = t(lang);
+const f = copy.footer;
+const a = contact.address;
+---
+<footer class="site-footer bg-black grid-bg">
+  {showCta && <CtaBand lang={lang} />}
+
+  <div class:list={['container', 'site-footer__main', !showCta && 'no-cta']}>
+    <div class="site-footer__col site-footer__col--location">
+      <a class="site-footer__logo" href={localizePath('/', lang)} aria-label={copy.a11y.homeLink}>
+        <Logo title="" width="239px" />
+      </a>
+      <div class="site-footer__block site-footer__block--location">
+        <h2 class="t-label site-footer__label">{f.location}</h2>
+        <address class="t-info site-footer__info">
+          {a.street}<br />
+          {a.city}, {a.state} {a.zip}<br />
+          <a href={contact.phoneHref}>{contact.phone}</a><br />
+          <a href={contact.emailHref}>{contact.email}</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="site-footer__col site-footer__col--times">
+      <div class="site-footer__block site-footer__block--times">
+        <h2 class="t-label site-footer__label">{f.serviceTimes}</h2>
+        <p class="t-info site-footer__info">
+          <strong>{f.sundays}</strong> {serviceTimes.sundayTimes}<br />
+          {f.spanishTranslation} {serviceTimes.spanishTranslation}<br />
+          {f.allChurchPrayer} {serviceTimes.churchPrayer}
+        </p>
+        <p class="t-info site-footer__info site-footer__info--gap">
+          <strong>{f.wednesdayNight}</strong><br />
+          {f.youthMinistry} {serviceTimes.youthMinistry}<br />
+          {f.adultSmallGroups} {serviceTimes.adultSmallGroups}
+        </p>
+      </div>
+    </div>
+
+    <nav class="site-footer__col site-footer__col--links" aria-labelledby="footer-links-label">
+      <h2 class="t-caption site-footer__caption" id="footer-links-label">{f.links}</h2>
+      <ul class="site-footer__links" role="list">
+        {footerLinks.map((l) => (
+          <li>
+            <a
+              class="t-link-lg"
+              href={localizePath(l.href, lang)}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noopener' : undefined}
+            >
+              {f[l.key]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p class="site-footer__copyright">{f.copyright}</p>
+    <SocialIcons lang={lang} />
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    overflow: hidden;
+    color: var(--c-white);
+  }
+
+  .site-footer__main {
+    display: grid;
+    grid-template-columns: 1.362fr 1fr auto;
+    align-items: start;
+    margin-top: 210px;
+  }
+  .site-footer__main.no-cta {
+    margin-top: 130px;
+  }
+
+  .site-footer__logo {
+    display: flex;
+    align-items: center;
+    width: 239px;
+    height: 105px;
+  }
+
+  .site-footer__label {
+    color: var(--c-bg);
+    opacity: 0.7;
+  }
+  .site-footer__info {
+    margin-top: 21px;
+    font-style: normal;
+    color: var(--c-white);
+  }
+  .site-footer__info strong {
+    font-weight: 700;
+  }
+  .site-footer__info--gap {
+    margin-top: 25.2px;
+  }
+  .site-footer__info a:hover {
+    color: var(--c-orange);
+  }
+
+  .site-footer__block--location {
+    width: 260px;
+    margin-top: 28px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #4a4a4a;
+  }
+
+  .site-footer__caption {
+    color: var(--c-white);
+    opacity: 0.5;
+  }
+  .site-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-footer__links a {
+    display: inline-block;
+    color: var(--c-bg);
+    opacity: 0.8;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+  .site-footer__links a:hover {
+    color: var(--c-orange);
+    opacity: 1;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 80px;
+    padding: 30px 0 60px;
+    border-top: 1px solid #4a4a4a;
+  }
+  .site-footer__copyright {
+    color: var(--c-bg);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1199.98px) {
+    .site-footer__main {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 48px;
+      margin-top: 120px;
+    }
+    .site-footer__col--links {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .site-footer__main {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      margin-top: 54px;
+    }
+    .site-footer__main.no-cta {
+      margin-top: 60px;
+    }
+    .site-footer__block--location {
+      margin-top: 32px;
+    }
+    .site-footer__col--times {
+      margin-top: 40px;
+    }
+    .site-footer__block--times {
+      width: 100%;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #4a4a4a;
+    }
+    .site-footer__col--links {
+      margin-top: 31px;
+    }
+    .site-footer__links {
+      gap: 19.8px;
+      margin-top: 30px;
+    }
+    .site-footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 30px;
+      padding-top: 40px;
+    }
+  }
+</style>

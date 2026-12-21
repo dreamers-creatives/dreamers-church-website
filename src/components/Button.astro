@@ -1,0 +1,69 @@
+---
+/**
+ * Pill button (50px tall, 30px radius, Poppins 16) with the dotted sparkle.
+ *
+ * Props:
+ *   href      renders an <a>; omit for a <button>
+ *   variant   'orange' (default) | 'black' | 'white'
+ *   icon      show the sparkle (default true)
+ *   external  open in a new tab with rel="noopener"; defaults to true for
+ *             http(s) links that are not dreamerschurch.com
+ *   block     full-width, label left / icon right
+ *   type      button type when no href (default 'button')
+ *   lang      localise an internal href for the /es tree (default 'en')
+ *   class, and any other attributes (aria-*, data-*, id) are passed through
+ *
+ * Usage:
+ *   <Button href="/visit">PLAN YOUR VISIT</Button>
+ *   <Button href="https://dreamerschurch.churchcenter.com/..." variant="black">SIGN UP</Button>
+ */
+import Sparkle from './Sparkle.astro';
+import { localizePath, type Lang } from '../i18n';
+
+interface Props {
+  href?: string;
+  variant?: 'orange' | 'black' | 'white';
+  icon?: boolean;
+  external?: boolean;
+  block?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  lang?: Lang;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'orange',
+  icon = true,
+  external,
+  block = false,
+  type = 'button',
+  lang = 'en',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const isHttp = !!href && /^https?:\/\//.test(href);
+const isOwnSite = !!href && /^https?:\/\/(www\.)?dreamerschurch\.com/.test(href);
+const newTab = external ?? (isHttp && !isOwnSite);
+const finalHref = href ? localizePath(href, lang) : undefined;
+const classes = ['btn', `btn--${variant}`, block && 'btn--block', className];
+---
+{finalHref ? (
+  <a
+    href={finalHref}
+    class:list={classes}
+    target={newTab ? '_blank' : undefined}
+    rel={newTab ? 'noopener' : undefined}
+    {...rest}
+  >
+    <span class="btn__label"><slot /></span>
+    {icon && <Sparkle />}
+  </a>
+) : (
+  <button type={type} class:list={classes} {...rest}>
+    <span class="btn__label"><slot /></span>
+    {icon && <Sparkle />}
+  </button>
+)}

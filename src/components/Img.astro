@@ -1,0 +1,49 @@
+---
+/**
+ * Optimised image by local filename OR original live-site URL.
+ *
+ * Props:
+ *   name     filename in src/assets/images ("abc.webp" or "blog/abc.png")
+ *   url      original framerusercontent URL (query string ignored)
+ *   alt      required ('' for decorative)
+ *   sizes    responsive sizes attribute (default '100vw')
+ *   widths   output widths (default [480, 768, 1080, 1440, 1920], capped at
+ *            the source width)
+ *   loading  'lazy' (default) | 'eager'  (use eager + fetchpriority high for heroes)
+ *   class, style, and any other <img> attributes pass through
+ *
+ * Example: <Img name="wcjlsWSzekrmlLCYUWyVw9rdmE.webp" alt="" sizes="(min-width: 1200px) 530px, 100vw" />
+ */
+import { Image } from 'astro:assets';
+import { imgMeta, imgMetaFromUrl } from '../lib/images';
+
+interface Props {
+  name?: string;
+  url?: string;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  loading?: 'lazy' | 'eager';
+  [key: string]: unknown;
+}
+const {
+  name,
+  url,
+  alt,
+  sizes = '100vw',
+  widths,
+  loading = 'lazy',
+  ...rest
+} = Astro.props;
+if (!name && !url) throw new Error('<Img> needs `name` or `url`');
+const src = name ? await imgMeta(name) : await imgMetaFromUrl(url!);
+const isSvg = src.format === 'svg';
+const defaultWidths = [480, 768, 1080, 1440, 1920];
+const w = (widths ?? defaultWidths).filter((x) => x <= src.width);
+if (!w.length || w[w.length - 1] < Math.min(src.width, 1920)) w.push(Math.min(src.width, 1920));
+---
+{isSvg ? (
+  <Image src={src} alt={alt} loading={loading} {...rest} />
+) : (
+  <Image src={src} alt={alt} widths={w} sizes={sizes} loading={loading} decoding="async" {...rest} />
+)}

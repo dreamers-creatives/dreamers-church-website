@@ -1,0 +1,222 @@
+---
+/**
+ * "Have Questions or Need Help?" section: cream background, navy heading,
+ * mono intro, dark "Send us a message" card, two arch photos on the right
+ * (desktop only).
+ *
+ * The form itself is controlled by `contactForm` in src/data/site.ts:
+ *   mode 'placeholder' (default now): a clearly marked "Form coming soon"
+ *        panel with email / phone fallbacks (and a link if `url` is set)
+ *   mode 'iframe': embeds contactForm.url (the future Church Center form)
+ *   mode 'link':   a button that opens contactForm.url in a new tab
+ *
+ * BaseLayout renders this automatically above the CTA band when the page's
+ * showContact is true. Pages where it sits elsewhere (/visit) render
+ * <ContactBlock /> themselves.
+ *
+ * Props: lang, id (default 'contact'), class
+ */
+import Img from './Img.astro';
+import Button from './Button.astro';
+import { contact, contactForm } from '../data/site';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+  id?: string;
+  class?: string;
+}
+const { lang = 'en', id = 'contact', class: className } = Astro.props;
+const copy = t(lang).contact;
+const { mode, url, height } = contactForm;
+const effectiveMode = (mode === 'iframe' || mode === 'link') && !url ? 'placeholder' : mode;
+---
+<section class:list={['contact-block', 'bg-cream', className]} id={id} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <h2 class="t-h2 contact-block__title" id={`${id}-title`} data-appear>{copy.heading}</h2>
+    <p class="t-label contact-block__intro" data-appear>{copy.intro}</p>
+
+    <div class="contact-block__row">
+      <div class="contact-block__card" data-appear>
+        <h3 class="t-card-title contact-block__card-title">{copy.cardTitle}</h3>
+        <p class="t-body contact-block__card-body">{copy.cardBody}</p>
+
+        {effectiveMode === 'iframe' && (
+          <iframe
+            class="contact-block__iframe"
+            src={url}
+            title={copy.iframeTitle}
+            style={`height:${height}px`}
+            loading="lazy"
+            allow="microphone; camera"
+          />
+        )}
+
+        {effectiveMode === 'link' && (
+          <div class="contact-block__link">
+            <Button href={url} external>{copy.openForm}</Button>
+          </div>
+        )}
+
+        {effectiveMode === 'placeholder' && (
+          <div class="contact-block__placeholder" data-placeholder="contact-form">
+            <span class="contact-block__badge">{copy.placeholderBadge}</span>
+            <p class="t-body">{copy.placeholderBody}</p>
+            <div class="contact-block__fallback">
+              <Button href={contact.emailHref} external={false}>{copy.emailUs}</Button>
+              <Button href={contact.phoneHref} variant="white" external={false}>{copy.callUs}</Button>
+              {url && <Button href={url} variant="white" external>{copy.openForm}</Button>}
+            </div>
+            <p class="t-info contact-block__details">
+              <a href={contact.emailHref}>{contact.email}</a><br />
+              <a href={contact.phoneHref}>{contact.phone}</a>
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div class="contact-block__media" aria-hidden="true">
+        <Img
+          name="wcjlsWSzekrmlLCYUWyVw9rdmE.webp"
+          alt=""
+          sizes="(min-width: 1200px) 530px, 1px"
+          widths={[530, 1060]}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-block {
+    padding: 130px 0;
+  }
+  .contact-block__title {
+    max-width: 716px;
+    color: var(--c-navy);
+  }
+  .contact-block__intro {
+    max-width: 500px;
+    margin-top: 60px;
+    color: var(--c-body);
+  }
+  .contact-block__row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 60px;
+  }
+  .contact-block__card {
+    width: 758px;
+    max-width: 100%;
+    flex: none;
+    padding: 60px 40px;
+    border-radius: 0 100px 0 0;
+    background: var(--c-ink-2);
+  }
+  .contact-block__card-title {
+    color: var(--c-orange);
+  }
+  .contact-block__card-body {
+    margin-top: 48px;
+    color: var(--c-peach);
+  }
+  .contact-block__iframe {
+    display: block;
+    width: 100%;
+    margin-top: 47px;
+    border: 0;
+  }
+  .contact-block__link {
+    margin-top: 47px;
+  }
+
+  .contact-block__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    min-height: 420px;
+    margin-top: 47px;
+    padding: 40px;
+    border: 1px dashed rgba(255, 223, 213, 0.45);
+    border-radius: 12px;
+    color: var(--c-white);
+  }
+  .contact-block__badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: var(--radius-round);
+    background: var(--c-orange);
+    color: var(--c-white);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .contact-block__placeholder > p {
+    max-width: 480px;
+    color: var(--c-peach);
+  }
+  .contact-block__fallback {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .contact-block__details {
+    margin-top: auto;
+    color: var(--c-white);
+  }
+  .contact-block__details a:hover {
+    color: var(--c-orange);
+  }
+
+  .contact-block__media {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .contact-block__media :global(img) {
+    width: 100%;
+    max-width: 530px;
+    height: auto;
+  }
+
+  @media (max-width: 1199.98px) {
+    .contact-block__card {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+    .contact-block__media {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .contact-block {
+      padding: 73px 0 74px;
+    }
+    .contact-block__intro {
+      margin-top: 24px;
+    }
+    .contact-block__row {
+      margin-top: 24px;
+    }
+    .contact-block__card {
+      padding: 40px 20px;
+    }
+    .contact-block__card-body {
+      margin-top: 32px;
+      max-width: 220px;
+    }
+    .contact-block__iframe,
+    .contact-block__link,
+    .contact-block__placeholder {
+      margin-top: 33px;
+    }
+    .contact-block__placeholder {
+      min-height: 360px;
+      padding: 24px 20px;
+    }
+  }
+</style>

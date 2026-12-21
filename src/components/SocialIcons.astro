@@ -1,0 +1,67 @@
+---
+/**
+ * Facebook / Instagram / YouTube outline icons (24px, stroke = currentColor),
+ * redrawn from the live site's mask SVGs. Links come from src/data/site.ts.
+ * Props: lang, gap (CSS length, default 40px; 24px on phones), class
+ */
+import { social } from '../data/site';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+  gap?: string;
+  class?: string;
+}
+const { lang = 'en', gap = '40px', class: className } = Astro.props;
+const copy = t(lang).footer;
+const sw = { fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
+---
+<ul class:list={['social', className]} role="list" style={`--social-gap:${gap}`}>
+  <li>
+    <a href={social.facebook} target="_blank" rel="noopener" aria-label={copy.facebook}>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path {...sw} transform="translate(7 2)" d="M11 0H8C5.239 0 3 2.239 3 5v3H0v4h3v8h4v-8h3l1-4H7V5c0-.552.448-1 1-1h3Z" />
+      </svg>
+    </a>
+  </li>
+  <li>
+    <a href={social.instagram} target="_blank" rel="noopener" aria-label={copy.instagram}>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path {...sw} transform="translate(2 2)" d="M5 20C2.239 20 0 17.761 0 15V5C0 2.239 2.239 0 5 0h10c2.761 0 5 2.239 5 5v10c0 2.761-2.239 5-5 5Z" />
+        <path {...sw} transform="translate(8.043 7.957)" d="M7.957 3.413A4 4 0 1 1 4.587.043a4 4 0 0 1 3.37 3.37Z" />
+        <path {...sw} transform="translate(17.5 6.5)" d="M0 0h.01" />
+      </svg>
+    </a>
+  </li>
+  <li>
+    <a href={social.youtube} target="_blank" rel="noopener" aria-label={copy.youtube}>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path {...sw} transform="translate(1 4)" d="M21.541 2.42A3.02 3.02 0 0 0 19.601.42C17.881 0 11.001 0 11.001 0S4.121 0 2.401.46A3.02 3.02 0 0 0 .461 2.46 31 31 0 0 0 .001 7.75a31 31 0 0 0 .46 5.33A3.02 3.02 0 0 0 2.401 15c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a3.02 3.02 0 0 0 1.94-2 31 31 0 0 0 .46-5.25 31 31 0 0 0-.46-5.33Z" />
+        <path {...sw} transform="translate(9.75 8.48)" d="M0 6.54 5.75 3.27 0 0Z" />
+      </svg>
+    </a>
+  </li>
+</ul>
+
+<style>
+  .social {
+    display: flex;
+    gap: var(--social-gap, 40px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 767.98px) {
+    .social {
+      gap: 24px;
+    }
+  }
+  .social a {
+    display: block;
+    color: var(--c-white);
+    transition: color 0.2s ease;
+  }
+  .social a:hover {
+    color: var(--c-orange);
+  }
+</style>

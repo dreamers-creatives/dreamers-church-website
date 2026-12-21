@@ -1,0 +1,49 @@
+---
+/**
+ * Dreamer's Church wordmark (white "DREAMER'S CHURCH" + circle-D mark, orange
+ * apostrophe), inlined from the live site's logo SVG
+ * (framerusercontent images/ifYtcoyGFaegg5McfSvjxj7PM.svg, copied to
+ * src/assets/brand/logo.svg).
+ *
+ * Props:
+ *   width   CSS width (default 145px, the desktop header size). Height follows.
+ *   title   accessible name; pass '' when the surrounding link is labelled.
+ *   class   extra classes
+ */
+import raw from '../assets/brand/logo.svg?raw';
+
+interface Props {
+  width?: string;
+  title?: string;
+  class?: string;
+}
+const { width = '145px', title = "Dreamer's Church", class: className } = Astro.props;
+
+// Drop the Framer clip-path wrapper (it only clips to the artboard, and its
+// id="a" would clash when the logo appears twice on a page), and make it scalable.
+const inner = raw
+  .replace(/^<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/<g clip-path="url\(#a\)">/, '')
+  .replace(/<\/g><defs>.*<\/defs>/s, '');
+---
+<svg
+  class:list={['logo', className]}
+  viewBox="0 0 217 47"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  style={`width:${width}`}
+  role={title ? 'img' : undefined}
+  aria-label={title || undefined}
+  aria-hidden={title ? undefined : 'true'}
+  focusable="false"
+  set:html={inner}
+/>
+
+<style>
+  .logo {
+    display: block;
+    height: auto;
+    aspect-ratio: 217 / 47;
+  }
+</style>

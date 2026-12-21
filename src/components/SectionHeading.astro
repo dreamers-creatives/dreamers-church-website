@@ -1,0 +1,49 @@
+---
+/**
+ * Display heading (Strong Regular) built from coloured lines, the way the live
+ * site sets most H1/H2s ("A FAITH / COMMUNITY / FOR AUSTIN").
+ *
+ * Props:
+ *   lines   array of strings or { text, color } (color: 'orange' | 'navy' |
+ *           'peach' | 'white' | 'black' or any CSS colour). Each item is its own
+ *           line. Default colour comes from `color`.
+ *   as      'h1' | 'h2' | 'h3' (default 'h2'); h1 uses the 100px hero size
+ *   color   default colour for plain-string lines (default 'navy')
+ *   align   'left' (default) | 'center' | 'right'
+ *   class, id
+ *
+ * Example:
+ *   <SectionHeading lines={['A FAITH', { text: 'COMMUNITY', color: 'orange' }, 'FOR AUSTIN']} color="white" />
+ * For one-off markup, use the .t-h1 / .t-h2 classes directly instead.
+ */
+type Line = string | { text: string; color?: string };
+interface Props {
+  lines: Line[];
+  as?: 'h1' | 'h2' | 'h3';
+  color?: string;
+  align?: 'left' | 'center' | 'right';
+  class?: string;
+  id?: string;
+}
+const { lines, as: Tag = 'h2', color = 'navy', align = 'left', class: className, id } = Astro.props;
+const named: Record<string, string> = {
+  orange: 'var(--c-orange)',
+  navy: 'var(--c-navy)',
+  peach: 'var(--c-peach)',
+  white: 'var(--c-white)',
+  black: 'var(--c-black)',
+};
+const toColor = (c?: string) => (c ? (named[c] ?? c) : (named[color] ?? color));
+---
+<Tag class:list={[Tag === 'h1' ? 't-h1' : 't-h2', 'section-heading', className]} id={id} style={`text-align:${align}`}>
+  {lines.map((line) => {
+    const l = typeof line === 'string' ? { text: line } : line;
+    return <span class="section-heading__line" style={`color:${toColor(l.color)}`}>{l.text}</span>;
+  })}
+</Tag>
+
+<style>
+  .section-heading__line {
+    display: block;
+  }
+</style>

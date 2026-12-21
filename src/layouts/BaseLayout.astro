@@ -1,0 +1,144 @@
+---
+/**
+ * Base page layout: <head> (SEO, Open Graph, Twitter, hreflang, JSON-LD,
+ * favicons, font preloads), fixed <Header>, <main> slot, optional
+ * <ContactBlock>, and the black <Footer> (with the CTA band).
+ *
+ * Simplest use (SEO + header theme + contact block looked up by path from
+ * src/data/seo.ts and src/data/pages.ts):
+ *
+ *   <BaseLayout page="/beliefs">
+ *     ...page sections...
+ *   </BaseLayout>
+ *
+ * Any prop passed explicitly overrides the looked-up value.
+ *
+ * Props:
+ *   page          key into src/data/seo.ts + src/data/pages.ts ('/', '/beliefs', ...)
+ *   title, description, canonical
+ *   ogTitle, ogDescription, ogImage (site-relative or absolute), ogType
+ *   twitterCard   default 'summary_large_image'
+ *   robots        default 'max-image-preview:large'
+ *   noindex       adds noindex,nofollow
+ *   jsonLd        array of JSON-LD objects (rendered as one <script> each)
+ *   lang          'en' (default) | 'es'
+ *   headerTheme   'dark' | 'light'
+ *   showContact   render <ContactBlock> above the footer
+ *   showCta       render the CTA band at the top of the footer (default true)
+ *   alternates    hreflang alternates; default: computed en / es / x-default
+ *   bodyClass     extra class on <body>
+ *
+ * Slots:
+ *   default       page content (inside <main id="main">)
+ *   head          extra tags for <head> (e.g. a preload for a hero image)
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { getSeo } from '../data/seo';
+import { getPageConfig } from '../data/pages';
+import { site } from '../data/site';
+import { alternatePaths, t, type Lang } from '../i18n';
+
+interface Props {
+  page?: string;
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogType?: string;
+  twitterCard?: string;
+  robots?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  lang?: Lang;
+  headerTheme?: 'dark' | 'light';
+  showContact?: boolean;
+  showCta?: boolean;
+  alternates?: { hreflang: string; href: string }[];
+  bodyClass?: string;
+}
+
+const props = Astro.props;
+const lang: Lang = props.lang ?? 'en';
+const seo = props.page ? getSeo(props.page) : undefined;
+const cfg = props.page ? getPageConfig(props.page) : undefined;
+if (props.page && !seo) console.warn(`[BaseLayout] no SEO entry for page "${props.page}"`);
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+const abs = (u: string) => (/^https?:\/\//.test(u) ? u : new URL(u, site.url).href);
+
+const title = props.title ?? seo?.title ?? site.name;
+const description = props.description ?? seo?.description ?? '';
+const canonical = props.canonical ?? seo?.canonical ?? abs(path);
+const ogTitle = props.ogTitle ?? seo?.ogTitle ?? title;
+const ogDescription = props.ogDescription ?? seo?.ogDescription ?? description;
+const ogImage = abs(props.ogImage ?? seo?.ogImage ?? site.defaultOgImage);
+const ogType = props.ogType ?? seo?.ogType ?? 'website';
+const twitterCard = props.twitterCard ?? seo?.twitterCard ?? 'summary_large_image';
+const robots = props.noindex ? 'noindex, nofollow' : (props.robots ?? seo?.robots ?? 'max-image-preview:large');
+const jsonLd = props.jsonLd ?? seo?.jsonLd ?? [];
+const headerTheme = props.headerTheme ?? cfg?.headerTheme ?? 'light';
+const showContact = props.showContact ?? cfg?.showContact ?? false;
+const showCta = props.showCta ?? cfg?.showCta ?? true;
+
+const alt = alternatePaths(path);
+const alternates = props.alternates ?? [
+  { hreflang: 'en', href: abs(alt.en) },
+  { hreflang: 'es', href: abs(alt.es) },
+  { hreflang: 'x-default', href: abs(alt.en) },
+];
+const copy = t(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={ogTitle} />
+    {ogDescription && <meta property="og:description" content={ogDescription} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:title" content={ogTitle} />
+    {ogDescription && <meta name="twitter:description" content={ogDescription} />}
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="preload" href="/fonts/strong-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />)}
+
+    <slot name="head" />
+  </head>
+  <body class={props.bodyClass} data-header-theme={headerTheme}>
+    <a class="skip-link" href="#main">{copy.a11y.skipToContent}</a>
+    <Header lang={lang} theme={headerTheme} path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+      {showContact && <ContactBlock lang={lang} />}
+    </main>
+    <Footer lang={lang} showCta={showCta} />
+    <script>
+      import '../scripts/appear';
+    </script>
+  </body>
+</html>

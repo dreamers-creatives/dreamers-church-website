@@ -1,0 +1,339 @@
+---
+/**
+ * Fixed site header.
+ *   Desktop (>=1200): logo in a translucent black rounded box on the left;
+ *     white pill nav (CHURCH LIFE v, EVENTS, SPANISH, COLLEGE, RESOURCES v),
+ *     orange VISIT pill, EN | ES pill on the right.
+ *   Tablet (768-1199): same pieces; VISIT + EN|ES wrap under the pill.
+ *   Phone (<768): one dark rounded bar with the logo and a two-line
+ *     hamburger that opens <MobileMenu>.
+ * Dropdowns open on hover, on click/Enter/Space, and close with Escape or
+ * when focus/clicks leave them (src/scripts/header.ts).
+ *
+ * Props:
+ *   lang    'en' (default) | 'es'
+ *   theme   'dark' | 'light' (see src/data/pages.ts); exposed as data-theme
+ *   path    current path for the EN|ES switcher (default Astro.url.pathname)
+ */
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import MobileMenu from './MobileMenu.astro';
+import { mainNav, visitLink, isGroup } from '../data/nav';
+import { localizePath, t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+  theme?: 'dark' | 'light';
+  path?: string;
+}
+const { lang = 'en', theme = 'light', path = Astro.url.pathname } = Astro.props;
+const copy = t(lang);
+const here = path.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+const isCurrent = (href: string) => localizePath(href, lang) === here;
+---
+<header class="site-header" data-theme={theme} data-site-header>
+  <div class="site-header__inner">
+    <div class="site-header__bar">
+      <a class="site-header__logo" href={localizePath('/', lang)} aria-label={copy.a11y.homeLink}>
+        <Logo title="" class="site-header__logo-svg" />
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={copy.a11y.openMenu}
+        data-label-open={copy.a11y.openMenu}
+        data-label-close={copy.a11y.closeMenu}
+        data-menu-toggle
+      >
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+
+    <div class="site-header__end">
+      <nav class="main-nav" aria-label={copy.a11y.mainNav}>
+        <ul class="main-nav__pill" role="list">
+          {mainNav.map((item) =>
+            isGroup(item) ? (
+              <li class="main-nav__item has-dropdown" data-dropdown>
+                <button
+                  class="nav-link"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={`dd-${item.key}`}
+                  data-dropdown-toggle
+                >
+                  <span class="nav-dot" aria-hidden="true"><span></span></span>
+                  <span class="nav-link__text">{copy.nav[item.key]}</span>
+                </button>
+                <ul class="dropdown" id={`dd-${item.key}`} role="list">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        class="nav-link"
+                        href={localizePath(child.href, lang)}
+                        target={child.external ? '_blank' : undefined}
+                        rel={child.external ? 'noopener' : undefined}
+                        aria-current={isCurrent(child.href) ? 'page' : undefined}
+                      >
+                        <span class="nav-dot" aria-hidden="true"><span></span></span>
+                        <span class="nav-link__text">{copy.nav[child.key]}</span>
+                        {child.external && <span class="visually-hidden"> {copy.a11y.opensNewTab}</span>}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li class="main-nav__item">
+                <a
+                  class="nav-link"
+                  href={localizePath(item.href, lang)}
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
+                >
+                  <span class="nav-dot" aria-hidden="true"><span></span></span>
+                  <span class="nav-link__text">{copy.nav[item.key]}</span>
+                </a>
+              </li>
+            ),
+          )}
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <Button href={visitLink.href} lang={lang} class="site-header__visit">{copy.nav[visitLink.key]}</Button>
+        <LanguageSwitcher lang={lang} path={path} />
+      </div>
+    </div>
+  </div>
+
+  <MobileMenu lang={lang} path={path} />
+</header>
+
+<script>
+  import '../scripts/header';
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    padding: var(--header-pad);
+    pointer-events: none; /* let clicks through the empty band; children re-enable */
+  }
+  .site-header__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+  .site-header__inner > * {
+    pointer-events: auto;
+  }
+
+  /* Logo box: rgba(0,0,0,.8) + blur, 12px radius, 10/22 padding, 69px tall */
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 69px;
+    padding: 10px 22px;
+    border-radius: var(--radius-logo);
+    background: rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .site-header__logo {
+    display: block;
+    border-radius: 4px;
+  }
+  .site-header__logo :global(.site-header__logo-svg) {
+    width: 145px;
+  }
+
+  .site-header__end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* White pill: 48px tall, padding 11/30/11/20, 30px between items */
+  .main-nav__pill {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    padding: 11px 30px 11px 20px;
+    list-style: none;
+    border-radius: var(--radius-round);
+    background: var(--c-white);
+  }
+  .main-nav__item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 25.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+  /* 13px wrapper; 3px dot on the right that stretches into a 13px dash on hover */
+  .nav-dot {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+  .nav-dot > span {
+    width: 3px;
+    height: 3px;
+    border-radius: 20px;
+    background: currentColor;
+    transition: width 0.3s var(--ease-out);
+  }
+  .nav-link:hover,
+  .nav-link[aria-expanded='true'],
+  .nav-link[aria-current='page'],
+  .has-dropdown:hover > .nav-link {
+    color: var(--c-orange);
+  }
+  .nav-link:hover .nav-dot > span,
+  .nav-link[aria-expanded='true'] .nav-dot > span,
+  .has-dropdown:hover > .nav-link .nav-dot > span {
+    width: 13px;
+  }
+
+  /* Dropdown: white card under the item */
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 13px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: max-content;
+    margin: 0;
+    padding: 20px 30px 20px 20px;
+    list-style: none;
+    border-radius: 8px;
+    background: var(--c-white);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  /* invisible bridge so the pointer can travel from the item to the menu */
+  .dropdown::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+  }
+  .has-dropdown > [aria-expanded='true'] + .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+  }
+  @media (hover: hover) {
+    .has-dropdown:not([data-hover-suppressed]):hover > .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+    }
+  }
+
+  /* Hamburger: phone only */
+  .menu-toggle {
+    display: none;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .menu-toggle__line {
+    position: absolute;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-white);
+    transition: transform 0.3s var(--ease-out), top 0.3s var(--ease-out);
+  }
+  .menu-toggle__line:first-child { top: 12px; }
+  .menu-toggle__line:last-child { top: 26px; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__line:first-child {
+    top: 19px;
+    transform: rotate(45deg) scaleX(0.9);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__line:last-child {
+    top: 19px;
+    transform: rotate(-45deg) scaleX(0.9);
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1199.98px) {
+    .site-header__inner {
+      align-items: flex-start;
+    }
+    .site-header__end {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .main-nav__pill {
+      gap: 20px;
+    }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 767.98px) {
+    .site-header__inner {
+      display: block;
+    }
+    .site-header__bar {
+      height: 60px;
+      padding: 10px 22px;
+    }
+    .site-header__logo :global(.site-header__logo-svg) {
+      width: 116px;
+    }
+    .site-header__end {
+      display: none;
+    }
+    .menu-toggle {
+      display: block;
+    }
+  }
+</style>

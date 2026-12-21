@@ -1,0 +1,53 @@
+---
+/**
+ * Endless horizontal ticker (CSS animation, no JS). Pass the items as children;
+ * they are rendered twice (the copy is aria-hidden) and slide left forever.
+ *
+ * Props:
+ *   duration   seconds for one loop (default 30)
+ *   gap        space between items, CSS length (default '30px')
+ *   reverse    slide to the right instead
+ *   pauseOnHover
+ *   align      align-items for the row (default 'center'; 'flex-end' to
+ *              bottom-align items of different heights)
+ *   label      accessible label for the region (optional)
+ *   class
+ *
+ * Example (the home page orange word band):
+ *   <Ticker class="bg-orange" duration={25}>
+ *     <span class="t-ticker">KNOW GOD</span><span class="t-ticker">•</span> ...
+ *   </Ticker>
+ * With prefers-reduced-motion the ticker stands still.
+ */
+interface Props {
+  duration?: number;
+  gap?: string;
+  reverse?: boolean;
+  pauseOnHover?: boolean;
+  align?: string;
+  label?: string;
+  class?: string;
+}
+const {
+  duration = 30,
+  gap = '30px',
+  reverse = false,
+  pauseOnHover = false,
+  align = 'center',
+  label,
+  class: className,
+} = Astro.props;
+const html = await Astro.slots.render('default');
+---
+<div
+  class:list={['ticker', pauseOnHover && 'ticker--pause', className]}
+  data-direction={reverse ? 'right' : undefined}
+  style={`--ticker-duration:${duration}s;--ticker-gap:${gap};--ticker-align:${align}`}
+  role={label ? 'region' : undefined}
+  aria-label={label}
+>
+  <div class="ticker__track">
+    <div class="ticker__group" set:html={html} />
+    <div class="ticker__group" aria-hidden="true" inert set:html={html} />
+  </div>
+</div>
