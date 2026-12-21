@@ -1,29 +1,159 @@
 ---
 /**
- * /preview-day — PLACEHOLDER. Page builders: replace the TODO section with the real
- * sections. SEO, header theme and the contact block / CTA band / footer come
- * from BaseLayout via page="/preview-day" (src/data/seo.ts, src/data/pages.ts).
- *
- * Reference: capture/content/preview-day.json (+ .interactions.json, .mobile.json),
- * capture/pages/preview-day.html, capture/screenshots/preview-day-desktop.png / -mobile.png.
+ * /preview-day — Bible College Preview Day. Rebuilt from the live Framer page
+ * captured 21 Dec 2026: capture/content/preview-day.json (+ .mobile.json),
+ * capture/pages/preview-day.html, capture/screenshots/preview-day-*.png.
  * Compare: node scripts/compare.mjs /preview-day
+ *
+ * DATE MISMATCH ON THE LIVE SITE: desktop says "FEB 15, 9:00 AM - 3:00 PM",
+ * the phone layout says "NOVEMBER 23RD, 9:00 AM - 3:00 PM" (an old date left
+ * in Framer's mobile variant). We show the desktop text on every screen size;
+ * it also matches the Event JSON-LD in src/data/seo.ts (2027-02-15). Change
+ * `dateLine` below if the date changes (and the JSON-LD + meta description).
+ *
+ * Links, as on the live site:
+ *  - Both "INQUIRE ABOUT PREVIEW DAY" buttons open the Populi online
+ *    application form (`applyHref`).
+ *  - Clicking anywhere else in the "Register to Visit" block opens a Populi
+ *    inquiry form (`inquiryHref`, new tab). We keep that with a stretched link
+ *    on the heading instead of wrapping the whole block (and its button) in
+ *    one <a>, which would nest links.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Img from '../components/Img.astro';
+
+const dateLine = 'EXPERIENCE A DAY WITH US! FEB 15, 9:00 AM - 3:00 PM';
+const applyHref =
+  'https://dreamers.populiweb.com/router/admissions/onlineapplications/index?application_form=7';
+const inquiryHref =
+  'https://dreamers.populiweb.com/router/admissions/onlineinquiries/respond/1/be1aa670551ef7f7b08f9173b03d5261';
 ---
 <BaseLayout page="/preview-day">
-  <section class="section bg-page todo-hero">
-    <div class="container">
-      <p class="t-label c-orange">TODO: build this page</p>
-      <h1 class="t-h1 c-navy">PREVIEW COLLEGE</h1>
+  <!-- ============ HERO ============ -->
+  <section class="section bg-page pd-hero">
+    <div class="container pd-hero__grid">
+      <div class="pd-hero__text">
+        <h1 class="t-h1 pd-hero__title">
+          <span class="c-orange" data-appear>PREVIEW</span>
+          <span class="c-navy" data-appear style="--appear-delay: .1s">COLLEGE</span>
+        </h1>
+        <p class="pd-hero__date" data-appear style="--appear-delay: .2s">{dateLine}</p>
+        <div data-appear style="--appear-delay: .3s">
+          <Button href={applyHref}>INQUIRE ABOUT PREVIEW DAY</Button>
+        </div>
+      </div>
+      <div class="pd-hero__media" data-appear="fade">
+        <Img
+          name="rqcyDVBRSpJbUkPJ6rLOYcIKkac.webp"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1200px) 575px, (min-width: 768px) 45vw, calc(100vw - 40px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTER ============ -->
+  <section class="section bg-white pd-register">
+    <div class="container pd-register__card">
+      <h2 class="t-h2 c-orange pd-register__title" data-appear>
+        <a class="pd-register__link" href={inquiryHref} target="_blank" rel="noopener">
+          <span class="c-navy">Register to Visit</span> our Bible College Preview Day
+        </a>
+      </h2>
+      <div class="t-label pd-register__body" data-appear>
+        <p>
+          Dreamer’s Bible College Preview Day is an open invitation to step into what God may be stirring in you. We are opening our doors for a full-day experience designed to give you a real glimpse of Bible College life. You will sit in on classes, meet our teachers, connect with current students, and spend time with our leadership team. This is a space to ask questions, listen closely, and discern what the Lord might be calling you toward in this season.
+        </p>
+        <p>
+          This event is completely free and open to anyone age 16 and up who is interested in growing deeper in Scripture, calling, and community. You will also receive a swag bag as our way of saying thanks for coming. Registration is required, and space is limited, so be sure to save your spot. We believe this day could be a meaningful step for many, and we would love to experience it with you.
+        </p>
+      </div>
+      <div class="pd-register__cta">
+        <Button href={applyHref}>INQUIRE ABOUT PREVIEW DAY</Button>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .todo-hero {
-    padding: 200px 0 120px;
+  .pd-hero {
+    padding: 215px 0 130px;
   }
-  .todo-hero h1 {
-    overflow-wrap: anywhere;
+  .pd-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 575px;
+    align-items: center;
+    gap: 40px;
+  }
+  .pd-hero__title span {
+    display: block;
+  }
+  .pd-hero__date {
+    margin: 30px 0 10px;
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: 22px;
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    color: var(--c-navy);
+  }
+  .pd-hero__media :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .pd-register {
+    padding: 130px 0 120px;
+  }
+  .pd-register__card {
+    position: relative;
+  }
+  .pd-register__title {
+    max-width: 720px;
+  }
+  .pd-register__link {
+    color: inherit;
+  }
+  /* Stretched link: the whole block opens the inquiry form, like the live site. */
+  .pd-register__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .pd-register__link:focus-visible {
+    outline: none;
+  }
+  .pd-register__link:focus-visible::after {
+    outline: 2px solid var(--c-orange);
+    outline-offset: 8px;
+  }
+  .pd-register__body {
+    margin-top: 60px;
+    color: var(--c-black);
+  }
+  .pd-register__body p + p {
+    margin-top: 28px;
+  }
+  .pd-register__cta {
+    position: relative;
+    z-index: 2;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 1199.98px) {
+    .pd-hero__grid { grid-template-columns: 1fr 45%; }
+  }
+
+  @media (max-width: 767.98px) {
+    .pd-hero { padding: 120px 0 60px; }
+    .pd-hero__grid { grid-template-columns: 1fr; gap: 40px; }
+    .pd-hero__date { margin: 16px 0 10px; font-size: 18px; }
+    .pd-register { padding: 60px 0 60px; }
+    .pd-register__body { margin-top: 30px; }
+    .pd-register__cta { margin-top: 40px; }
   }
 </style>
