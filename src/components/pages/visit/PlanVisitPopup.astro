@@ -11,6 +11,10 @@
  * every page load. To remove it, delete <PlanVisitPopup /> from
  * src/pages/visit.astro.
  *
+ * `pausedUntil` keeps it off until that moment (checked in the visitor's
+ * browser, so it comes back by itself). Paused for the single 10:30 service on
+ * Dec 27, 2026, because the buttons offer the usual two service times.
+ *
  * Wording (title, text, button labels) is in src/i18n/pages/visit.ts
  * (`popup`); /es/visit shows the same pop-up in Spanish with the same
  * VisitorReach links (Google Ads conversion tracking listens for clicks on
@@ -27,6 +31,7 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const copy = t(lang);
 const p = visitCopy[lang].popup;
+const pausedUntil = '2026-12-27T12:00:00-06:00';
 const serviceForm =
   'https://visitorform.visitorreach.com/?account_number=VR01&group_id=57f6b78c-07b6-4480-b09f-539071713637&form_id=pSyMFpFw';
 const buttons = [
@@ -34,7 +39,7 @@ const buttons = [
   { label: p.late, href: serviceForm },
 ];
 ---
-<dialog class="pyv" aria-labelledby="pyv-heading" data-pyv>
+<dialog class="pyv" aria-labelledby="pyv-heading" data-pyv data-paused-until={pausedUntil}>
   <form method="dialog" class="pyv__close-form">
     <button type="submit" class="pyv__close" aria-label={copy.a11y.close}>×</button>
   </form>
@@ -60,7 +65,8 @@ const buttons = [
     const open = () => {
       if (!dlg.open) dlg.showModal();
     };
-    window.setTimeout(() => {
+    const paused = Date.now() < Date.parse(dlg.dataset.pausedUntil ?? '');
+    if (!paused) window.setTimeout(() => {
       // One pop-up at a time: wait for the site-wide reminder to be closed.
       const notice = document.querySelector<HTMLDialogElement>('[data-notice][open]');
       if (notice) notice.addEventListener('close', open, { once: true });
