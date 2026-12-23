@@ -5,18 +5,14 @@
  * capture/content/prayer-and-fasting*.json, capture/screenshots/prayer-and-fasting-*.png.
  * Compare: node scripts/compare.mjs /prayer-and-fasting
  *
- * Sections: cream hero (title + praying-hands arch) -> black block (sign-up
- * for the 21 days + "Dreamer's Church prayer for you") -> white "Prayer
+ * Sections: cream hero (title + praying-hands arch) -> black block (the
+ * Daniel fast + "Dreamer's Church prayer for you") -> white "Prayer
  * Resources" (intro, photo + text, four fast types). Contact block, CTA band
  * and footer come from BaseLayout.
  *
- * SIGN-UP LINK: the Typeform URL is copied exactly from the live page. Its
- * query string ends in "typeform-source=dreamerschurch.snappages.site"; that
- * is only a tracking label for Typeform (nothing is loaded from SnapPages),
- * but it does show up in a `grep snappages dist` check.
- *
- * The dates in the copy ("Monday, January 5th", "January 1st-February 9th")
- * and the "year year" typo are exactly as on the live site.
+ * Updated Dec 2026 for the Daniel fast of January 4-17, 2027. The earlier
+ * version (21 Days of Prayer and Fasting, with a Typeform sign-up for daily
+ * videos) is in the git history before this change.
  *
  * The page itself is src/components/pages/prayer-and-fasting/PrayerAndFastingPage.astro
  * (shared with /es/prayer-and-fasting; wording in src/i18n/pages/prayer-and-fasting.ts).

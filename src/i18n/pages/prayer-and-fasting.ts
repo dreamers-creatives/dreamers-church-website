@@ -13,14 +13,14 @@ const en = {
   heroB: 'FASTING',
   heroAlt: 'Hands folded in prayer',
   /** heading: signA + orange signB + signC */
-  signA: 'Sign up for 21 Days of ',
-  signB: 'OVERFLOWING',
-  signC: ' Prayer and Fasting.',
-  signBtn: 'Sign Up For Daily videos',
+  signA: 'Join us for the ',
+  signB: 'DANIEL FAST',
+  signC: ', January\u00a04–17.',
   /** paragraph: aboutA <br /> aboutB */
   aboutA:
-    'Every day, we’ll send you a text with a daily declaration and a link to a short, 3-minute YouTube video you can watch. Together, we’re going on a journey to learn what it looks like to live in God’s overflow. Each week will have a specific focus to help us as a faith community take one daily step forward into Kingdom Overflow.',
-  aboutB: 'Sign up today, and we’ll send you the first video on Monday, January 5th.',
+    'From Monday, January 4 to Sunday, January 17, we’re setting aside meats, sweets, and treats as a church family to press into prayer and the Word. Plan your time with God each day, and come ready to hear from Him.',
+  aboutB:
+    'Read through the Gospels with us in the pursueGod Bible app, one chapter a day. Not sure what to eat? Download our simple food guide.',
   /** heading: orange prayerA + white prayerB */
   prayerA: "DREAMER'S CHURCH",
   prayerB: ' PRAYER FOR YOU',
@@ -30,11 +30,11 @@ const en = {
   verseRef: ' (Ephesians 3:16-19 NIV)',
   resTitle: 'Prayer Resources',
   resIntro:
-    'If you sense God has more for your life, joining us for 21 Days of Fasting & Prayer is a great place to start believing Him for all that He has for you. As you are intentional about seeking Him first, He will move on your behalf like never before. You will start to see the power of prayer impact your relationships, work, family, church, and every area of your life.',
-  forYou: '21 Days of Prayer and Fasting is For You!',
+    'If you sense God has more for your life, joining us for the Daniel Fast is a great place to start believing Him for all that He has for you. As you are intentional about seeking Him first, He will move on your behalf like never before. You will start to see the power of prayer impact your relationships, work, family, church, and every area of your life.',
+  forYou: 'The Daniel Fast is For You!',
   resImgAlt: 'Hands clasped in prayer on a wooden pew',
   season:
-    "At Dreamer's Church, we encourage prayer fasting to kick off each year year. This is part of a season of focused prayer as a church family. As a church we will be praying and fasting together January 1st-February 9th. Whether you're doing the Liquid fast, Daniel Fast, or a different type of fast, we would love for you to be part of prayer and fasting in some way.",
+    'At Dreamer’s Church, we encourage prayer and fasting to kick off each year. This is part of a season of focused prayer as a church family. This year, we’re doing a Daniel Fast together from January 4 to 17. If a Daniel Fast isn’t the right fit for you, choose another type of fast below. We would love for you to be part of prayer and fasting in some way.',
   typesTitle: 'TYPES OF FAST',
   types:
     'Your personal fast should present a level of challenge, but it is very important to know your body, and your options, and most importantly, to seek God in prayer and follow what the Holy Spirit leads you to do.',
@@ -50,13 +50,13 @@ const es: Widen<typeof en> = {
   heroA: 'ORACIÓN Y',
   heroB: 'AYUNO',
   heroAlt: 'Manos juntas en oración',
-  signA: 'Inscríbete en 21 días de oración y ayuno ',
-  signB: 'OVERFLOWING',
-  signC: '.',
-  signBtn: 'Recibe los videos diarios',
+  signA: 'Únete al ',
+  signB: 'AYUNO DE DANIEL',
+  signC: ', del 4 al 17 de enero.',
   aboutA:
-    'Cada día te enviaremos un mensaje de texto con una declaración diaria y un enlace a un video corto de YouTube, de 3 minutos. Juntos emprenderemos un camino para aprender cómo es vivir en la abundancia desbordante de Dios. Cada semana tendrá un enfoque específico para ayudarnos, como familia de fe, a dar cada día un paso hacia la abundancia desbordante del Reino.',
-  aboutB: 'Inscríbete hoy y te enviaremos el primer video el lunes 5 de enero.',
+    'Del lunes 4 al domingo 17 de enero dejaremos a un lado las carnes, los dulces y las golosinas como familia de la iglesia, para profundizar en la oración y en la Palabra. Planea tu tiempo con Dios cada día y ven con el corazón listo para escuchar su voz.',
+  aboutB:
+    'Lee los Evangelios con nosotros en la app bíblica pursueGod, un capítulo al día. ¿No sabes qué comer? Descarga nuestra sencilla guía de alimentos.',
   prayerA: "DREAMER'S CHURCH",
   prayerB: ' ORA POR TI',
   verse:
@@ -64,11 +64,11 @@ const es: Widen<typeof en> = {
   verseRef: ' (Efesios 3:16-19 RVR1960)',
   resTitle: 'Recursos de oración',
   resIntro:
-    'Si sientes que Dios tiene más para tu vida, acompañarnos en los 21 días de ayuno y oración es un gran lugar para comenzar a creerle por todo lo que Él tiene para ti. Al buscarle primero de manera intencional, Él se moverá a tu favor como nunca antes. Comenzarás a ver el poder de la oración impactar tus relaciones, tu trabajo, tu familia, tu iglesia y cada área de tu vida.',
-  forYou: '¡Los 21 días de oración y ayuno son para ti!',
+    'Si sientes que Dios tiene más para tu vida, acompañarnos en el ayuno de Daniel es un gran lugar para comenzar a creerle por todo lo que Él tiene para ti. Al buscarle primero de manera intencional, Él se moverá a tu favor como nunca antes. Comenzarás a ver el poder de la oración impactar tus relaciones, tu trabajo, tu familia, tu iglesia y cada área de tu vida.',
+  forYou: '¡El ayuno de Daniel es para ti!',
   resImgAlt: 'Manos entrelazadas en oración sobre una banca de madera',
   season:
-    "En Dreamer's Church animamos a orar y ayunar para comenzar cada año. Es parte de una temporada de oración enfocada como familia de la iglesia. Como iglesia, estaremos orando y ayunando juntos del 1 de enero al 9 de febrero. Ya sea que hagas el ayuno de líquidos, el ayuno de Daniel u otro tipo de ayuno, nos encantaría que fueras parte de la oración y el ayuno de alguna manera.",
+    'En Dreamer’s Church animamos a orar y ayunar para comenzar cada año. Es parte de una temporada de oración enfocada como familia de la iglesia. Este año haremos juntos un ayuno de Daniel del 4 al 17 de enero. Si el ayuno de Daniel no es lo más adecuado para ti, elige otro de los tipos de ayuno que aparecen abajo. Nos encantaría que fueras parte de la oración y el ayuno de alguna manera.',
   typesTitle: 'TIPOS DE AYUNO',
   types:
     'Tu ayuno personal debe representar un reto, pero es muy importante que conozcas tu cuerpo y tus opciones y, sobre todo, que busques a Dios en oración y sigas lo que el Espíritu Santo te guíe a hacer.',
