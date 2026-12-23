@@ -112,9 +112,9 @@ export const contactForm: {
 
 /**
  * Black "READY TO / dream / AGAIN?" band above the footer.
- * Same as live: PLAN YOUR VISIT links to "/" (the home page). That is probably
- * a Framer mistake and should likely be '/visit'; waiting on the pastor.
+ * PLAN YOUR VISIT goes to /visit, where the counted "Plan your visit" buttons
+ * are. (Live Framer site linked to "/"; pastor approved the change 23 Dec 2026.)
  */
 export const ctaBand = {
-  buttonHref: '/', // probably should be '/visit' (see note above)
+  buttonHref: '/visit',
 } as const;
