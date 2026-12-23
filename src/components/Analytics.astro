@@ -8,8 +8,15 @@
  *
  *   - Google Analytics 4: G-X75GCHGK31
  *   - Google Ads: AW-621697054, with two click conversions (same triggers as live):
- *       AW-621697054/cS6iCJDNmsAdEJ6wuagC  click on a visitorform.visitorreach.com link
- *                                          (the /visit "Plan your visit" pop-up buttons)
+ *       AW-621697054/cS6iCJDNmsAdEJ6wuagC  "Plan your visit" (Church - Plan Your Visit click):
+ *                                          click on a visitorform.visitorreach.com link
+ *                                          (the /visit pop-up buttons), click on the
+ *                                          home page's Plan-your-visit Typeform link
+ *                                          (form pSyMFpFw), or a submitted Spanish
+ *                                          visit Typeform on /spanish (form hVfNGib7,
+ *                                          embed id 17440653035759024).
+ *                                          Pastor's decision, 23 Dec 2026: count every
+ *                                          Plan Your Visit button for the Ad Grant.
  *       AW-621697054/K9AfCPGDhrYdEJ6wuagC  click on a dreamersbiblecollege.com or
  *                                          populiweb.com link (college applications)
  *   - Meta (Facebook) pixels: 701863138558034 (PageView) and 1477609587628480
@@ -61,9 +68,12 @@ fbq('track', 'PageView');
 <!-- OpenAI pixel -->
 <script is:inline>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"CApgndidrAC77B7xrkck3g",debug:false});</script>
 
-<!-- Google Ads AW-621697054 + conversion: click on a VisitorReach (Plan your visit) link -->
+<!-- Google Ads AW-621697054 + conversion: click on a VisitorReach or home-page Typeform (Plan your visit) link -->
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=AW-621697054"></script>
-<script is:inline>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-621697054'); document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="visitorform.visitorreach.com"]'); if (a && typeof gtag === 'function') { gtag('event', 'conversion', { 'send_to': 'AW-621697054/cS6iCJDNmsAdEJ6wuagC' }); } }, true);</script>
+<script is:inline>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-621697054'); document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="visitorform.visitorreach.com"], a[href*="typeform.com/to/pSyMFpFw"]'); if (a && typeof gtag === 'function') { gtag('event', 'conversion', { 'send_to': 'AW-621697054/cS6iCJDNmsAdEJ6wuagC' }); } }, true);</script>
+
+<!-- Google Ads conversion: Spanish "plan your visit" Typeform on /spanish submitted (counts as Plan your visit) -->
+<script is:inline>(function(){var fired=false;window.addEventListener('message',function(e){try{if(fired||!e.origin||e.origin.indexOf('typeform.com')<0||!e.data||e.data.type!=='form-submit'||String(e.data.embedId)!=='17440653035759024'||typeof gtag!=='function')return;fired=true;gtag('event','conversion',{'send_to':'AW-621697054/cS6iCJDNmsAdEJ6wuagC'})}catch(x){}})})();</script>
 
 <!-- Google Ads conversion: click on a Bible College application link -->
 <script is:inline>document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="dreamersbiblecollege.com"], a[href*="populiweb.com"]'); if (a && typeof gtag === 'function') { gtag('event', 'conversion', { 'send_to': 'AW-621697054/K9AfCPGDhrYdEJ6wuagC' }); } }, true);</script>
