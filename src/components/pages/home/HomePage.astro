@@ -67,7 +67,6 @@ const events = upcomingEvents.map((e) => {
   return {
     ...l,
     text: l.summary ?? l.description,
-    button: l.button && { href: e.button!.href, label: l.button.label },
   };
 });
 
@@ -298,10 +297,13 @@ const heroLetters = c.hero.lines.map((line) => ({
             <div class="event__meta">
               <h3 class="t-card-title event__title">{e.title}</h3>
               <p class="t-body t-body-grey event__date">
-                <time datetime={e.date}>{formatEventDate(e.date, 'long', c.events.dateLocale)}</time>
+                <time datetime={e.date}>{formatEventDate(e.date, 'long', c.events.dateLocale, e.endDate)}</time>
               </p>
               {e.button && (
                 <Button href={e.button.href} variant="black" class="event__btn" lang={lang}>{e.button.label}</Button>
+              )}
+              {e.button2 && (
+                <Button href={e.button2.href} variant="orange" class="event__btn" lang={lang}>{e.button2.label}</Button>
               )}
             </div>
             <div class="event__media">
@@ -767,6 +769,9 @@ const heroLetters = c.hero.lines.map((line) => ({
   .event__date {
     margin: 50px 0 25px;
     font-size: 15px;
+  }
+  .event__meta :global(.event__btn + .event__btn) {
+    margin-top: 12px;
   }
   .event__media :global(.event__img) {
     width: 100%;

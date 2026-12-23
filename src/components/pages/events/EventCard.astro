@@ -63,7 +63,7 @@ const paragraphs = (e.description ?? '')
         sizes="(min-width: 1200px) 832px, (min-width: 768px) 60vw, calc(100vw - 80px)"
       />
     )}
-    <p class="ev-card__date"><time datetime={e.date}>{formatEventDate(e.date, 'short', dateLocale(lang))}</time></p>
+    <p class="ev-card__date"><time datetime={e.date}>{formatEventDate(e.date, 'short', dateLocale(lang), e.endDate)}</time></p>
   </div>
   <div class="ev-card__body">
     <H class="ev-card__title">{e.title}</H>
@@ -72,6 +72,9 @@ const paragraphs = (e.description ?? '')
     </div>
     {e.button && (
       <Button href={e.button.href} variant="black" class="ev-card__btn" lang={lang}>{e.button.label}</Button>
+    )}
+    {e.button2 && (
+      <Button href={e.button2.href} variant="orange" class="ev-card__btn" lang={lang}>{e.button2.label}</Button>
     )}
   </div>
 </article>

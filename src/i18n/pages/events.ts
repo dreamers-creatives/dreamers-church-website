@@ -34,11 +34,13 @@ export const eventsCopy: Record<Lang, Widen<typeof en>> = { en, es };
  */
 export const eventBold: Record<Lang, Record<string, string[]>> = {
   en: {
+    'daniel-fast-2027-01': ['January 4 to 17', 'one chapter a day'],
     'worship-prophetic-night-2027-01': ['Jerushah Tanner and Patrick Kiteley'],
     'small-groups-sign-up-2027': ['Small Groups are going', 'There’s a place for you.'],
     'youth-summer-camp-2027': ["Dreamer's Youth Camp 2027 is going to be Amazing!"],
   },
   es: {
+    'daniel-fast-2027-01': ['Del 4 al 17 de enero', 'un capítulo al día'],
     'worship-prophetic-night-2027-01': ['Jerushah Tanner y Patrick Kiteley'],
     'small-groups-sign-up-2027': ['Los grupos pequeños ya están en marcha', 'Hay un lugar para ti.'],
     'youth-summer-camp-2027': ["¡El campamento de jóvenes 2027 de Dreamer's va a estar increíble!"],

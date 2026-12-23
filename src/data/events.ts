@@ -28,7 +28,11 @@ export interface ChurchEvent {
   title: string;
   /** ISO date (YYYY-MM-DD), local Austin date of the event */
   date: string;
+  /** Last day (YYYY-MM-DD) of an event that runs several days; shown as "Jan 4 – 17, 2027" */
+  endDate?: string;
   button?: { label: string; href: string };
+  /** Optional second button, shown after `button` */
+  button2?: { label: string; href: string };
   /** Filename in src/assets/images/ (use img() from src/lib/images.ts) */
   image?: string;
   imageAlt?: string;
@@ -44,8 +48,12 @@ export interface ChurchEvent {
 
 export interface EventTranslation {
   title?: string;
-  /** Spanish label for `button` (same link) */
+  /** Spanish label for `button` (same link unless `buttonHref` is set) */
   buttonLabel?: string;
+  /** Different link for `button` on the Spanish page (e.g. a Spanish PDF) */
+  buttonHref?: string;
+  /** Spanish label for `button2` (same link) */
+  button2Label?: string;
   imageAlt?: string;
   description?: string;
   summary?: string;
@@ -88,6 +96,28 @@ export const events: ChurchEvent[] = [
       imageAlt: "Domingo de bautismos en agua",
       description: "¡Estamos viendo a tantas personas dar el siguiente paso en su camino de fe! ¿Ya te bautizaste en agua? Inscríbete hoy y nuestro equipo se comunicará contigo para responder todas tus preguntas.\n\nEl bautismo en agua simboliza tu declaración pública de fe. Es un paso transformador en tu camino espiritual, que marca un nuevo capítulo en tu vida, rodeado de una comunidad que te apoya y te levanta.",
       summary: "El bautismo en agua simboliza tu declaración pública de fe.",
+    },
+  },
+  {
+    id: "daniel-fast-2027-01",
+    status: 'upcoming',
+    title: "All-Church Daniel Fast",
+    date: "2027-01-04",
+    endDate: "2027-01-17",
+    button: { label: "Download Food Guide", href: "/files/Daniel-Fast-Food-Guide.pdf" },
+    button2: { label: "Get the pursueGod App", href: "https://www.pursuegod.com" },
+    image: "daniel-fast-2027.webp",
+    imageAlt: "All-Church Daniel Fast, January 4 to 17: prayer, the Word, together",
+    description: "Let’s seek God together as a church family! From January 4 to 17, we’re setting aside meats, sweets, and treats for a Daniel Fast, and making more room for prayer and the Word.\n\nPlan your time with God each day, and come ready to hear from Him.\n\nRead along with us in the pursueGod Bible app, too! We’re going through the Gospels together, one chapter a day.\n\nNot sure what to eat? Download our simple food guide.",
+    summary: "We’re setting aside meats, sweets, and treats to seek God together in prayer and the Word. Read through the Gospels with us, one chapter a day, and come ready to hear from Him.",
+    es: {
+      title: "Ayuno de Daniel de toda la iglesia",
+      buttonLabel: "Descarga la guía",
+      buttonHref: "/files/Guia-de-alimentos-Ayuno-de-Daniel.pdf",
+      button2Label: "Descarga pursueGod",
+      imageAlt: "Ayuno de Daniel de toda la iglesia, del 4 al 17 de enero: oración, la Palabra, juntos",
+      description: "¡Busquemos a Dios juntos como familia de la iglesia! Del 4 al 17 de enero dejaremos a un lado las carnes, los dulces y las golosinas en un ayuno de Daniel, para dar más espacio a la oración y a la Palabra.\n\nPlanea tu tiempo con Dios cada día y ven con el corazón listo para escuchar su voz.\n\n¡Lee con nosotros también en la app bíblica pursueGod! Recorreremos juntos los Evangelios, un capítulo al día.\n\n¿No sabes qué comer? Descarga nuestra sencilla guía de alimentos.",
+      summary: "Dejaremos a un lado las carnes, los dulces y las golosinas para buscar a Dios juntos en oración y en la Palabra. Lee los Evangelios con nosotros, un capítulo al día, con el corazón listo para escuchar su voz.",
     },
   },
   {
@@ -336,10 +366,23 @@ export const pastEvents = events
  * Format an ISO date the two ways the live site does:
  *   'short' -> "Dec 20, 2026"            (/events date tag)
  *   'long'  -> "Sunday, December 20, 2026" (home page cards)
+ * With `endIso` (an event's `endDate`) both give a range without weekdays:
+ * "Jan 4 – 17, 2027" / "January 4 – 17, 2027".
  */
-export function formatEventDate(iso: string, style: 'short' | 'long' = 'short', locale = 'en-US'): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  const date = new Date(Date.UTC(y, m - 1, d, 12));
+export function formatEventDate(iso: string, style: 'short' | 'long' = 'short', locale = 'en-US', endIso?: string): string {
+  const toDate = (s: string) => {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d, 12));
+  };
+  const date = toDate(iso);
+  if (endIso) {
+    return new Intl.DateTimeFormat(locale, {
+      month: style === 'long' ? 'long' : 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).formatRange(date, toDate(endIso));
+  }
   return new Intl.DateTimeFormat(
     locale,
     style === 'long'
@@ -358,7 +401,8 @@ export function localizeEvent(e: ChurchEvent, lang: Lang = 'en'): ChurchEvent {
   return {
     ...e,
     title: t.title ?? e.title,
-    button: e.button && { ...e.button, label: t.buttonLabel ?? e.button.label },
+    button: e.button && { label: t.buttonLabel ?? e.button.label, href: t.buttonHref ?? e.button.href },
+    button2: e.button2 && { ...e.button2, label: t.button2Label ?? e.button2.label },
     imageAlt: t.imageAlt ?? e.imageAlt,
     description: t.description ?? e.description,
     summary: t.summary ?? e.summary,
