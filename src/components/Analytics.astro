@@ -17,6 +17,10 @@
  *                                          embed id 17440653035759024).
  *                                          Pastor's decision, 23 Dec 2026: count every
  *                                          Plan Your Visit button for the Ad Grant.
+ *       AW-621697054/i6D3CKealtMdEJ6wuagC  "Contact form sent" (Contact goal): the
+ *                                          embedded "Send us a message" Typeform
+ *                                          (form C2sqLQIX) is submitted. Pastor's
+ *                                          decision, 23 Dec 2026.
  *       AW-621697054/K9AfCPGDhrYdEJ6wuagC  click on a dreamersbiblecollege.com or
  *                                          populiweb.com link (college applications)
  *   - Meta (Facebook) pixels: 701863138558034 (PageView) and 1477609587628480
@@ -74,6 +78,9 @@ fbq('track', 'PageView');
 
 <!-- Google Ads conversion: Spanish "plan your visit" Typeform on /spanish submitted (counts as Plan your visit) -->
 <script is:inline>(function(){var fired=false;window.addEventListener('message',function(e){try{if(fired||!e.origin||e.origin.indexOf('typeform.com')<0||!e.data||e.data.type!=='form-submit'||String(e.data.embedId)!=='17440653035759024'||typeof gtag!=='function')return;fired=true;gtag('event','conversion',{'send_to':'AW-621697054/cS6iCJDNmsAdEJ6wuagC'})}catch(x){}})})();</script>
+
+<!-- Google Ads conversion: "Send us a message" Typeform (C2sqLQIX) submitted -->
+<script is:inline>(function(){var fired=false;window.addEventListener('message',function(e){try{if(fired||!e.origin||e.origin.indexOf('typeform.com')<0||!e.data||e.data.type!=='form-submit'||typeof gtag!=='function')return;var f=document.querySelectorAll('iframe[src*="C2sqLQIX"]'),ok=false;for(var i=0;i<f.length;i++){if(f[i].contentWindow===e.source){ok=true;break;}}if(!ok)return;fired=true;gtag('event','conversion',{'send_to':'AW-621697054/i6D3CKealtMdEJ6wuagC'})}catch(x){}})})();</script>
 
 <!-- Google Ads conversion: click on a Bible College application link -->
 <script is:inline>document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="dreamersbiblecollege.com"], a[href*="populiweb.com"]'); if (a && typeof gtag === 'function') { gtag('event', 'conversion', { 'send_to': 'AW-621697054/K9AfCPGDhrYdEJ6wuagC' }); } }, true);</script>
