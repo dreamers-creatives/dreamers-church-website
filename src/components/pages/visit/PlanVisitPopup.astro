@@ -57,8 +57,14 @@ const buttons = [
       if (!inside) dlg.close();
     });
     // Open after first paint, like the live snippet (which runs after load).
-    window.setTimeout(() => {
+    const open = () => {
       if (!dlg.open) dlg.showModal();
+    };
+    window.setTimeout(() => {
+      // One pop-up at a time: wait for the site-wide reminder to be closed.
+      const notice = document.querySelector<HTMLDialogElement>('[data-notice][open]');
+      if (notice) notice.addEventListener('close', open, { once: true });
+      else open();
     }, 400);
   }
 </script>

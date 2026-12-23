@@ -1,0 +1,152 @@
+---
+/**
+ * Site-wide reminder pop-up that ends by itself at `endsAt`.
+ *
+ * Shown on every page (BaseLayout), English and Spanish. The end time is
+ * checked in the visitor's browser, so it stops on time without a new deploy;
+ * builds made after `endsAt` leave it out completely. Once closed it stays
+ * closed for the rest of that browser session (that tab).
+ *
+ * To reuse it: change `id`, `endsAt` and the wording. `endsAt` needs the
+ * Austin UTC offset: -06:00 in winter (CST), -05:00 in summer (CDT).
+ * On /visit, PlanVisitPopup waits until this one is closed.
+ *
+ * Props: lang (default 'en').
+ */
+import Button from './Button.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+
+const id = 'sweatpants-sunday-2026-12-27';
+const endsAt = '2026-12-27T12:00:00-06:00';
+const wording = {
+  en: {
+    label: 'Reminder:',
+    title: 'Sweatpants Sunday',
+    text: 'One service this Sunday at 10:30 AM',
+    button: 'GOT IT',
+  },
+  es: {
+    label: 'Recordatorio:',
+    title: 'Sweatpants Sunday',
+    text: 'Un solo servicio este domingo a las 10:30 AM',
+    button: 'ENTENDIDO',
+  },
+}[lang];
+const active = Date.now() < Date.parse(endsAt);
+---
+{active && (
+  <dialog class="notice" aria-labelledby="notice-heading" aria-describedby="notice-text" data-notice={id} data-ends-at={endsAt}>
+    <form method="dialog">
+      <button type="submit" class="notice__close" aria-label={t(lang).a11y.close}>×</button>
+      <h2 id="notice-heading" class="notice__heading" tabindex="-1" autofocus>
+        <span class="notice__label">{wording.label}</span>
+        <span class="notice__title">{wording.title}</span>
+      </h2>
+      <p id="notice-text" class="notice__text">{wording.text}</p>
+      <Button type="submit">{wording.button}</Button>
+    </form>
+  </dialog>
+)}
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-notice]');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const key = `notice-closed:${dlg.dataset.notice}`;
+    const endsAt = Date.parse(dlg.dataset.endsAt ?? '');
+    // Storage can be blocked (private mode); the pop-up then shows on each page.
+    const wasClosed = () => {
+      try {
+        return sessionStorage.getItem(key) === '1';
+      } catch {
+        return false;
+      }
+    };
+    dlg.addEventListener('close', () => {
+      try {
+        sessionStorage.setItem(key, '1');
+      } catch {}
+    });
+    dlg.addEventListener('click', (e) => {
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
+    });
+    if (Date.now() < endsAt && !wasClosed()) {
+      // Before PlanVisitPopup's 400ms, so that one can queue behind this.
+      window.setTimeout(() => dlg.showModal(), 200);
+    }
+  }
+</script>
+
+<style>
+  .notice {
+    width: calc(100% - 40px);
+    max-width: 520px;
+    padding: 48px 32px 40px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--c-cream);
+    color: var(--c-navy);
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .notice::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .notice__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font-size: 28px;
+    line-height: 44px;
+    cursor: pointer;
+  }
+  .notice__heading {
+    font-weight: 400;
+  }
+  .notice__heading:focus {
+    outline: none;
+  }
+  .notice__label {
+    display: block;
+    margin-bottom: 12px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .notice__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 60px;
+    line-height: 1;
+    text-transform: var(--display-case);
+    color: var(--c-orange);
+  }
+  .notice__text {
+    margin: 20px 0 28px;
+    text-wrap: balance;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  @media (max-width: 767.98px) {
+    .notice {
+      padding: 44px 20px 32px;
+    }
+    .notice__title {
+      font-size: min(46px, 12vw);
+    }
+    .notice__text {
+      font-size: 18px;
+    }
+  }
+</style>
