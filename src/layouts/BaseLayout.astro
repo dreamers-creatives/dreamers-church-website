@@ -28,6 +28,7 @@
  *   showCta       render the CTA band at the top of the footer (default true)
  *   alternates    hreflang alternates; default: computed en / es / x-default
  *   bodyClass     extra class on <body>
+ *   notice        show the site-wide reminder pop-up (default true; false on the app's pages)
  *   tracking      load the tracking tags (default true; false on the app's pages)
  *
  * Slots:
@@ -66,6 +67,7 @@ interface Props {
   alternates?: { hreflang: string; href: string }[];
   bodyClass?: string;
   tracking?: boolean;
+  notice?: boolean;
 }
 
 const props = Astro.props;
@@ -163,7 +165,7 @@ const copy = t(lang);
       {showContact && <ContactBlock lang={lang} />}
     </main>
     <Footer lang={lang} showCta={showCta} />
-    <NoticePopup lang={lang} />
+    {props.notice !== false && <NoticePopup lang={lang} />}
     <script>
       import '../scripts/appear';
     </script>
