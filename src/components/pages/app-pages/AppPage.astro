@@ -1,0 +1,60 @@
+---
+/**
+ * Shared shell for the church app's pages, /app-privacy and /app-help: the
+ * normal site header and footer around the supplied page, which is shown
+ * exactly as written (styles included). English only, so no hreflang pairs.
+ *
+ * The wording lives in src/data/app-pages/privacy.html and help.html. When the
+ * privacy wording changes, also change its "Last updated" line.
+ *
+ * Props: title, description, html (the supplied page's <style> and content)
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  html: string;
+}
+const { title, description, html } = Astro.props;
+---
+<BaseLayout title={title} description={description} alternates={[]} headerTheme="light" showContact={false}>
+  <section class="section bg-white app-doc">
+    <Fragment set:html={html} />
+  </section>
+</BaseLayout>
+
+<style>
+  .app-doc {
+    padding: 180px 0 100px;
+  }
+  /* The site's reset removes text spacing and link underlines; the supplied
+     pages were written expecting the browser's usual ones. */
+  .app-doc :global(p),
+  .app-doc :global(ul) {
+    margin: 1em 0;
+  }
+  .app-doc :global(li + li) {
+    margin-top: 0.4em;
+  }
+  .app-doc :global(h1),
+  .app-doc :global(h2),
+  .app-doc :global(h3) {
+    line-height: 1.25;
+  }
+  .app-doc :global(h3) {
+    margin: 1.4em 0 0;
+  }
+  .app-doc :global(a) {
+    text-decoration: underline;
+  }
+  /* Keep "#delete-account" links clear of the fixed header. */
+  .app-doc :global([id]) {
+    scroll-margin-top: 140px;
+  }
+  @media (max-width: 767.98px) {
+    .app-doc {
+      padding: 110px 0 60px;
+    }
+  }
+</style>

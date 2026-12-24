@@ -1,7 +1,8 @@
 ---
 /**
  * White "EN | ES" pill. Links to the same page in each language. On the
- * "page not found" page it links to the two home pages.
+ * "page not found" page it links to the two home pages. The church app's pages
+ * (/app-privacy, /app-help) are English only, so ES goes to the Spanish home.
  * Props: lang (current), path (current page path, default Astro.url.pathname)
  */
 import { alternatePaths, t, type Lang } from '../i18n';
@@ -12,7 +13,8 @@ interface Props {
   class?: string;
 }
 const { lang = 'en', path = Astro.url.pathname, class: className } = Astro.props;
-const alt = /^\/(es\/)?404(\.html)?$/.test(path) ? { en: '/', es: '/es' } : alternatePaths(path);
+const englishOnly = /^\/app-(privacy|help)(\.html)?$/.test(path);
+const alt = englishOnly ? { en: path.replace(/\.html$/, ''), es: '/es' } : /^\/(es\/)?404(\.html)?$/.test(path) ? { en: '/', es: '/es' } : alternatePaths(path);
 const copy = t(lang);
 ---
 <nav class:list={['lang-switch', className]} aria-label={copy.a11y.language}>
