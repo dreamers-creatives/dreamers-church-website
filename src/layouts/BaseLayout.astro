@@ -28,6 +28,7 @@
  *   showCta       render the CTA band at the top of the footer (default true)
  *   alternates    hreflang alternates; default: computed en / es / x-default
  *   bodyClass     extra class on <body>
+ *   tracking      load the tracking tags (default true; false on the app's pages)
  *
  * Slots:
  *   default       page content (inside <main id="main">)
@@ -64,6 +65,7 @@ interface Props {
   showCta?: boolean;
   alternates?: { hreflang: string; href: string }[];
   bodyClass?: string;
+  tracking?: boolean;
 }
 
 const props = Astro.props;
@@ -150,8 +152,8 @@ const copy = t(lang);
 
     <slot name="head" />
 
-    <!-- Tracking tags, same as the live site (see Analytics.astro). -->
-    <Analytics />
+    {/* Tracking tags, same as the live site (see Analytics.astro). */}
+    {props.tracking !== false && <Analytics />}
   </head>
   <body class={props.bodyClass} data-header-theme={headerTheme}>
     <a class="skip-link" href="#main">{copy.a11y.skipToContent}</a>

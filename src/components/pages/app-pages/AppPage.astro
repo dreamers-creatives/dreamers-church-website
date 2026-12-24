@@ -3,6 +3,7 @@
  * Shared shell for the church app's pages, /app-privacy and /app-help: the
  * normal site header and footer around the supplied page, which is shown
  * exactly as written (styles included). English only, so no hreflang pairs.
+ * No tracking tags: people open these pages from the app.
  *
  * The wording lives in src/data/app-pages/privacy.html and help.html. When the
  * privacy wording changes, also change its "Last updated" line.
@@ -18,7 +19,7 @@ interface Props {
 }
 const { title, description, html } = Astro.props;
 ---
-<BaseLayout title={title} description={description} alternates={[]} headerTheme="light" showContact={false}>
+<BaseLayout title={title} description={description} alternates={[]} headerTheme="light" showContact={false} tracking={false}>
   <section class="section bg-white app-doc">
     <Fragment set:html={html} />
   </section>
