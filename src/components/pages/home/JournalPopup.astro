@@ -4,8 +4,9 @@
  *
  * Shows when the home page opens, at most once an hour per browser: the time
  * it was last shown is kept in localStorage. It ends by itself at `endsAt`
- * (after the last Sunday service, because the wording says "this Sunday"); that is
- * checked in the visitor's browser, and builds made later leave it out.
+ * (the end of Saturday, Jan 16); that is checked in the visitor's browser, and
+ * builds made later leave it out. From `fastStartedAt` (the day after the fast
+ * begins) the line about the fast says "started" instead of "starts".
  *
  * To reuse it: change `id`, `endsAt` (with the Austin UTC offset: -06:00 in
  * winter, -05:00 in summer), the wording and the pictures. To remove it,
@@ -25,8 +26,9 @@ interface Props {
 }
 const { lang = 'en' } = Astro.props;
 
-const id = 'pursuegod-journal-2027-01-03';
-const endsAt = '2027-01-03T13:00:00-06:00';
+const id = 'pursuegod-journal-2027-01';
+const endsAt = '2027-01-17T00:00:00-06:00';
+const fastStartedAt = '2027-01-05T00:00:00-06:00';
 const wording = {
   en: {
     journal: 'Get your PursueGod Journal',
@@ -38,6 +40,7 @@ const wording = {
     together: 'TOGETHER',
     app: 'GET THE APP',
     fast: '14 Day Daniel Fast starts Jan 4th, learn more here:',
+    fastStarted: '14 Day Daniel Fast started Jan 4th, learn more here:',
     fastButton: 'PRAYER & FASTING',
     image: 'pursuegod-journal-en.webp',
     alt: 'An iPhone open to the Bible page of the pursueGod app, resting on the black spiral-bound pursueGod journal, Gospel Edition',
@@ -52,6 +55,7 @@ const wording = {
     together: 'JUNTOS',
     app: 'DESCARGA LA APP',
     fast: 'El Ayuno de Daniel de 14 días comienza el 4 de enero, más información aquí:',
+    fastStarted: 'El Ayuno de Daniel de 14 días comenzó el 4 de enero, más información aquí:',
     fastButton: 'ORACIÓN Y AYUNO',
     image: 'pursuegod-journal-es.webp',
     alt: 'Un iPhone abierto en la página de la Biblia de la app pursueGod, sobre el diario pursueGod negro con espiral, Gospel Edition',
@@ -76,7 +80,7 @@ const active = Date.now() < Date.parse(endsAt);
       <p id="jp-text" class="jp__text">{wording.text} <strong>{wording.together}</strong></p>
       <Button href="https://www.pursuegod.com">{wording.app}</Button>
       <div class="jp__fast">
-        <p>{wording.fast}</p>
+        <p data-started-at={fastStartedAt} data-started-text={wording.fastStarted}>{wording.fast}</p>
         <Button href="/prayer-and-fasting" variant="black" lang={lang}>{wording.fastButton}</Button>
       </div>
     </div>
@@ -105,6 +109,10 @@ const active = Date.now() < Date.parse(endsAt);
         localStorage.setItem(key, String(Date.now()));
       } catch {}
     };
+    const fast = dlg.querySelector<HTMLElement>('[data-started-at]');
+    if (fast && Date.now() >= Date.parse(fast.dataset.startedAt ?? '')) {
+      fast.textContent = fast.dataset.startedText ?? fast.textContent;
+    }
     dlg.addEventListener('click', (e) => {
       if (e.target !== dlg) return;
       const r = dlg.getBoundingClientRect();
