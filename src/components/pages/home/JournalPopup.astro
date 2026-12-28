@@ -1,0 +1,232 @@
+---
+/**
+ * Home page pop-up (/ and /es): pursueGod journal and app, plus the fast.
+ *
+ * Shows when the home page opens, at most once an hour per browser: the time
+ * it was last shown is kept in localStorage. It ends by itself at `endsAt`
+ * (after the last Sunday service, because the wording says "this Sunday"); that is
+ * checked in the visitor's browser, and builds made later leave it out.
+ *
+ * To reuse it: change `id`, `endsAt` (with the Austin UTC offset: -06:00 in
+ * winter, -05:00 in summer), the wording and the pictures. To remove it,
+ * delete <JournalPopup /> from HomePage.astro.
+ *
+ * Pictures: src/assets/images/pursuegod-journal-{en,es}.webp (transparent
+ * background; the orange behind them is the panel's colour).
+ *
+ * Props: lang (default 'en').
+ */
+import Button from '../../Button.astro';
+import Img from '../../Img.astro';
+import { t, type Lang } from '../../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+
+const id = 'pursuegod-journal-2027-01-03';
+const endsAt = '2027-01-03T13:00:00-06:00';
+const wording = {
+  en: {
+    titleA: 'Get your PursueGod Journal',
+    titleB: 'this Sunday',
+    text: 'and download the App today to form a group to do the 89 days through the Gospels',
+    together: 'TOGETHER',
+    app: 'GET THE APP',
+    fast: 'Fast starts Jan 4th, learn more here:',
+    fastButton: 'PRAYER & FASTING',
+    image: 'pursuegod-journal-en.webp',
+    alt: 'An iPhone open to the Bible page of the pursueGod app, resting on a black pursueGod journal',
+  },
+  es: {
+    titleA: 'Recibe tu diario PursueGod',
+    titleB: 'este domingo',
+    text: 'y descarga la app hoy para formar un grupo y recorrer los 89 días por los Evangelios',
+    together: 'JUNTOS',
+    app: 'DESCARGA LA APP',
+    fast: 'El ayuno comienza el 4 de enero, más información aquí:',
+    fastButton: 'ORACIÓN Y AYUNO',
+    image: 'pursuegod-journal-es.webp',
+    alt: 'Un iPhone abierto en la página de la Biblia de la app pursueGod, sobre un diario pursueGod negro',
+  },
+}[lang];
+const active = Date.now() < Date.parse(endsAt);
+---
+{active && (
+  <dialog class="jp" aria-labelledby="jp-heading" aria-describedby="jp-text" data-journal-popup={id} data-ends-at={endsAt}>
+    <form method="dialog" class="jp__close-form">
+      <button type="submit" class="jp__close" aria-label={t(lang).a11y.close}>×</button>
+    </form>
+    <div class="jp__media">
+      <Img name={wording.image} alt={wording.alt} widths={[440, 880]} sizes="(min-width: 768px) 360px, 200px" />
+    </div>
+    <div class="jp__body">
+      <h2 id="jp-heading" class="jp__title" tabindex="-1" autofocus>
+        {wording.titleA} <span class="c-orange">{wording.titleB}</span>
+      </h2>
+      <p id="jp-text" class="jp__text">{wording.text} <strong>{wording.together}</strong></p>
+      <Button href="https://www.pursuegod.com">{wording.app}</Button>
+      <div class="jp__fast">
+        <p>{wording.fast}</p>
+        <Button href="/prayer-and-fasting" variant="black" lang={lang}>{wording.fastButton}</Button>
+      </div>
+    </div>
+  </dialog>
+)}
+
+<script>
+  const HOUR = 60 * 60 * 1000;
+  const dlg = document.querySelector<HTMLDialogElement>('[data-journal-popup]');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const key = `popup-shown:${dlg.dataset.journalPopup}`;
+    const endsAt = Date.parse(dlg.dataset.endsAt ?? '');
+    // Storage can be blocked (private mode); the pop-up then shows on each visit.
+    const shownWithinHour = () => {
+      try {
+        const ago = Date.now() - Number(localStorage.getItem(key));
+        return ago >= 0 && ago < HOUR;
+      } catch {
+        return false;
+      }
+    };
+    const open = () => {
+      if (dlg.open) return;
+      dlg.showModal();
+      try {
+        localStorage.setItem(key, String(Date.now()));
+      } catch {}
+    };
+    dlg.addEventListener('click', (e) => {
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
+    });
+    if (Date.now() < endsAt && !shownWithinHour()) {
+      // Load the picture first so it doesn't pop in, but never wait over 1.5s.
+      const img = dlg.querySelector('img');
+      if (img) img.loading = 'eager';
+      const ready = img ? img.decode().catch(() => {}) : Promise.resolve();
+      Promise.race([ready, new Promise((done) => window.setTimeout(done, 1500))]).then(open);
+    }
+  }
+</script>
+
+<style>
+  .jp {
+    width: calc(100% - 32px);
+    max-width: 860px;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: var(--c-cream);
+    color: var(--c-navy);
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    overflow: auto;
+  }
+  .jp[open] {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+  }
+  .jp::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .jp__close-form {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+  }
+  .jp__close {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 28px;
+    line-height: 44px;
+    cursor: pointer;
+  }
+  .jp__media {
+    display: grid;
+    place-items: center;
+    padding: 24px 20px;
+    background: var(--c-orange);
+  }
+  .jp__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .jp__body {
+    align-self: center;
+    padding: 48px 36px 36px;
+  }
+  .jp__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.05;
+    text-transform: var(--display-case);
+    text-wrap: balance;
+  }
+  .jp__title:focus {
+    outline: none;
+  }
+  .jp__text {
+    margin: 16px 0 24px;
+    font-size: 18px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .jp__fast {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(34, 59, 74, 0.2);
+  }
+  .jp__fast p {
+    margin-bottom: 14px;
+    font-size: 16px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  @media (max-width: 767.98px) {
+    .jp {
+      max-width: 420px;
+    }
+    .jp[open] {
+      display: block;
+    }
+    .jp__close {
+      color: var(--c-white);
+    }
+    .jp__media {
+      padding: 14px;
+    }
+    .jp__media :global(img) {
+      width: auto;
+      height: clamp(170px, calc(100dvh - 515px), 270px);
+    }
+    .jp__body {
+      padding: 22px 20px 24px;
+    }
+    .jp__title {
+      font-size: min(34px, 9vw);
+    }
+    .jp__text {
+      margin: 10px 0 16px;
+      font-size: 16px;
+    }
+    .jp__fast {
+      margin-top: 18px;
+      padding-top: 16px;
+    }
+    .jp__fast p {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+  }
+</style>
