@@ -29,26 +29,32 @@ const id = 'pursuegod-journal-2027-01-03';
 const endsAt = '2027-01-03T13:00:00-06:00';
 const wording = {
   en: {
-    titleA: 'Get your PursueGod Journal',
-    titleB: 'this Sunday',
-    text: 'and download the App today to form a group to do the 89 days through the Gospels',
+    journal: 'Get your PursueGod Journal',
+    journalWhen: 'this Sunday',
+    and: 'and',
+    download: 'download the App',
+    downloadWhen: 'today',
+    text: 'to form a group to do the 89 days through the Gospels',
     together: 'TOGETHER',
     app: 'GET THE APP',
-    fast: 'Fast starts Jan 4th, learn more here:',
+    fast: '14 Day Daniel Fast starts Jan 4th, learn more here:',
     fastButton: 'PRAYER & FASTING',
     image: 'pursuegod-journal-en.webp',
-    alt: 'An iPhone open to the Bible page of the pursueGod app, resting on a black pursueGod journal',
+    alt: 'An iPhone open to the Bible page of the pursueGod app, resting on the black spiral-bound pursueGod journal, Gospel Edition',
   },
   es: {
-    titleA: 'Recibe tu diario PursueGod',
-    titleB: 'este domingo',
-    text: 'y descarga la app hoy para formar un grupo y recorrer los 89 días por los Evangelios',
+    journal: 'Recibe tu diario PursueGod',
+    journalWhen: 'este domingo',
+    and: 'y',
+    download: 'descarga la app',
+    downloadWhen: 'hoy',
+    text: 'para formar un grupo y recorrer los 89 días por los Evangelios',
     together: 'JUNTOS',
     app: 'DESCARGA LA APP',
-    fast: 'El ayuno comienza el 4 de enero, más información aquí:',
+    fast: 'El Ayuno de Daniel de 14 días comienza el 4 de enero, más información aquí:',
     fastButton: 'ORACIÓN Y AYUNO',
     image: 'pursuegod-journal-es.webp',
-    alt: 'Un iPhone abierto en la página de la Biblia de la app pursueGod, sobre un diario pursueGod negro',
+    alt: 'Un iPhone abierto en la página de la Biblia de la app pursueGod, sobre el diario pursueGod negro con espiral, Gospel Edition',
   },
 }[lang];
 const active = Date.now() < Date.parse(endsAt);
@@ -59,11 +65,13 @@ const active = Date.now() < Date.parse(endsAt);
       <button type="submit" class="jp__close" aria-label={t(lang).a11y.close}>×</button>
     </form>
     <div class="jp__media">
-      <Img name={wording.image} alt={wording.alt} widths={[440, 880]} sizes="(min-width: 768px) 360px, 200px" />
+      <Img name={wording.image} alt={wording.alt} widths={[450, 900]} sizes="(min-width: 768px) 360px, 200px" />
     </div>
     <div class="jp__body">
       <h2 id="jp-heading" class="jp__title" tabindex="-1" autofocus>
-        {wording.titleA} <span class="c-orange">{wording.titleB}</span>
+        <span class="jp__call">{wording.journal} <span class="c-orange">{wording.journalWhen}</span></span>
+        <span class="jp__and">{wording.and}</span>
+        <span class="jp__call">{wording.download} <span class="c-orange">{wording.downloadWhen}</span></span>
       </h2>
       <p id="jp-text" class="jp__text">{wording.text} <strong>{wording.together}</strong></p>
       <Button href="https://www.pursuegod.com">{wording.app}</Button>
@@ -168,10 +176,22 @@ const active = Date.now() < Date.parse(endsAt);
   .jp__title {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 44px;
+    font-size: 38px;
     line-height: 1.05;
     text-transform: var(--display-case);
     text-wrap: balance;
+  }
+  .jp__call {
+    display: block;
+    text-wrap: balance;
+  }
+  .jp__and {
+    display: block;
+    margin: 8px 0;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.2;
+    text-transform: none;
   }
   .jp__title:focus {
     outline: none;
@@ -214,7 +234,11 @@ const active = Date.now() < Date.parse(endsAt);
       padding: 22px 20px 24px;
     }
     .jp__title {
-      font-size: min(34px, 9vw);
+      font-size: min(29px, 7.8vw);
+    }
+    .jp__and {
+      margin: 3px 0;
+      font-size: 16px;
     }
     .jp__text {
       margin: 10px 0 16px;
@@ -227,6 +251,22 @@ const active = Date.now() < Date.parse(endsAt);
     .jp__fast p {
       margin-bottom: 10px;
       font-size: 15px;
+    }
+  }
+  /* Phones whose browser bars leave little height: fit without scrolling. */
+  @media (max-width: 767.98px) and (max-height: 720px) {
+    .jp__media {
+      padding: 8px;
+    }
+    .jp__media :global(img) {
+      height: 150px;
+    }
+    .jp__body {
+      padding: 16px 20px;
+    }
+    .jp__fast {
+      margin-top: 12px;
+      padding-top: 12px;
     }
   }
 </style>
