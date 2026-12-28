@@ -12,6 +12,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Button from '../../Button.astro';
 import Img from '../../Img.astro';
+import SaveTheDatePopup from './SaveTheDatePopup.astro';
 import { prayerAndFastingCopy } from '../../../i18n/pages/prayer-and-fasting';
 import { events, localizeEvent } from '../../../data/events';
 import type { Lang } from '../../../i18n';
@@ -121,6 +122,8 @@ const fasts = c.fasts.map((f, i) => ({ ...f, icon: fastIcons[i] }));
       </ul>
     </div>
   </section>
+
+  <SaveTheDatePopup lang={lang} />
 </BaseLayout>
 
 <style>
