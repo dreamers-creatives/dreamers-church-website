@@ -1,0 +1,75 @@
+---
+/**
+ * "Invite a Friend" button for an event with an `invite` (src/data/events.ts).
+ *
+ * Opens the device's own share menu with the event's invitation text and a
+ * link to one of our pages. Browsers without a share menu copy the invitation
+ * instead and say so under the button.
+ *
+ * Props:
+ *   event    the event, already localized (localizeEvent(event, lang))
+ *   variant  Button variant (default 'orange')
+ *   lang     default 'en'
+ *   class    passed to the Button
+ */
+import Button from './Button.astro';
+import type { ChurchEvent } from '../data/events';
+import { site } from '../data/site';
+import { localizePath, type Lang } from '../i18n';
+
+interface Props {
+  event: ChurchEvent;
+  variant?: 'orange' | 'black' | 'white';
+  lang?: Lang;
+  class?: string;
+}
+const { event, variant = 'orange', lang = 'en', class: className } = Astro.props;
+const { invite, button } = event;
+
+const copied = {
+  en: 'Invitation copied. Paste it into a text or email.',
+  es: 'Invitación copiada. Pégala en un mensaje o correo.',
+}[lang];
+---
+{invite && button && (
+  <div data-invite={invite.text} data-invite-url={new URL(localizePath(invite.path, lang), site.url).href}>
+    <Button variant={variant} class={className}>{button.label}</Button>
+    <p class="invite__status" role="status" data-copied={copied}></p>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-invite]').forEach((box) => {
+    const status = box.querySelector<HTMLElement>('[data-copied]');
+    box.querySelector('button')?.addEventListener('click', async () => {
+      const text = box.dataset.invite ?? '';
+      const url = box.dataset.inviteUrl ?? '';
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ text, url });
+          return;
+        } catch (err) {
+          // Closed without sharing, or the menu is already open.
+          if (err instanceof DOMException && ['AbortError', 'InvalidStateError'].includes(err.name)) return;
+        }
+      }
+      const message = `${text} ${url}`;
+      try {
+        await navigator.clipboard.writeText(message);
+        if (status) status.textContent = status.dataset.copied ?? '';
+      } catch {
+        // No share menu and no clipboard: show the invitation to copy by hand.
+        if (status) status.textContent = message;
+      }
+    });
+  });
+</script>
+
+<style>
+  .invite__status:not(:empty) {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -13,6 +13,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import VideoToggle from '../../VideoToggle.astro';
 import SectionHeading from '../../SectionHeading.astro';
 import Button from '../../Button.astro';
+import InviteButton from '../../InviteButton.astro';
 import Img from '../../Img.astro';
 import Ticker from '../../Ticker.astro';
 import JournalPopup from './JournalPopup.astro';
@@ -300,7 +301,9 @@ const heroLetters = c.hero.lines.map((line) => ({
               <p class="t-body t-body-grey event__date">
                 <time datetime={e.date}>{formatEventDate(e.date, 'long', c.events.dateLocale, e.endDate)}</time>
               </p>
-              {e.button && (
+              {e.invite ? (
+                <InviteButton event={e} variant="black" class="event__btn" lang={lang} />
+              ) : e.button && (
                 <Button href={e.button.href} variant="black" class="event__btn" lang={lang}>{e.button.label}</Button>
               )}
               {e.button2 && (

@@ -30,7 +30,10 @@ export interface ChurchEvent {
   date: string;
   /** Last day (YYYY-MM-DD) of an event that runs several days; shown as "Jan 4 – 17, 2027" */
   endDate?: string;
-  button?: { label: string; href: string };
+  /** `href` is left out when the event has an `invite` */
+  button?: { label: string; href?: string };
+  /** Makes `button` open the device's share menu with this text and a link to `path` (InviteButton.astro) */
+  invite?: { text: string; path: string };
   /** Optional second button, shown after `button` */
   button2?: { label: string; href: string };
   /** Filename in src/assets/images/ (use img() from src/lib/images.ts) */
@@ -52,6 +55,8 @@ export interface EventTranslation {
   buttonLabel?: string;
   /** Different link for `button` on the Spanish page (e.g. a Spanish PDF) */
   buttonHref?: string;
+  /** Spanish text for `invite` (same page, in Spanish) */
+  inviteText?: string;
   /** Spanish label for `button2` (same link) */
   button2Label?: string;
   imageAlt?: string;
@@ -125,7 +130,11 @@ export const events: ChurchEvent[] = [
     status: 'upcoming',
     title: "Worship & Prophetic Night",
     date: "2027-01-17",
-    button: { label: "Invite a Friend", href: "https://vreach.co/aboutdreamerschurch" },
+    button: { label: "Invite a Friend" },
+    invite: {
+      text: "I wanted to invite you to join me for our Worship and Prophetic Night, January 17, at 5 PM. Any chance you can make it?",
+      path: "/prayer-and-fasting",
+    },
     image: "worship-prophetic-night-2027.webp",
     imageAlt: "Worship and Prophetic Night with guest speakers Jerushah Tanner and Patrick Kiteley, Sunday, January 17, 5 to 7 PM",
     description: "Join us for a night of worship and prophetic ministry as we seek God together and make room to hear His voice.\n\nWe’re excited to welcome guest speakers Jerushah Tanner and Patrick Kiteley. Come expectant, and bring your family and friends!\n\nSunday, January 17\n5:00 - 7:00 PM\n10700 Anderson Mill Rd, Austin, TX 78750",
@@ -133,6 +142,7 @@ export const events: ChurchEvent[] = [
     es: {
       title: "Noche de adoración y ministerio profético",
       buttonLabel: "Invita a un amigo",
+      inviteText: "Quería invitarte a acompañarme a nuestra Noche de adoración y ministerio profético, el 17 de enero a las 5 PM. ¿Crees que puedas venir?",
       imageAlt: "Noche de adoración y ministerio profético con los invitados Jerushah Tanner y Patrick Kiteley, domingo 17 de enero, de 5 a 7 PM",
       description: "Acompáñanos en una noche de adoración y ministerio profético, mientras buscamos a Dios juntos y hacemos espacio para escuchar su voz.\n\nNos alegra recibir como predicadores invitados a Jerushah Tanner y Patrick Kiteley. ¡Ven con expectativa y trae a tu familia y amigos!\n\nDomingo 17 de enero\n5:00 - 7:00 PM\n10700 Anderson Mill Rd, Austin, TX 78750",
       summary: "Acompáñanos de 5:00 a 7:00 PM en una noche de adoración y ministerio profético con los predicadores invitados Jerushah Tanner y Patrick Kiteley. ¡Ven con expectativa y trae a tu familia y amigos!",
@@ -402,6 +412,7 @@ export function localizeEvent(e: ChurchEvent, lang: Lang = 'en'): ChurchEvent {
     ...e,
     title: t.title ?? e.title,
     button: e.button && { label: t.buttonLabel ?? e.button.label, href: t.buttonHref ?? e.button.href },
+    invite: e.invite && { ...e.invite, text: t.inviteText ?? e.invite.text },
     button2: e.button2 && { ...e.button2, label: t.button2Label ?? e.button2.label },
     imageAlt: t.imageAlt ?? e.imageAlt,
     description: t.description ?? e.description,

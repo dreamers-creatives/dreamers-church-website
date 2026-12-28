@@ -7,12 +7,9 @@
  * itself at `endsAt` (when the event is over); that is checked in the
  * visitor's browser, and builds made later leave it out.
  *
- * The event's name and picture come from src/data/events.ts (`eventId`). The
- * date, time, speakers, address and invitation are in the wording below.
- *
- * The button opens the device's own share menu with the invitation and a link
- * to this page. Browsers without a share menu copy the invitation instead and
- * say so under the button.
+ * The event's name, picture, button and invitation come from
+ * src/data/events.ts (`eventId`). The date, time, speakers and address are in
+ * the wording below.
  *
  * To reuse it: change `eventId`, `endsAt` (with the Austin UTC offset: -06:00
  * in winter, -05:00 in summer) and the wording. To remove it, delete
@@ -20,11 +17,10 @@
  *
  * Props: lang (default 'en').
  */
-import Button from '../../Button.astro';
+import InviteButton from '../../InviteButton.astro';
 import Img from '../../Img.astro';
 import { events, localizeEvent } from '../../../data/events';
-import { site } from '../../../data/site';
-import { localizePath, t, type Lang } from '../../../i18n';
+import { t, type Lang } from '../../../i18n';
 
 interface Props {
   lang?: Lang;
@@ -41,9 +37,6 @@ const wording = {
     time: '5:00 - 7:00 PM',
     speakers: 'With guest speakers',
     names: 'Jerushah Tanner and Patrick Kiteley',
-    button: 'Invite a Friend',
-    invite: 'I wanted to invite you to join me for our Worship and Prophetic Night, January 17, at 5 PM. Any chance you can make it?',
-    copied: 'Invitation copied. Paste it into a text or email.',
   },
   es: {
     heading: 'Reserva la fecha',
@@ -51,15 +44,11 @@ const wording = {
     time: '5:00 - 7:00 PM',
     speakers: 'Con los predicadores invitados',
     names: 'Jerushah Tanner y Patrick Kiteley',
-    button: 'Invita a un amigo',
-    invite: 'Quería invitarte a acompañarme a nuestra Noche de adoración y ministerio profético, el 17 de enero a las 5 PM. ¿Crees que puedas venir?',
-    copied: 'Invitación copiada. Pégala en un mensaje o correo.',
   },
 }[lang];
 
 const found = events.find((e) => e.id === eventId);
 const event = found && localizeEvent(found, lang);
-const inviteUrl = new URL(localizePath('/prayer-and-fasting', lang), site.url).href;
 const active = Date.now() < Date.parse(endsAt);
 ---
 {active && event && (
@@ -76,8 +65,7 @@ const active = Date.now() < Date.parse(endsAt);
         <p class="std__text">{wording.speakers}<br /><strong>{wording.names}</strong></p>
         <p class="std__text">{address}</p>
       </div>
-      <Button data-invite={wording.invite} data-invite-url={inviteUrl}>{wording.button}</Button>
-      <p class="std__status" role="status" data-invite-status data-copied={wording.copied}></p>
+      <InviteButton event={event} lang={lang} />
     </div>
   </dialog>
 )}
@@ -94,29 +82,6 @@ const active = Date.now() < Date.parse(endsAt);
       const r = dlg.getBoundingClientRect();
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
       if (!inside) dlg.close();
-    });
-    const invite = dlg.querySelector<HTMLButtonElement>('[data-invite]');
-    const status = dlg.querySelector<HTMLElement>('[data-invite-status]');
-    invite?.addEventListener('click', async () => {
-      const text = invite.dataset.invite ?? '';
-      const url = invite.dataset.inviteUrl ?? '';
-      if (typeof navigator.share === 'function') {
-        try {
-          await navigator.share({ text, url });
-          return;
-        } catch (err) {
-          // Closed without sharing, or the menu is already open.
-          if (err instanceof DOMException && ['AbortError', 'InvalidStateError'].includes(err.name)) return;
-        }
-      }
-      const message = `${text} ${url}`;
-      try {
-        await navigator.clipboard.writeText(message);
-        if (status) status.textContent = status.dataset.copied ?? '';
-      } catch {
-        // No share menu and no clipboard: show the invitation to copy by hand.
-        if (status) status.textContent = message;
-      }
     });
     window.setTimeout(() => {
       // Leave any other pop-up that is already open alone.
@@ -201,12 +166,6 @@ const active = Date.now() < Date.parse(endsAt);
   }
   .std__body :global(.btn) {
     margin-top: 22px;
-  }
-  .std__status:not(:empty) {
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
   }
   @media (max-width: 767.98px) {
     .std__body {

@@ -15,6 +15,7 @@
  */
 import Img from '../../Img.astro';
 import Button from '../../Button.astro';
+import InviteButton from '../../InviteButton.astro';
 import { formatEventDate, dateLocale, type ChurchEvent } from '../../../data/events';
 import type { Lang } from '../../../i18n';
 
@@ -70,7 +71,9 @@ const paragraphs = (e.description ?? '')
     <div class="t-body ev-card__desc">
       {paragraphs.map((p) => <p set:html={p} />)}
     </div>
-    {e.button && (
+    {e.invite ? (
+      <InviteButton event={e} variant="black" class="ev-card__btn" lang={lang} />
+    ) : e.button && (
       <Button href={e.button.href} variant="black" class="ev-card__btn" lang={lang}>{e.button.label}</Button>
     )}
     {e.button2 && (
