@@ -19,6 +19,13 @@
  * language and formatEventDate(date, style, dateLocale(lang)) for its date.
  * When you add an event, add its `es` block too (anything missing falls back
  * to the English).
+ *
+ * THE CHURCH PHONE APP READS /events. Do not rename or remove these without
+ * telling Pastor Poncho first: the ids panel-upcoming and panel-past, the
+ * elist__empty message, one <article> per event, the classes ev-card__title
+ * and ev-card__btn, <time datetime="YYYY-MM-DD"> (first day of the event), and
+ * pictures served from /_astro/. Do not block automated reads of the page, and
+ * tell him before redesigning it.
  */
 import type { Lang } from '../i18n';
 
@@ -171,6 +178,7 @@ export const events: ChurchEvent[] = [
     status: 'upcoming',
     title: "Youth Summer Camp 2027",
     date: "2027-06-07",
+    endDate: "2027-06-11",
     button: { label: "LEARN MORE AND/OR REGISTER", href: "https://dreamerschurch.churchcenter.com/registrations/events/3897539" },
     image: "SRNnTWNnjSV8keAEiN0bxZvFt8.png",
     imageAlt: "Youth Summer Camp 2027",
