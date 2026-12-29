@@ -97,7 +97,7 @@ export const events: ChurchEvent[] = [
     status: 'upcoming',
     title: "Water Baptism Sunday",
     // Monthly: after each baptism (1 PM that day) change this to the next date: 2027-02-28, then 2027-03-28.
-    date: "2027-02-01",
+    date: "2027-01-31",
     button: { label: "SIGN UP", href: "https://dreamerschurch.churchcenter.com/people/forms/1167070" },
     image: "GSoZziVx7PQWUoDsgXL5ZDIyXE8.png",
     imageAlt: "Water Baptism Sunday",
